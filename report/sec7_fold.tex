@@ -1,7 +1,7 @@
 \section{Q4：对称性折叠——指数代价何时能变成多项式}
 \label{sec:fold}
 
-本节检验“对称性复用折叠”是否控制指数增长。操作性定义如下：若存在一个从 $2^n$ 维态到 $\mathrm{poly}(n)$ 个实数的映射，它与某一类门的作用对易，并且能读出所关心的可观测量，就称该类门可以“折叠”。程序为 \code{exp\_q4\_fold.py}，总耗时 612 s，与 Q2、Q5 共享同一块 GPU。随机性只来自带种子的伪随机数，用于\emph{选择}门，演化本身是确定性浮点运算。
+本节检验“对称性复用折叠”是否控制指数增长。操作性定义如下：对指定初态类，若有紧凑描述，初始化、门更新及指定可观测量的读出均可高效完成，且与原演化一致，就称这一受限任务可精确“折叠”。它不是任意态的压缩，也不要求张量积变成直和（见第 10.1 节）。程序为 \code{exp\_q4\_fold.py}，总耗时 612 s，与 Q2、Q5 共享同一块 GPU。随机性只来自带种子的伪随机数，用于\emph{选择}门，演化本身是确定性浮点运算。
 
 \subsection{Clifford 代数折叠：matchgate $=$ 四元数对 $=$ $SO(4)$ 转子}
 两比特 matchgate $G(A,B)$ 在偶宇称子空间 $\{|00\rangle,|11\rangle\}$ 上作用 $A\in SU(2)$，在奇宇称子空间 $\{|01\rangle,|10\rangle\}$ 上作用 $B\in SU(2)$。经 Jordan–Wigner 变换，它把 4 个局域 Majorana 算符 $c_a$ 线性地变为彼此的组合：$G^\dagger c_aG=\sum_bR_{ab}c_b$，其中 $R\in SO(4)$。把 $c_a$ 看作 $\Hq\cong\R^4$ 的基，并把 $A,B$ 写成单位四元数 $p,q$，就得到四元数表述
@@ -49,7 +49,7 @@ $n$ & $S_{n/2}$（本机） & BHK 平均 & $S_{n/2}/(\tfrac n2\ln2)$ & 热力学
 \end{center}
 $n=4096$ 时相对偏差为 $\sci{6}{-5}$。这些态的纠缠是最大值的 56\%，但经典模拟只需 $8192\times8192$ 的矩阵。因此，\textbf{纠缠熵的大小本身不是量子优越性的判据}，关键在于态是否落在某个可折叠的轨道上。
 
-\subsection{动力学李代数：折叠能力的精确计数}
+\subsection{动力学李代数：所测连续门集的闭包计数}
 对每组生成元 $\{\mathbf iP_k\}$ 计算其李闭包（反复取对易子并做 Gram–Schmidt，容差 $10^{-9}$）。闭包的维数就是该门集能到达的幺正群的维数。
 \begin{center}\small
 \begin{tabular}{@{}lcccc l@{}}
@@ -69,10 +69,10 @@ $\mathcal J^2=(-1)^n$ & $+1$ & $-1$ & $+1$ & $-1$ & \\
 这里 $\mathcal J=(\mathbf iY)^{\otimes n}K$ 是反幺正的时间反演。$\mathbf iP$ 与 $\mathcal J$ 对易当且仅当 Pauli 串 $P$ 的权重为奇数；闭包中所有元素都满足 $\max|\mathcal JA\mathcal J^{-1}-A|=0$。$n$ 为奇数时 $\mathcal J^2=-1$，即四元数结构，DLA 恰为 $\mathfrak{sp}(2^{n-1})$：$n=3$ 时 $36=4\cdot9$，$n=5$ 时 $528=16\cdot33$。$n$ 为偶数时 $\mathcal J^2=+1$，即实结构，DLA 为 $\mathfrak{so}(2^n)$：$n=4$ 时为 120。三点结论：
 \begin{enumerate}
 \item Gaussian 类是多项式的（$45$ 对比 $1023$），并且这一点不依赖于四元数。
-\item 只加入一个四 Majorana 项 $ZZ$，维数就跳到 $2(4^{n-1}-1)$，即两个宇称扇区里各自的完整 $\mathfrak{su}$。
+\item 对表中完整 Gaussian 生成元集合加入最近邻 $ZZ$ 项后，在 $n=3,4,5$ 测得 $2(4^{n-1}-1)$，即两个宇称扇区里各自的完整 $\mathfrak{su}$。程序加入的是所有最近邻 $ZZ$，不据此断言任意单个四阶相互作用都困难。
 \item 四元数（$\mathcal J^2=-1$）对称性把 $4^n-1$ 降到 $\approx4^n/2$，只省一个常数因子。这就是第 4 节中“四元数结构是约束而不是压缩”的李代数版本。
 \end{enumerate}
-与 Wiersema 等对二体自旋链 DLA 的完整分类\cite{wiersema}一致：凡是多项式维数的 DLA，都对应自由费米子或其平凡推广。
+这些结果与 Wiersema 等在特定二体自旋链生成元假设下的 DLA 分类\cite{wiersema}相对照，不推广为所有门集的分类。DLA 维数本身不是任意任务的可模拟性判据：还需高效初始化与适合的可观测量\cite{gsim}，稳定子表等离散结构也不由这里的连续闭包描述。
 
 \subsection{稳定子折叠：Clifford 群与二元八面体群 $2O$}
 单比特 Clifford 群在四元数语言下是有限群。由 $H\leftrightarrow(0,\tfrac1{\sqrt2},0,\tfrac1{\sqrt2})$ 与 $S\leftrightarrow(\cos\tfrac\pi4,0,0,\sin\tfrac\pi4)$ 用四元数乘法生成的闭包，阶为 48，即\textbf{二元八面体群 $2O$}；模去 $\pm1$ 后阶为 24，即八面体旋转群。$2O$ 包含全部 24 个 Hurwitz 单位，也就是二元四面体群 $2T$。
@@ -105,7 +105,7 @@ $n$ & 最终 Pauli 项数 & 去掉 $T$ 后 & $\langle Z\rangle$ 与引擎之差 
 \bottomrule
 \end{tabular}
 \end{center}
-不含 $T$ 门时，项数始终为 1，因为 Clifford 门把 Pauli 串映为 Pauli 串。每加一个 $T$ 门，项数约乘以 $2^{0.45\text{--}0.48}$，直到 $n=8$ 时撞上 $4^n$ 上限。这与“$T$ 门数决定稳定子秩/路径数”的已知结论\cite{bravyi_gosset}一致，也印证了第 10 节的判断：两种折叠（Clifford 代数与 Clifford 群）之外，代价按 $2^{\alpha t}$ 增长。
+不含 $T$ 门时，项数始终为 1，因为 Clifford 门把 Pauli 串映为 Pauli 串。所测线路的平均每个 $T$ 门对应约 $2^{0.45\text{--}0.48}$ 的项数增长，受 $4^n$ 上限限制。这与非 Clifford 资源会增加某些展开方法代价的结论\cite{bravyi_gosset}相容；它是本算法在这些样本上的结果，不是任何非 Clifford 线路的复杂度下界。
 
 \textbf{随机线路采样（RCS）.} 每层对每个比特作用 Haar 随机单位四元数，再加一层 CZ 砖墙。$n\le24$ 时深度为 $4n$，$n=26$ 时为 $2n$。全部在四元数引擎上精确演化（fp64）：
 \begin{center}\small
@@ -141,5 +141,5 @@ $n=26$ 的碰撞概率比 Porter–Thomas 高 0.23\%，超出单个 Haar 态的�
 \end{figure}
 
 \begin{okbox}[title=Q4 结论]
-“对称性复用折叠”\textbf{只对特定类有效，且对这些类是精确的}：Gaussian（$Cl(2n)$ 二阶元、$\mathfrak{so}(2n)$）、稳定子（Clifford 群、$Sp(2n,\mathbb F_2)$）、置换对称（第 8、9 节）。在这些类里，本机可以精确处理 4096 个比特，其中包括纠缠满足体积律的态。四元数（时间反演）对称性在李代数层面只把 $\mathfrak{su}(2^n)$ 降为 $\mathfrak{sp}(2^{n-1})$，节省因子约为 2。一旦加入四阶 Majorana 项或 $T$ 门，折叠立即失效，代价回到 $2^n$ 或 $2^{\alpha t}$。随机线路采样恰好处在所有折叠之外，本机的结果（Page、Porter–Thomas、$\propto2^n$）与量子优越性实验的前提完全一致。
+本报告验证了几类\textbf{有条件的精确折叠}：Gaussian 二次闭合、稳定子表更新、保持全对称扇区的 Dicke 演化（第 8、9 节）。它们可做到 4096 比特，包括体积律纠缠态，但并非同一个强幺半函子的实例（第 10.1 节）。所测四元数对称门集的 DLA 维数仍为指数，只少约因子 2。增加相互作用或 $T$ 门可能破坏原有闭合，具体成本取决于门集、态与读出。本文随机线路态矢法呈指数成本，与量子优越性实验结构相容；这不证明所有其他折叠或经典算法均不适用。
 \end{okbox}

@@ -45,6 +45,49 @@ class TestQuaternionMatrices(unittest.TestCase):
 
 
 class TestFolding(unittest.TestCase):
+    @staticmethod
+    def dicke_basis(n):
+        basis = np.zeros((2 ** n, n + 1))
+        for bits in range(2 ** n):
+            weight = bits.bit_count()
+            basis[bits, weight] = 1 / math.sqrt(math.comb(n, weight))
+        return basis
+
+    def test_dicke_split_matches_computational_basis(self):
+        from exp_q5_trunc import dicke_split_isometry
+        for n, m in ((0, 2), (1, 1), (2, 3), (3, 3)):
+            with self.subTest(n=n, m=m):
+                V = dicke_split_isometry(n, m)
+                blocks = np.kron(self.dicke_basis(n), self.dicke_basis(m))
+                np.testing.assert_allclose(blocks @ V, self.dicke_basis(n + m), atol=1e-14)
+                np.testing.assert_allclose(V.T @ V, np.eye(n + m + 1), atol=1e-14)
+                self.assertEqual(np.linalg.matrix_rank(V @ V.T), n + m + 1)
+                self.assertNotEqual(V.shape[1], (n + 1) + (m + 1))
+
+    def test_dicke_projection_loses_sectors_and_local_gate_leaks(self):
+        from exp_q5_trunc import dicke_split_isometry
+        V = dicke_split_isometry(1, 1)
+        P = V @ V.T
+        singlet = np.array([0, 1, -1, 0]) / math.sqrt(2)
+        np.testing.assert_allclose(V.T @ singlet, 0, atol=1e-14)
+        self.assertAlmostEqual(np.linalg.norm(V.T @ np.array([0, 1, 0, 0])) ** 2, 0.5)
+        local_z = np.diag([1, 1, -1, -1])
+        self.assertAlmostEqual(np.linalg.norm((np.eye(4) - P) @ local_z @ V[:, 1]) ** 2, 1.0)
+
+    def test_dicke_collective_evolution_preserves_symmetric_sector(self):
+        from scipy.linalg import expm
+        from exp_q5_trunc import fc_H_dicke
+        n = 5
+        sums = []
+        for pauli in (np.diag([1, -1]), np.array([[0, 1], [1, 0]])):
+            sums.append(sum(np.kron(np.kron(np.eye(2 ** k), pauli), np.eye(2 ** (n - k - 1)))
+                            for k in range(n)))
+        H = -sums[0] @ sums[0] / n - 0.5 * sums[1]
+        H_sym, _, _ = fc_H_dicke(n, 1.0, 0.5)
+        V = self.dicke_basis(n)
+        np.testing.assert_allclose(H @ V, V @ H_sym, atol=1e-13)
+        np.testing.assert_allclose(expm(-0.7j * H) @ V, V @ expm(-0.7j * H_sym), atol=1e-13)
+
     def test_matchgate_circuit_equals_gaussian_covariance(self):
         from exp_q4_fold import engine_matchgate, gaussian_init, gaussian_layer, haar_quats, matchgate_R_batch
         rng = np.random.default_rng(3)

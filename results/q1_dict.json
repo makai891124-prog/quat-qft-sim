@@ -483,5 +483,63 @@
   "pi_commutation X(pi)Z(a)=Z(-a)X(pi)": 1.2246003954062481e-16,
   "euler H = Z(pi/2)X(pi/2)Z(pi/2)": 2.220446049250313e-16
  },
- "runtime_s": 22.605852603912354
+ "K_dicke_composition": {
+  "splits": [
+   {
+    "n": 1,
+    "m": 1,
+    "merged_symmetric_dim": 3,
+    "direct_sum_dim": 4,
+    "block_tensor_dim": 4,
+    "clebsch_gordan_sector_dims": [
+     3,
+     1
+    ],
+    "projector_rank": 3,
+    "discarded_dim": 1,
+    "isometry_residual": 2.220446049250313e-16,
+    "projector_idempotence_residual": 1.1102230246251565e-16,
+    "collective_hamiltonian_intertwining_residual": 1.1102230246251565e-16
+   },
+   {
+    "n": 2,
+    "m": 3,
+    "merged_symmetric_dim": 6,
+    "direct_sum_dim": 7,
+    "block_tensor_dim": 12,
+    "clebsch_gordan_sector_dims": [
+     6,
+     4,
+     2
+    ],
+    "projector_rank": 6,
+    "discarded_dim": 6,
+    "isometry_residual": 0.0,
+    "projector_idempotence_residual": 1.1102230246251565e-16,
+    "collective_hamiltonian_intertwining_residual": 2.220446049250313e-16
+   },
+   {
+    "n": 3,
+    "m": 3,
+    "merged_symmetric_dim": 7,
+    "direct_sum_dim": 8,
+    "block_tensor_dim": 16,
+    "clebsch_gordan_sector_dims": [
+     7,
+     5,
+     3,
+     1
+    ],
+    "projector_rank": 7,
+    "discarded_dim": 9,
+    "isometry_residual": 2.220446049250313e-16,
+    "projector_idempotence_residual": 1.1102230246251565e-16,
+    "collective_hamiltonian_intertwining_residual": 2.220446049250313e-16
+   }
+  ],
+  "singlet_projected_norm": 0.0,
+  "product_01_projection_probability": 0.5000000000000001,
+  "local_Z_on_D21_leakage_probability": 1.0
+ },
+ "runtime_s": 29.617383241653442
 }

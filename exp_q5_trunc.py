@@ -178,6 +178,18 @@ def sec_a() -> dict:
 
 
 # ------------------------------------------------------------------------------- B: fully connected
+def dicke_split_isometry(n: int, m: int) -> np.ndarray:
+    """Embed K_(n+m) into K_n tensor K_m in normalized Dicke bases (small-system check)."""
+    if n < 0 or m < 0:
+        raise ValueError("Dicke block sizes must be nonnegative")
+    embedding = np.zeros(((n + 1) * (m + 1), n + m + 1))
+    for a in range(n + 1):
+        for b in range(m + 1):
+            embedding[a * (m + 1) + b, a + b] = math.sqrt(
+                math.comb(n, a) * math.comb(m, b) / math.comb(n + m, a + b))
+    return embedding
+
+
 def dicke_ops(n):
     j = n / 2
     m = np.arange(j, -j - 1, -1)  # |j, m>, m = j ... -j  (index 0 = all up = |0...0>)

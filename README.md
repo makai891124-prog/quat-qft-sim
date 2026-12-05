@@ -2,7 +2,7 @@
 
 **四元数矩阵量子场论：对应、折叠与经典涌现**（单机确定性浮点仿真，无外部噪声）
 
-📄 **Report (Chinese, 30 pages):** [`report/report.pdf`](report/report.pdf) · TeX sources in [`report/`](report/)
+📄 **Report (Chinese):** [`report/report.pdf`](report/report.pdf) · TeX sources in [`report/`](report/)
 
 This repository contains the code, raw data, figures and report for a reproducible numerical
 study of one idea: *rewrite standard quantum field theory in quaternion-matrix form
@@ -28,19 +28,42 @@ published tables, or a second code that shares nothing with the quaternion one.
 | **Q1** | Can QFT objects be written in `M_n(H)`? | Yes, term by term: 15 Clifford algebras, Dirac/Weyl/Maxwell, Lorentz group, lattice Wilson–Dirac, Higgs doublet — residuals ≤ 3.6e-14, all negative controls fail as expected. It is a **faithful encoding**, natural only for pseudoreal representations (SU(2), half-integer spin, T² = −1). QCD colour is complex; many-body tensor products need one shared global complex structure *J*. |
 | **Q2** | Does it work for a non-trivial interacting QFT? | 4-D SU(2) Yang–Mills with unit-quaternion links (Kennedy–Pendleton heat bath + overrelaxation, GPU). Plaquette within 0.33 % of strong coupling, ≤ 0.05 % of weak coupling (β ≥ 3.5), ≤ 0.06 % of Fingberg–Heller–Karsch (FHK) Table 8 for β ≥ 2.37; 12⁴/16⁴, hot start and fp32 agree. **Open problem:** three FHK points (β_c for N_τ = 4, 3, 2) lie 0.13 %, 1.3 %, 2.0 % above our zero-T values; an independent complex-matrix Metropolis code reproduces our numbers. The deviation tracks N_τ and is partly explained by finite-temperature lattices (N_τ = 4 matches FHK at +1σ), N_τ = 3 remains unexplained. Reported transparently, no data adjusted. |
 | **Q3** | Geometric algebra as a solver | Transverse-field Ising chain via `Cl(2N)` Majorana covariance up to N = 2048 (Hilbert dimension 2²⁰⁴⁸) in 11 s; central charge c = 0.50001, consistent with quaternion state-vector Lanczos (N ≤ 20) and the exact solution. |
-| **Q4** | Does "symmetry folding" control exponential growth? | Only for classes whose dynamical Lie algebra (DLA) is small: Gaussian/matchgate (`so(2n)`, run to n = 4096), stabilizer (n = 4096), permutation-symmetric, product states. One quartic Majorana term → DLA jumps to 510; quaternion (time-reversal) symmetry only reduces to `sp(2^{n-1})` (528 vs 1023) — **a factor of 2**. Clifford+T cost ∝ 2^{αt}, α ≈ 0.45–0.48. Exact random circuits to n = 26 reproduce Page entropy and Porter–Thomas. Volume-law entanglement by itself is *not* the hardness criterion. |
+| **Q4** | Does "symmetry folding" control exponential growth? | Different restricted structures work: Gaussian covariance and stabilizer tableaux (n = 4096), or dynamics inside a permutation-symmetric sector. Small DLA alone is not a universal simulation criterion; initialization and the chosen observables matter. Adding nearest-neighbour ZZ terms to the tested Gaussian generator set gives DLA dimension 510 at n = 5; the tested quaternion-symmetric set gives 528 vs 1023 — **about a factor of 2 in dimension, still exponential**. The sampled Clifford+T Pauli expansion grows as 2^{αt}, α ≈ 0.45–0.48, not a lower bound on every simulator. Exact random circuits to n = 26 reproduce Page entropy and Porter–Thomas. Volume-law entanglement alone is *not* the hardness criterion. |
 | **Q5** | Does a "self cross-product" suppress long-range entanglement? | `ṡ = bs − sb = 2 b × s` is exactly the zero-entanglement mean-field flow. Error ∝ n^−1.03 for all-to-all models (5.6e-5 at n = 4096), but it fails at t ≈ 1 for 1-D chaotic chains. MPS truncation of random circuits follows F ≈ f_χ^{N_gate}. Folded models run 10⁵ steps with no energy drift. Suppressing entanglement costs fidelity to the true dynamics — what survives is precisely the classical limit. |
 | **Q6** | Does classical particle physics emerge? | Yes, as a limit, in a fully closed system: Ehrenfest time (∝ ln j chaotic, ∝ j^0.52 regular, up to j = 2048); self-environment decoherence and a quantum-Darwinism plateau I = ln 2; Zitterbewegung of `M_2(H)` Dirac wave packets vanishing as 1/m². |
 
-**Bottom line.** The quaternion-matrix QFT is a faithful rewrite of standard QFT, not a new
-theory. In category-theoretic terms every working "fold" is a functor that turns ⊗ into ⊕,
-and such functors exist only for Gaussian (grade-2 Clifford), stabilizer, permutation-symmetric
-and product-state classes; quaternion structure alone contributes a constant factor. The local
-results are **consistent** with the quantum-advantage experiments of IBM, Google, USTC and
-others: their random circuits lie outside every known fold, and exact simulation of them costs
-∝ 2ⁿ here too.
+**Bottom line.** The tested quaternion-matrix dictionaries are faithful encodings, not a new
+theory or a proof of equivalence for every QFT. **There is no single tensor-to-direct-sum
+functor established here.** Gaussian and stabilizer simulation use compact update rules;
+Dicke simulation restricts to an invariant symmetric sector; mean field is generally an
+approximation. Each method requires appropriate initial states, dynamics and efficiently
+readable observables. These are examples, not an exhaustive classification of efficient
+simulation. The random circuits studied here do not preserve those exact restrictions;
+their full-state simulation costs ∝ 2ⁿ. This is compatible with quantum-advantage experiments,
+not a lower bound against all classical algorithms.
 
-**结论（中文）**：四元数矩阵 QFT 是标准 QFT 的忠实重写，而非新理论。所有有效的“折叠”都是把 ⊗ 变成 ⊕ 的函子，只存在于 Gaussian、稳定子、置换对称、乘积态几类；四元数结构本身只贡献常数因子 2。“自交叉乘积”就是零纠缠平均场，它压住纠缠的代价是偏离真实动力学，保留下来的恰好是经典极限。本机结果与 IBM、Google、USTC 等量子优越性实验相容。FHK 表 8 三点偏差作为开放问题如实列出。
+**结论（中文）**：已检验的四元数字典是忠实编码，不是新理论，也没有证明所有 QFT 的普遍等价。本报告**没有建立把张量积统一变成直和的函子**。Gaussian/稳定子使用紧凑更新，Dicke 使用不变对称扇区，平均场通常是近似；必须分别说明初态、门集与读出条件。这些是已验证实例，不是高效模拟方法的穷尽分类。“自交叉乘积”平均场压住纠缠的代价是偏离真实动力学。所测随机线路的完整态矢法仍有指数代价，与量子优越性实验相容，但不构成所有经典算法的下界。FHK 表 8 三点偏差仍作为开放问题保留。
+
+### Correction: Dicke composition / 更正：Dicke 复合规则
+
+For `K_n = Sym^n(C²)`, combining two separately symmetric blocks gives `K_n ⊗ K_m`,
+of dimension `(n+1)(m+1)`. Clebsch–Gordan decomposition gives
+`K_n ⊗ K_m ≅ K_(n+m) ⊕ K_(n+m-2) ⊕ ... ⊕ K_|n-m|`.
+The globally symmetric sector `K_(n+m)` has dimension `n+m+1`, **not**
+`dim(K_n ⊕ K_m) = n+m+2`. Selecting the highest-spin sector is a projection, not an
+invertible tensor-to-direct-sum rule. For two spins it discards the singlet, and `|01⟩`
+has projection probability 1/2. A local Z on `|D₂¹⟩` leaves the symmetric sector completely.
+
+归一化 Dicke 分块嵌入的系数为
+`sqrt(C(n,a) C(m,b) / C(n+m,a+b))`。它满足 `V†V = I`，但 `VV†` 只是投影。
+Q5/Q6 的集体动力学保持全对称扇区，且初态位于其中，所以原有降维实验仍有效；
+任意初态或局部门不满足这一保证。原版 §10、摘要与 README 的“统一指数函子”
+结论已撤回。更正不改变 Q2–Q6 原始数据。
+
+Reproduce the new checks with `python exp_q1_dict.py` (section `K_dicke_composition` in
+`results/q1_dict.json`) or the tests below. They compare the split isometry with an independent
+computational-basis construction, check lost sectors, and verify collective-Hamiltonian
+evolution inside the symmetric subspace.
 
 ---
 
@@ -51,7 +74,7 @@ others: their random circuits lie outside every known fold, and exact simulation
 | `qsv.py` | Quaternion state-vector engine: n qubits stored as a real tensor `(2,)^n × 2`, one shared complex structure *J*; single-qubit gates are unit quaternions. Taken from quat-qec-sim (only a `cuda_sync` helper added). fp64/fp32, CPU or CUDA. |
 | `quat_prims.py` | Quaternion multiply / exp / associative scan (torch), used for Q2 link products. |
 | `qmat.py` | `M_n(H)` matrices: left/right regular representations, products, conjugate transpose, complex adjoint χ, `Cl(p,q)` generator search and relation residuals. |
-| `exp_q1_dict.py` | Q1: Clifford periodic table, Dirac/Maxwell/Wilson–Dirac/Lorentz, Spin(4)/Higgs, Frobenius–Schur indicators, random-matrix threefold way, categorical functors, ZX calculus. |
+| `exp_q1_dict.py` | Q1: Clifford periodic table, Dirac/Maxwell/Wilson–Dirac/Lorentz, Spin(4)/Higgs, Frobenius–Schur indicators, random-matrix threefold way, realification, ZX calculus, Dicke composition/projection checks. |
 | `exp_q2_lgt.py` | Q2: 4-D SU(2) lattice gauge theory, unit-quaternion links. Options: `--shard k/K`, `--merge`, `--quick` (20+40 sweeps smoke test, a few minutes). **Requires CUDA.** |
 | `exp_q2_indep.py` | Q2 independent cross-check: numpy complex 2×2 matrices, CPU Metropolis, no shared code. Options: `--L`, `--Nt`, `--betas`, `--therm`, `--meas`. |
 | `exp_q3_ising.py` | Q3: transverse-field Ising — quaternion Lanczos and `Cl(2N)` Majorana covariance. |
@@ -60,7 +83,7 @@ others: their random circuits lie outside every known fold, and exact simulation
 | `exp_q5_trunc.py` | Q5: self cross-product (mean field), all-to-all Dicke, MPS truncation, long-run stability. Option `--sections ABCD`. |
 | `exp_q6_emerge.py` | Q6: kicked top Ehrenfest time, closed-system decoherence & quantum Darwinism, `M_2(H)` Dirac packets. |
 | `make_figs.py` | Builds all figures from `results/*.json` into `results/fig/` and `report/fig/`. |
-| `tests/test_qft.py` | 10 fast regression tests. |
+| `tests/test_qft.py` | 13 regression tests, including Dicke composition, information loss and invariant-sector evolution. |
 | `results/` | All JSON data and logs used by the report (Q2 has per-shard logs `q2_log_s0..s3.txt`). |
 | `report/` | LaTeX sources, figures and the compiled `report.pdf`. |
 

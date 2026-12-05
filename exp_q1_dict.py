@@ -10,8 +10,9 @@ Sections (each returns plain numbers that are written to results/q1_dict.json):
   F  Spin(4) = Sp(1) x Sp(1), H (x) H^op = M_4(R), magic basis SU(2)xSU(2) -> SO(4)
   G  Frobenius-Schur indicators (threefold way) for SU(2) and SU(3) irreps by Weyl integration
   H  Quaternion-Hermitian random matrices: Kramers pairs and level-spacing ratio (GOE/GUE/GSE)
-  I  Category level: realification functor laws, failure of strict monoidality, the shared-complex-structure fix
+  I  Category level: realification functor laws, failure of strong monoidality, the shared-complex-structure fix
   J  ZX-calculus rules as quaternion identities
+  K  Dicke composition: highest-spin embedding, discarded sectors, collective dynamics and leakage
 """
 
 from __future__ import annotations
@@ -611,13 +612,53 @@ def sec_j_zx():
     return worst
 
 
+# =============================================================================================== K
+def sec_k_dicke_composition():
+    from exp_q5_trunc import dicke_ops, dicke_split_isometry, fc_H_dicke
+
+    rows = []
+    for n, m in ((1, 1), (2, 3), (3, 3)):
+        V = dicke_split_isometry(n, m)
+        P = V @ V.T
+        Zn, Xn = dicke_ops(n)
+        Zm, Xm = dicke_ops(m)
+        Z = np.kron(Zn, np.eye(m + 1)) + np.kron(np.eye(n + 1), Zm)
+        X = np.kron(Xn, np.eye(m + 1)) + np.kron(np.eye(n + 1), Xm)
+        H = -4 * Z @ Z / (n + m) - X
+        H_sym, _, _ = fc_H_dicke(n + m, 1.0, 0.5)
+        rank = int(np.linalg.matrix_rank(P))
+        rows.append({
+            "n": n, "m": m,
+            "merged_symmetric_dim": V.shape[1],
+            "direct_sum_dim": (n + 1) + (m + 1),
+            "block_tensor_dim": V.shape[0],
+            "clebsch_gordan_sector_dims": [n + m - 2 * r + 1 for r in range(min(n, m) + 1)],
+            "projector_rank": rank, "discarded_dim": V.shape[0] - rank,
+            "isometry_residual": float(np.max(np.abs(V.T @ V - np.eye(n + m + 1)))),
+            "projector_idempotence_residual": float(np.max(np.abs(P @ P - P))),
+            "collective_hamiltonian_intertwining_residual": float(np.max(np.abs(H @ V - V @ H_sym))),
+        })
+    V = dicke_split_isometry(1, 1)
+    P = V @ V.T
+    singlet = np.array([0.0, 1.0, -1.0, 0.0]) / math.sqrt(2)
+    product_01 = np.array([0.0, 1.0, 0.0, 0.0])
+    local_z = np.kron(ZR, np.eye(2))
+    return {
+        "splits": rows,
+        "singlet_projected_norm": float(np.linalg.norm(V.T @ singlet)),
+        "product_01_projection_probability": float(np.linalg.norm(V.T @ product_01) ** 2),
+        "local_Z_on_D21_leakage_probability": float(np.linalg.norm((np.eye(4) - P) @ local_z @ V[:, 1]) ** 2),
+    }
+
+
 def main():
     t0 = time.time()
     out = {}
     for key, fn in (("A_clifford_table", sec_a_clifford_table), ("B_dirac", sec_b_dirac), ("C_lorentz", sec_c_lorentz),
                     ("D_maxwell", sec_d_maxwell), ("E_wilson_dirac", sec_e_wilson), ("F_spin4", sec_f_spin4),
                     ("G_frobenius_schur", sec_g_frobenius_schur), ("H_random_matrix", sec_h_rmt),
-                    ("I_category", sec_i_category), ("J_zx", sec_j_zx)):
+                    ("I_category", sec_i_category), ("J_zx", sec_j_zx),
+                    ("K_dicke_composition", sec_k_dicke_composition)):
         t = time.time()
         out[key] = fn()
         print(f"[{key}] {time.time() - t:.2f}s")
