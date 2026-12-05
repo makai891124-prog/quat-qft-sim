@@ -1,0 +1,37 @@
+\section{任务拆解与可检验的提法}
+
+\subsection{原始需求}
+本报告回应的需求可以拆成六个相互衔接的问题。每个问题都改写成\textbf{有明确判据、可被数值否证}的形式：
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{0.6cm}p{4.6cm}X p{1.2cm}@{}}
+\toprule
+编号 & 原始提法 & 本报告中的可检验提法 & 实验\\
+\midrule
+Q1 & 把经典量子场论翻译为四元数结构的矩阵模式，能否与现有量子场论一一对应 &
+在 $M_n(\Hq)$ 中构造 Clifford 代数 $Cl(p,q)$、Dirac/Weyl/Maxwell 方程、Lorentz 群、格点 Wilson–Dirac 算符、$SU(2)$ 规范联络；以“表示是否忠实、关系残差是否为机器精度、负对照是否失败”为判据 & Q1\\
+Q2 & 用四元数矩阵 QFT 做非平凡场论计算 &
+四维 $SU(2)$ 纯规范 Yang–Mills：链变量直接是单位四元数；与强/弱耦合级数及文献 Monte Carlo 表逐点对照 & Q2\\
+Q3 & 结合 Clifford 几何代数 &
+横场 Ising 链 $\leftrightarrow$ Jordan–Wigner Majorana $\leftrightarrow$ $Cl(2N)$；四元数态矢 Lanczos 与解析解、CFT 中心荷 $c=1/2$ 对照 & Q3\\
+Q4 & 对称性复用折叠能否控制指数增长 &
+把“折叠”精确定义为\textbf{李代数闭包维数}与\textbf{可高效经典模拟的结构}；逐类测量：matchgate/Gaussian、稳定子、时间反演（四元数）对称、Clifford+T、随机线路 & Q4\\
+Q5 & 系统模型的自我交叉乘积能否压制长程纠缠的指数增长 &
+四元数对易子 $[b,s]=2\,b\times s$ 给出的“自交叉积”闭合动力学就是平均场（自旋相干态）截断；测量其相对精确演化的误差随配位数 $n$、时间 $t$ 的标度；并与 MPS 键维截断对照 & Q5\\
+Q6 & 真实量子行为能否退化到经典粒子模型并一致涌现 &
+在不注入任何外部噪声的封闭系统中：踢转子 $j\to\infty$ 的 Ehrenfest 时间、纯幺正系统–环境模型的退相干与量子达尔文主义平台、$M_2(\Hq)$ 中 Dirac 波包的经典速度与 Zitterbewegung 消失 & Q6\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{方法学约束}
+\begin{itemize}
+\item \textbf{无外部噪声}：所有演化都是确定性浮点运算（float64 为主，个别对照用 float32）。伪随机数（固定种子）只用于两件事：(i) Monte Carlo 抽样（Q2 热浴本身就是统计方法）；(ii) 选择随机门/随机初态。演化本身不含任何噪声项。
+\item \textbf{独立参照}：每个“四元数实现”的结果都配一个\textbf{不同算法路径}的参照——复矩阵 \code{complex128}、解析解、级数展开、文献表格、或另一种表示（例如 Gaussian 协方差矩阵、稳定子表）。
+\item \textbf{负对照}：凡是声称“某结构成立”，都同时给出一个应当失败的对照（例如 $Cl(1,3)$ 不能嵌入 $M_4(\R)$、时间反演的 Maxwell 组合、$L(p)R(q)$ 不是 matchgate 的交缠子）。
+\item \textbf{可复现}：全部脚本、JSON 结果与测试随仓库开源；附录 A 给出逐条复现命令。
+\end{itemize}
+
+\begin{warnbox}[title={预先声明的术语边界}]
+“四元数矩阵量子场论”在本报告中指：\textbf{把标准量子场论的算符、态与对称性用 $\Hq$ 上的矩阵与右向复结构重新编码}。这是一种\textbf{表示（编码）}，不是一个与标准模型竞争的新物理理论。文献中另有 Adler 意义下的“四元数量子力学”（态空间是 $\Hq$-模、不存在全局复结构），它是\textbf{不同}的理论；第 3 节总结了它的实验地位，第 4.8 节给出了它在多体张量积上的结构困难。
+\end{warnbox}

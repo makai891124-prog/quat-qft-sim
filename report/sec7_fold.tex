@@ -1,0 +1,145 @@
+\section{Q4：对称性折叠——指数代价何时能变成多项式}
+\label{sec:fold}
+
+本节检验“对称性复用折叠”是否控制指数增长。操作性定义如下：若存在一个从 $2^n$ 维态到 $\mathrm{poly}(n)$ 个实数的映射，它与某一类门的作用对易，并且能读出所关心的可观测量，就称该类门可以“折叠”。程序为 \code{exp\_q4\_fold.py}，总耗时 612 s，与 Q2、Q5 共享同一块 GPU。随机性只来自带种子的伪随机数，用于\emph{选择}门，演化本身是确定性浮点运算。
+
+\subsection{Clifford 代数折叠：matchgate $=$ 四元数对 $=$ $SO(4)$ 转子}
+两比特 matchgate $G(A,B)$ 在偶宇称子空间 $\{|00\rangle,|11\rangle\}$ 上作用 $A\in SU(2)$，在奇宇称子空间 $\{|01\rangle,|10\rangle\}$ 上作用 $B\in SU(2)$。经 Jordan–Wigner 变换，它把 4 个局域 Majorana 算符 $c_a$ 线性地变为彼此的组合：$G^\dagger c_aG=\sum_bR_{ab}c_b$，其中 $R\in SO(4)$。把 $c_a$ 看作 $\Hq\cong\R^4$ 的基，并把 $A,B$ 写成单位四元数 $p,q$，就得到四元数表述
+\[
+R\;\cong\;L(p)\,R(\bar q):\quad x\longmapsto p\,x\,\bar q,\qquad SO(4)\cong\big(SU(2)\times SU(2)\big)/\mathbb Z_2 .
+\]
+这正是 $Cl(4)$ 中二阶元生成的 rotor 在一阶元上的作用，即第 10.2 节所说的“几何代数折叠”。数值核验（8 组 Haar 随机 $p,q$）：
+\begin{itemize}
+\item 引擎只用四元数核（CX、受控单比特四元数门）实现 $G(A,B)$，与显式 $4\times4$ 矩阵的差为 $\sci{1.4}{-16}$。
+\item $G^\dagger c_aG\in\mathrm{span}\{c_b\}$ 的残差为 $\sci{1.1}{-16}$；$R$ 的正交性和 $\det R=1$ 的残差为 $\sci{8.9}{-16}$。
+\item 交缠子空间维数（同时满足 $R\,O=O\,M$ 的 $O$ 的个数）：$M=L(p)R(\bar q)$ 与 $M=L(q)R(\bar p)$ 时为 1，$M=L(p)R(q)$ 与 $M=L(p)L(q)$ 时为 0。所以 matchgate 的 Majorana 作用\emph{恰好}与四元数对 $(p,\bar q)$ 的双边乘法等价，且等价映射在相差常数倍的意义下唯一。
+\end{itemize}
+
+\subsection{Gaussian 折叠：$2^n$ 维态 $\to$ $2n\times2n$ 协方差矩阵}
+\textbf{$n=20$ 逐比特核对.} 取深度 40 的 matchgate 砖墙线路，共 380 个 Haar 随机门。比较四元数引擎（$2^{20}$ 维态矢）与折叠侧（$40\times40$ 实反对称协方差矩阵 $\Gamma\to R\Gamma R^T$）：$\max_j|\Delta\langle Z_j\rangle|=\sci{3.9}{-16}$；$\max_j|\Delta\langle X_jX_{j+1}\rangle|=\sci{5.3}{-16}$；非局域弦 $X_1Z\cdots ZX_k$ 的期望值差 $\sci{1.2}{-16}$；半链纠缠熵 $S_{10}=2.876$，两侧之差 $\sci{9.7}{-13}$。耗时为引擎 1.55 s，折叠侧 0.044 s。
+
+\textbf{大 $n$（只跑折叠侧）.} 纯态条件 $\Gamma^2=-\mathbb 1$ 的残差始终 $\le\sci{8.5}{-15}$。
+\begin{center}\small
+\begin{tabular}{@{}rrrrccc@{}}
+\toprule
+$n$ & 深度 & 门数 & 时间 & $S_{n/2}$ & $S_{n/2}/(\tfrac n2\ln2)$ & 折叠维数 / 希尔伯特维数\\
+\midrule
+64 & 64 & 2\,048 & 0.039 s & 3.86 & 0.174 & $128$ / $2^{64}$\\
+256 & 256 & 32\,768 & 0.32 s & 7.41 & 0.084 & $512$ / $2^{256}$\\
+1024 & 1024 & 524\,288 & 6.4 s & 14.47 & 0.041 & $2048$ / $2^{1024}$\\
+2048 & 1024 & 1\,048\,576 & 17.0 s & 14.32 & 0.020 & $4096$ / $2^{2048}$\\
+4096 & 1024 & 2\,097\,152 & 65.0 s & 14.57 & 0.010 & $8192$ / $2^{4096}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+随机 matchgate 砖墙线路的纠缠只随深度扩散式增长，$S\approx0.45\sqrt{\rm depth}$，与 Swann–Bernard–Nahum 对随机自由费米子线路的结果一致\cite{swann}。
+
+\textbf{体积律不等于难.} 直接取 Haar 随机的 $O\in SO(2n)$，令 $\Gamma=O\Gamma_0O^T$，得到“典型”的 Gaussian 态。其纠缠满足\emph{体积律}，并与 Bianchi–Hackl–Kieburg 的精确平均值公式\cite{bhk}吻合：
+\begin{center}\small
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$n$ & $S_{n/2}$（本机） & BHK 平均 & $S_{n/2}/(\tfrac n2\ln2)$ & 热力学极限 $(2\ln2-1)/\ln2$\\
+\midrule
+20 & 4.022 & 3.943 & 0.580 & \multirow{4}{*}{0.5573}\\
+256 & 49.652 & 49.523 & 0.5596 & \\
+1024 & 197.897 & 197.860 & 0.5576 & \\
+4096 & 791.257 & 791.208 & 0.5574 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+$n=4096$ 时相对偏差为 $\sci{6}{-5}$。这些态的纠缠是最大值的 56\%，但经典模拟只需 $8192\times8192$ 的矩阵。因此，\textbf{纠缠熵的大小本身不是量子优越性的判据}，关键在于态是否落在某个可折叠的轨道上。
+
+\subsection{动力学李代数：折叠能力的精确计数}
+对每组生成元 $\{\mathbf iP_k\}$ 计算其李闭包（反复取对易子并做 Gram–Schmidt，容差 $10^{-9}$）。闭包的维数就是该门集能到达的幺正群的维数。
+\begin{center}\small
+\begin{tabular}{@{}lcccc l@{}}
+\toprule
+生成元 & $n=2$ & $n=3$ & $n=4$ & $n=5$ & 识别\\
+\midrule
+Gaussian：$Z_j$，$X_jX_{j+1},Y_jY_{j+1},X_jY_{j+1},Y_jX_{j+1}$ & 6 & 15 & 28 & 45 & $\mathfrak{so}(2n)=n(2n-1)$\\
+Gaussian $+\,Z_jZ_{j+1}$ & 7 & 30 & 126 & 510 & $\mathfrak{su}(2^{n-1})^{\oplus2}$（$n\ge3$）\\
+$\mathcal J$ 对易（奇权重：$X_j,Y_j,Z_j$ 及 3-局域 $XXX,YYY,ZZZ$） & 6 & 36 & 120 & 528 & $\mathfrak{sp}(2^{n-1})$ / $\mathfrak{so}(2^n)$\\
+时间反演偶的 2-局域哈密顿量 & 15 & 63 & 255 & 1023 & $\mathfrak{su}(2^n)$\\
+一般：$X_j,Z_j,Z_jZ_{j+1}$ & 15 & 63 & 255 & 1023 & $\mathfrak{su}(2^n)=4^n-1$\\
+\midrule
+$\mathcal J^2=(-1)^n$ & $+1$ & $-1$ & $+1$ & $-1$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+这里 $\mathcal J=(\mathbf iY)^{\otimes n}K$ 是反幺正的时间反演。$\mathbf iP$ 与 $\mathcal J$ 对易当且仅当 Pauli 串 $P$ 的权重为奇数；闭包中所有元素都满足 $\max|\mathcal JA\mathcal J^{-1}-A|=0$。$n$ 为奇数时 $\mathcal J^2=-1$，即四元数结构，DLA 恰为 $\mathfrak{sp}(2^{n-1})$：$n=3$ 时 $36=4\cdot9$，$n=5$ 时 $528=16\cdot33$。$n$ 为偶数时 $\mathcal J^2=+1$，即实结构，DLA 为 $\mathfrak{so}(2^n)$：$n=4$ 时为 120。三点结论：
+\begin{enumerate}
+\item Gaussian 类是多项式的（$45$ 对比 $1023$），并且这一点不依赖于四元数。
+\item 只加入一个四 Majorana 项 $ZZ$，维数就跳到 $2(4^{n-1}-1)$，即两个宇称扇区里各自的完整 $\mathfrak{su}$。
+\item 四元数（$\mathcal J^2=-1$）对称性把 $4^n-1$ 降到 $\approx4^n/2$，只省一个常数因子。这就是第 4 节中“四元数结构是约束而不是压缩”的李代数版本。
+\end{enumerate}
+与 Wiersema 等对二体自旋链 DLA 的完整分类\cite{wiersema}一致：凡是多项式维数的 DLA，都对应自由费米子或其平凡推广。
+
+\subsection{稳定子折叠：Clifford 群与二元八面体群 $2O$}
+单比特 Clifford 群在四元数语言下是有限群。由 $H\leftrightarrow(0,\tfrac1{\sqrt2},0,\tfrac1{\sqrt2})$ 与 $S\leftrightarrow(\cos\tfrac\pi4,0,0,\sin\tfrac\pi4)$ 用四元数乘法生成的闭包，阶为 48，即\textbf{二元八面体群 $2O$}；模去 $\pm1$ 后阶为 24，即八面体旋转群。$2O$ 包含全部 24 个 Hurwitz 单位，也就是二元四面体群 $2T$。
+
+多比特 Clifford 线路用自编的 Aaronson–Gottesman 表\cite{aaronson}折叠：$2n\times(2n+1)$ 个比特，每门 $O(n)$ 次操作。先在 $n=12$ 上用四元数引擎逐项核验（300 个随机 Clifford 门）：$2n$ 个稳定子期望值与表中符号的差 $\le\sci{1.6}{-15}$；全部 11 个切分的纠缠熵（由 GF(2) 秩计算）与引擎 SVD 的差 $\le\sci{5.8}{-13}$ bit。然后只跑折叠侧，每组 $20n$ 个随机门：
+\begin{center}\small
+\begin{tabular}{@{}rrrcc@{}}
+\toprule
+$n$ & 门数 & 时间 & $S_{n/2}$（bit） & 最大值 $n/2$\\
+\midrule
+64 & 1\,280 & 0.004 s & 32 & 32\\
+256 & 5\,120 & 0.026 s & 127 & 128\\
+1024 & 20\,480 & 0.62 s & 509 & 512\\
+2048 & 40\,960 & 3.39 s & 1021 & 1024\\
+4096 & 81\,920 & 33.8 s & — & 2048\\
+\bottomrule
+\end{tabular}
+\end{center}
+随机稳定子态的纠缠几乎是最大值，但模拟代价只是多项式。这是“体积律不等于难”的第二个独立例子。
+
+\subsection{两种折叠之外：Clifford$+T$ 与随机线路}
+\textbf{Clifford$+T$.} 每层对每个比特随机施加 $H$、$S$ 或 $SH$，再加一层 CX 砖墙，最后在一个随机比特上加一个 $T$ 门；共 40 层、40 个 $T$。在 Heisenberg 绘景下传播 $Z_{n/2}$（Pauli 路径展开）：
+\begin{center}\small
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+$n$ & 最终 Pauli 项数 & 去掉 $T$ 后 & $\langle Z\rangle$ 与引擎之差 & $\log_2(\text{项数})$/每个 $T$ & 时间\\
+\midrule
+8 & 56\,181（上限 $4^8=65\,536$） & 1 & $\sci{1.7}{-15}$ & 0.448 & 1.8 s\\
+12 & 222\,926（上限 $4^{12}\approx\sci{1.7}{7}$） & 1 & $\sci{2.3}{-15}$ & 0.483 & 9.0 s\\
+\bottomrule
+\end{tabular}
+\end{center}
+不含 $T$ 门时，项数始终为 1，因为 Clifford 门把 Pauli 串映为 Pauli 串。每加一个 $T$ 门，项数约乘以 $2^{0.45\text{--}0.48}$，直到 $n=8$ 时撞上 $4^n$ 上限。这与“$T$ 门数决定稳定子秩/路径数”的已知结论\cite{bravyi_gosset}一致，也印证了第 10 节的判断：两种折叠（Clifford 代数与 Clifford 群）之外，代价按 $2^{\alpha t}$ 增长。
+
+\textbf{随机线路采样（RCS）.} 每层对每个比特作用 Haar 随机单位四元数，再加一层 CZ 砖墙。$n\le24$ 时深度为 $4n$，$n=26$ 时为 $2n$。全部在四元数引擎上精确演化（fp64）：
+\begin{center}\small
+\begin{tabular}{@{}rrrrccccc@{}}
+\toprule
+$n$ & 深度 & 态矢内存 & 时间 & s/层 & $2^n\sum p^2$ & $S_{n/2}/S_{\rm Page}$ & $\chi_{99\%}/\chi_{\max}$ & 范数$-1$\\
+\midrule
+8 & 32 & 4 KiB & 0.33 s & 0.010 & 2.119 & 0.9836 & 13/16 & $\sci{-1.1}{-15}$\\
+12 & 48 & 64 KiB & 0.55 s & 0.012 & 2.003 & 0.99913 & 50/64 & $\sci{-6.4}{-15}$\\
+16 & 64 & 1 MiB & 0.81 s & 0.013 & 1.990 & 0.99910 & 197/256 & $\sci{-3.3}{-15}$\\
+20 & 80 & 16 MiB & 1.58 s & 0.020 & 1.9989 & 0.99974 & 789/1024 & $\sci{-1.6}{-14}$\\
+22 & 88 & 64 MiB & 8.4 s & 0.096 & 1.9986 & 0.99983 & 1578/2048 & $\sci{-6}{-16}$\\
+24 & 96 & 256 MiB & 78.8 s & 0.82 & 2.0002 & 0.99990 & 3157/4096 & $\sci{3.8}{-15}$\\
+26 & 52 & 1 GiB & 134.1 s & 2.58 & 2.0047 & — & — & $\sci{-8.4}{-15}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+三个指纹都与理论一致。
+\begin{itemize}
+\item 半链纠缠趋于 Page 值\cite{page}，$S_{n/2}/S_{\rm Page}\to1$。
+\item 碰撞概率 $2^n\sum p^2$ 趋于 Porter–Thomas 值 $2\cdot2^n/(2^n+1)\approx2$。
+\item 达到 99\% 截断权重所需的 Schmidt 数 $\chi_{99\%}$ 始终是最大值 $2^{n/2}$ 的约 77\%，MPS 截断没有任何压缩可言。
+\end{itemize}
+$n=26$ 的碰撞概率比 Porter–Thomas 高 0.23\%，超出单个 Haar 态的统计涨落 $\sqrt{20/2^n}\approx\sci{5.5}{-4}$。原因是这一点的深度只有 $2n$。补充程序 \code{exp\_q4f\_depth.py} 在 $n=20$ 上取 4 个种子，测得碰撞概率与 Porter–Thomas 值之比在深度 10、20、30、40、80 处分别为 2.574、1.199、1.042、1.0096、0.9998，超出量随深度指数衰减，与反集中理论\cite{dalzell}一致。按 $n\lambda^{\rm depth}$ 外推，$n=26$、深度 52 处约为 0.2\%，与观测值相符；这是有限深度效应，不是浮点误差。
+
+墙钟时间：$n\le16$ 时由 kernel 启动延迟主导（约 0.01 s/层）；$n\ge20$ 后转为内存带宽主导，随 $2^n$ 增长。$n=22\to26$ 期间同一 GPU 上还在运行 Q2、Q5，因此这几点的计时偏高：$n=20\to26$ 增长了 131 倍，理想值为 $2^6=64$ 倍。态矢内存则严格 $\propto2^n$：fp64 时 $2^{n+1}\times8$ 字节，$n=26$ 时为 1 GiB。外推到 Sycamore 的 53 比特需约 144 PB，到 Zuchongzhi 3.0 的 105 比特则需约 $\sci{6.5}{17}$ PB。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_q4.pdf}
+\caption{Q4 对称性折叠。(a) 每门墙钟时间：Gaussian 协方差与稳定子表为多项式，随机线路态矢为指数（$n\ge22$ 的点受并发任务影响偏高）；(b) 半链纠缠占最大值的比例：Haar 随机 Gaussian 态为体积律（与 BHK 解析平均一致），随机稳定子态接近最大，二者都可高效模拟；(c) 动力学李代数维数：只有 Gaussian 类为多项式，$\mathcal J$ 对易（四元数）类为 $\approx4^n/2$；(d) Clifford$+T$ 线路中 Pauli 项数随 $T$ 门数指数增长；(e) 随机线路的时间与内存 $\propto2^n$；(f) 随机线路的三个指纹：Page 纠缠、Porter–Thomas 碰撞概率与 MPS 不可压缩性。}
+\label{fig:q4}
+\end{figure}
+
+\begin{okbox}[title=Q4 结论]
+“对称性复用折叠”\textbf{只对特定类有效，且对这些类是精确的}：Gaussian（$Cl(2n)$ 二阶元、$\mathfrak{so}(2n)$）、稳定子（Clifford 群、$Sp(2n,\mathbb F_2)$）、置换对称（第 8、9 节）。在这些类里，本机可以精确处理 4096 个比特，其中包括纠缠满足体积律的态。四元数（时间反演）对称性在李代数层面只把 $\mathfrak{su}(2^n)$ 降为 $\mathfrak{sp}(2^{n-1})$，节省因子约为 2。一旦加入四阶 Majorana 项或 $T$ 门，折叠立即失效，代价回到 $2^n$ 或 $2^{\alpha t}$。随机线路采样恰好处在所有折叠之外，本机的结果（Page、Porter–Thomas、$\propto2^n$）与量子优越性实验的前提完全一致。
+\end{okbox}

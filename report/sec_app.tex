@@ -1,0 +1,53 @@
+\section{复现说明}
+\label{app:repro}
+
+\subsection{环境}
+Python 3.10，numpy 2.2，scipy 1.15，torch 2.5（CUDA 12.1），matplotlib 3.10。Q2 需要 CUDA GPU；其余脚本在没有 CUDA 时由 \code{qsv.QuatSV} 自动退回 CPU，只是速度慢。安装：\code{pip install -r requirements.txt}。
+
+\subsection{文件}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{4.0cm}X@{}}
+\toprule
+文件 & 内容\\
+\midrule
+\code{qsv.py} & 四元数态矢引擎：$n$ 比特态是形状 $(2,)^{n}\times2$ 的实张量（$2^{n+1}$ 个实数，所有比特共享同一复结构 $J$）。单比特门把被它混合的振幅对 $(a,b)$ 看作一个四元数，作用是左乘单位四元数；相位是右乘 $\cos\phi-\sin\phi\,\mathbf k$；两比特门是受控形式。支持 fp64/fp32\\
+\code{quat\_prims.py} & 四元数乘法、指数与结合扫描（torch），供 Q2 的链变量乘积使用\\
+\code{qmat.py} & $M_n(\Hq)$ 矩阵：左/右正则表示、复伴随 $\chi$、Clifford 代数构造与检查\\
+\code{exp\_q1\_dict.py} & Q1：Clifford 周期表、Dirac/Maxwell/Lorentz、Wilson–Dirac、$Spin(4)$/Higgs、FS 指标、RMT、范畴函子、ZX\\
+\code{exp\_q2\_lgt.py} & Q2：四维 $SU(2)$ 格点规范（单位四元数链变量，Kennedy–Pendleton 热浴 + 过松弛）。可断点续算；\code{--shard k/K} 只跑第 $k$ 个分片，\code{--merge} 合并分片文件\\
+\code{exp\_q2\_indep.py} & Q2 的独立核对：\code{numpy} 复 $2\times2$ 矩阵、CPU 多次命中 Metropolis，与 \code{exp\_q2\_lgt.py} 不共享代码。\code{--L}、\code{--Nt}（有限温度）、\code{--betas}\\
+\code{exp\_q3\_ising.py} & Q3：横场 Ising 链，四元数引擎 Lanczos 与 $Cl(2N)$ Majorana 协方差矩阵\\
+\code{exp\_q4\_fold.py} & Q4：matchgate/Gaussian、DLA 闭包、稳定子表、Clifford+$T$ Pauli 路径、随机线路\\
+\code{exp\_q4f\_depth.py} & Q4-F 补充：$n=20$ 随机线路碰撞概率随深度趋于 Porter–Thomas\\
+\code{exp\_q5\_trunc.py} & Q5：自交叉积平均场、全连接 Dicke、MPS 截断、长时间稳定性；\code{--sections} 只重跑指定节\\
+\code{exp\_q6\_emerge.py} & Q6：踢转子、封闭系统退相干与达尔文主义、$M_2(\Hq)$ Dirac 波包\\
+\code{make\_figs.py} & 从 \code{results/*.json} 生成全部图\\
+\code{tests/test\_qft.py} & 10 个单元测试（约 20 s）\\
+\code{results/} & 本报告使用的全部 JSON 与日志\\
+\code{report/} & 本报告的 \LaTeX{} 源文件与图\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{命令与耗时}
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+命令 & 本机耗时\\
+\midrule
+\code{python -m unittest discover -s tests -v} & 21 s\\
+\code{python exp\_q1\_dict.py} & 23 s\\
+\code{python exp\_q2\_lgt.py} & 8201 s（GPU；各点耗时之和）\\
+\quad 或 \code{--shard 0/4} $\ldots$ \code{--shard 3/4}，再 \code{--merge} & 4 进程共用一块 GPU，墙钟约 50 min\\
+\code{python exp\_q2\_indep.py ...}（文件头 5 条命令） & 共 603 s（CPU）\\
+\code{python exp\_q3\_ising.py} & 60 s\\
+\code{python exp\_q4\_fold.py} & 612 s\\
+\code{python exp\_q4f\_depth.py} & 26 s\\
+\code{python exp\_q5\_trunc.py} & 2235 s；\code{--sections B} 单独重跑 370 s\\
+\code{python exp\_q6\_emerge.py} & 172 s\\
+\code{python make\_figs.py} & $\sim$5 s\\
+\code{cd report \&\& tectonic -X compile report.tex} & $\sim$40 s\\
+\bottomrule
+\end{tabular}
+\end{center}
+所有随机性来自固定种子的 \code{numpy.random.default\_rng}（Q2 另用 \code{torch.Generator}），种子写在各脚本的 \code{main()} 中。

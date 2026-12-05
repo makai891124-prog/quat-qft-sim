@@ -1,0 +1,49 @@
+\section{本地可调用资源盘点}
+
+本次工作先盘点了作者本地与 GitHub 账号 \code{makai891124-prog} 名下公开仓库里\textbf{与四元数/Clifford/量子仿真直接相关}的部件，再决定哪些作为基座、哪些只作为先前结果引用。下表只列公开部件；未公开的本地原型不在此列出，也\textbf{没有}被复制进本仓库。
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{4.3cm}X p{3.4cm}@{}}
+\toprule
+部件（公开仓库） & 内容 & 本次用途\\
+\midrule
+\code{quat-qec-sim/qsv.py} & 四元数浮点态矢引擎：振幅以 $(\mathrm{Re},\mathrm{Im})$ 实张量存储，单比特门是单位四元数 $\in SU(2)$，受控门、Pauli 期望、投影；已有 12 比特随机线路对 \code{complex128} 误差 $<\sci{5}{-14}$ 的测试 & \textbf{直接复用}（Q3--Q6 的精确参照/被测引擎）\\
+\code{quat-qec-sim/}\allowbreak\code{quat\_prims.py} & \code{quat\_mul}/\code{quat\_exp}/并行四元数扫描 (torch) & Q2 的链变量乘法\\
+\code{DAS-AGI/das\_agi/}\allowbreak\code{clifford.py} & $Cl(n,0)$ 的矩阵模型、rotor、双向量 & 思路参照；本仓库 \code{qmat.py} 独立重写为 $Cl(p,q)$ 全签名\\
+\code{DAS-AGI/das\_agi/}\allowbreak\code{unified\_math\_physics.py} & 时空代数 $Cl(3,1)$ 中 Maxwell $\nabla F=J$ 数值验证、rotor 推进、Dirac 平面波、Kramers–Wannier 等 & 对照：本报告 Q1 在 $Cl(1,3)\cong M_2(\Hq)$ 中独立重做 Maxwell/Dirac\\
+\code{DAS-AGI/hyperworld/}\allowbreak\code{octonion.py} & 八元数左乘矩阵 $L(e_i)$ 生成 $\mathfrak{so}(8)$（维数 28），结合律缺失的处理 & 引用（Spin(8)/三元性背景）\\
+\code{DAS-AGI/hyperworld/}\allowbreak\code{qtrack.py} & 有限四元数群 $Q_8$、$2T$、$2O$、$2I$ 的精确枚举 & Q4 中 $2O$（单比特 Clifford 群）结果与之一致\\
+\code{DAS-AGI/}\allowbreak\code{run\_quantum\_barrier\_}\allowbreak\code{verification.py} & 跨仓库量子仿真能力与“硬壁垒”审计（位于 \code{feature/}\allowbreak\code{quantum-macro-system} 分支） & 先前结果，见下\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{先前本地结果（作为起点，不作为本报告的证据）}
+DAS-AGI 同一分支下的 \code{reports/quantum\_barrier\_verification\_20261204/results.json} 记录了以下数字。本报告的 Q4 用独立代码在更大规模上\textbf{重新测量}了同类结论，二者方向一致：
+\begin{itemize}
+\item 八元数 $8{\times}8$ 矩阵扫描实现两比特纠缠门，Bell 态保真度 $0.9999999999999996$；
+\item $Cl(2n)$ matchgate 线路模拟到 $n=64$，耗时 $9.956$ ms；
+\item 1024 比特 Clifford 稳定子表 $207$ ms；
+\item GPU 全态矢 $n=26$ 占 512 MB（complex64），每 10 门 $88$ ms；
+\item MPS 表示 GHZ 态只需键维 $\chi=2$（面积律成功）。
+\end{itemize}
+
+\subsection{本仓库新增模块}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}X@{}}
+\toprule
+文件 & 作用\\
+\midrule
+\code{qmat.py} & 四元数矩阵库：左/右正则表示 $L(p),R(q)\in M_4(\R)$、$M_n(\Hq)$ 乘法与共轭转置、复伴随 $\chi:M_n(\Hq)\to M_{2n}(\C)$、实表示、$Cl(p,q)$ 生成元搜索与关系残差\\
+\code{exp\_q1\_dict.py} & Q1：Clifford 周期表、Dirac/Lorentz/Maxwell、格点 Wilson–Dirac、Spin(4)、Frobenius–Schur 指标、随机矩阵三分法、范畴函子、ZX 演算\\
+\code{exp\_q2\_lgt.py} & Q2：四维 $SU(2)$ 格点规范理论（单位四元数链变量，Kennedy–Pendleton 热浴 + 过松弛，GPU）\\
+\code{exp\_q2\_indep.py} & Q2 的独立核对：\code{numpy} 复矩阵 Metropolis，与四元数程序不共享代码\\
+\code{exp\_q3\_ising.py} & Q3：横场 Ising（四元数引擎 Lanczos + Majorana/$Cl(2N)$ 协方差）\\
+\code{exp\_q4\_fold.py} & Q4：对称性折叠——matchgate、李闭包、稳定子、Clifford+T、随机线路\\
+\code{exp\_q4f\_depth.py} & Q4 补充：随机线路碰撞概率随深度趋于 Porter–Thomas\\
+\code{exp\_q5\_trunc.py} & Q5：自交叉积（平均场）与 MPS 截断\\
+\code{exp\_q6\_emerge.py} & Q6：踢转子 Ehrenfest 时间、封闭系统退相干与量子达尔文主义、$M_2(\Hq)$ Dirac 波包\\
+\code{tests/test\_qft.py} & 10 项快速回归测试\\
+\bottomrule
+\end{tabularx}
+\end{center}

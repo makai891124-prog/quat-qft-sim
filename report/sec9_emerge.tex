@@ -1,0 +1,79 @@
+\section{Q6：经典粒子图像如何从四元数量子动力学中涌现}
+\label{sec:emerge}
+
+“退化到经典粒子物理”可以有三种不同的含义，本节各用一个封闭、无外部噪声的模型来检验。程序为 \code{exp\_q6\_emerge.py}，总耗时 171.5 s。
+\begin{enumerate}
+\item \textbf{大量子数极限}：$\hbar_{\rm eff}=1/j\to0$ 时，量子期望值能跟随经典轨道多久？
+\item \textbf{封闭系统内的退相干}：不引入任何外部噪声，系统与自身的其余自由度纠缠，能否出现经典的“指针态”和客观性？
+\item \textbf{相对论粒子}：$M_2(\Hq)$ 中的 Dirac 波包何时表现为速度 $p/E$ 的经典粒子？
+\end{enumerate}
+
+\subsection{踢转子：$SU(2)$ 自旋 $j$ 的经典极限与 Ehrenfest 时间}
+$U=e^{-\mathbf i\frac{k}{2j}J_z^2}e^{-\mathbf i pJ_y}$，$p=\pi/2$\cite{haake}。量子态从自旋相干态出发，经典对应是单位球面上的映射：先绕 $y$ 轴转 $p$，再绕 $z$ 轴转 $kz$。四元数引擎直接在 $n=2j$ 个比特上实现 $J_y$ 旋转（单比特四元数门）和 $J_z^2$（两两 $ZZ$ 相位），在对称子空间内与 Dicke 基精确演化对照，$n=12$ 时 $\max|\Delta\langle\vec J\rangle|/j=\sci{7.0}{-14}$。相干态均值的检查残差为 $\sci{1.7}{-15}$。之后用 Dicke 基做到 $j=2048$。
+
+定义 Ehrenfest 时间 $t_E$ 为 $|\langle\vec J\rangle/j-\vec x_{\rm cl}|>0.1$ 首次成立的踢数：
+\begin{center}\small
+\begin{tabular}{@{}lc|ccccccccc|l@{}}
+\toprule
+区域 & $\lambda$/踢 & $j{=}8$ & 16 & 32 & 64 & 128 & 256 & 512 & 1024 & 2048 & 拟合\\
+\midrule
+混沌 $k{=}6$ & 0.965 & 1&1&2&2&2&4&4&4&5 & $t_E=0.745\ln j-0.84$\\
+混合 $k{=}3$ & 0.339 & 1&1&2&2&3&3&4&4&4 & 对数斜率 0.625\\
+规则 $k{=}0.5$ & 0.0004 & 8&14&19&28&39&55&77&108&155 & $t_E\propto j^{0.516}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+混沌区的 $t_E$ 随 $\ln j$ 增长，斜率 0.745，落在理论值 $1/(2\lambda)=0.518$ 与 $1/\lambda=1.036$ 之间。差异的来源有二：$t_E$ 只能取整数踢数，而且偏差阈值 0.1 是有限值。若在相邻踢之间对偏差作线性插值得到分数 $t_E$，混沌区 $j=32$--2048 的斜率为 0.789，混合区为 0.626，结论不变（图~\ref{fig:q6}(b)）。规则区的 $t_E\propto j^{0.516}\approx\sqrt{j}$，与 Schubert 等对可积系统给出的 $\hbar^{-1/2}$ 律一致\cite{berman,schubert}。也就是说，经典轨道在混沌系统中只能维持\textbf{对数}长的时间，在规则系统中能维持\textbf{幂律}长的时间。
+
+\subsection{封闭系统退相干与量子达尔文主义（15 比特，无外部噪声）}
+系统 $S$ 是 1 个比特，环境是 14 个比特，$H=\sum_kg_kZ_SZ_k$，$g_k$ 由固定种子抽取。整个 $2^{15}$ 维的纯态由四元数引擎精确演化，所以没有任何“噪声”；退相干完全来自系统与环境之间的纠缠。
+\begin{itemize}
+\item 相干项 $|\rho_{01}(t)|$ 与解析式 $\prod_k|\cos2g_kt|$ 之差不超过 $\sci{2.4}{-15}$。
+\item 纯度：指针态 $|0\rangle$ 始终为 1。$|+\rangle$ 和 $|{+}\mathbf i\rangle$ 在 $t\approx0.4$ 时降到 0.5，即完全混合，之后一直保持在 0.5 附近，$t\ge0.5$ 时 $|\rho_{01}|\le0.008$。$\cos0.3|0\rangle+\sin0.3|1\rangle$ 的纯度降到 0.8406，等于 $\cos^4 0.3+\sin^4 0.3$，即只剩下指针基上的对角部分。
+\item 量子达尔文主义：取环境中 $f$ 个比特组成的片段 $F$，计算互信息 $I(S{:}F)$ 对所有片段的平均值：
+\begin{center}\small
+\begin{tabular}{@{}l|ccccccccccccccc@{}}
+\toprule
+$t\backslash f$ & 0&1&2&3&4&5&6&7&8&9&10&11&12&13&14\\
+\midrule
+0.15 & 0&.13&.17&.32&.38&.43&.52&.58&.59&.68&.77&.80&.88&1.00&1.09\\
+0.4 & 0&.39&.59&.60&.67&.67&.69&.69&.70&.70&.72&.75&.86&.97&1.39\\
+2.0 & 0&.27&.43&.59&.67&.69&.69&.70&.70&.71&.78&.77&.84&.93&1.39\\
+\bottomrule
+\end{tabular}
+\end{center}
+$t=0.4$ 和 $t=2.0$ 时，$f\approx4$--$9$ 之间出现平台 $I\approx\ln2=0.693$。这说明关于指针可观测量 $Z_S$ 的\textbf{同一份经典信息}被冗余地复制进环境的许多互不相交的片段中，这正是 Zurek 所说的“客观性”的涌现\cite{zurek03,zurek09}。取满全部 14 个比特时，$I=2\ln2=1.386$，这是纯态的量子部分。$t=0.15$ 时系统尚未退相干（$S_S=0.546$），曲线上没有平台。
+\end{itemize}
+
+\subsection{$M_2(\Hq)$ 中的 Dirac 波包：Zitterbewegung 的消失}
+一维 Dirac 方程（$\gamma$ 矩阵取第 4.2 节的形式）用四元数 FFT 在动量空间中精确演化，$N=16384$，$L=3200$，$t\in[0,12]$，所有代数检查残差均为 0。对只含上分量的初态 $u=(1,0)^T$，速度算符 $\alpha$ 在 $H(p)=E\,\hat n\cdot\vec\sigma'$ 下像自旋一样进动，其中 $\hat n=(p,0,m)/E$、$u$ 指向 $\hat z$、$\alpha$ 指向 $\hat x$，于是
+\[\langle x\rangle(t)-\langle x\rangle_0=\sum_pw(p)\,\frac{mp}{E^2}\Big(t-\frac{\sin2Et}{2E}\Big),\qquad E=\sqrt{p^2+m^2}.\]
+模拟值与该式之差不超过 $\sci{8}{-14}$。
+
+\begin{itemize}
+\item \textbf{正能波包}，即投影到正能量子空间后的波包：没有 Zitterbewegung（振幅 $\sim10^{-16}$），质心以加权的 $p/E$ 漂移。$m$ 越大，这一速度越接近经典粒子速度 $p_0/E_0$。
+\item \textbf{定域 Dirac 波包}，即正负能叠加、只有上分量：漂移速度为 $mp_0/E_0^2$，同时叠加一个频率为 $2E$ 的颤动。振幅与预言 $mp_0/(2E_0^3)$ 的对照：
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$m$ & 0.25 & 0.35 & 0.5 & 1 & 2 & 4 & 8\\
+测得振幅 & 0.348 & 0.375 & 0.347 & 0.1773 & 0.0569 & 0.01525 & 0.00388\\
+预言 $mp_0/2E_0^3$ & 0.358 & 0.385 & 0.354 & 0.1789 & 0.0571 & 0.01527 & 0.00388\\
+漂移速度拟合 & 0.4004 & 0.4706 & 0.4998 & 0.3997 & 0.2352 & & \\
+预言 $mp_0/E_0^2$ & 0.4000 & 0.4698 & 0.5000 & 0.4000 & 0.2353 & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+振幅 $mp_0/(2E_0^3)$ 作为 $m$ 的函数在 $m=p_0/\sqrt2\approx0.354$ 处取极大，数据中 $m=0.35$ 的点正好最大。两端都回到“无颤动”：$m\to0$ 时是无质量 Weyl 粒子（$\hat n$ 与 $\alpha$ 平行，不进动）；$m\to\infty$ 的重粒子极限下振幅 $\to p_0/(2m^2)\to0$，粒子沿经典直线运动。$m$ 小时有几个百分点的偏差，来自波包内不同动量成分的退相位（$\sigma_p=0.02$）。
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_q6.pdf}
+\caption{Q6 经典涌现。(a) 混沌踢转子 $k=6$：不同 $j$ 的量子期望值偏离经典轨道；(b) Ehrenfest 时间：混沌区 $\propto\ln j$，规则区 $\propto j^{0.52}$；(c) 15 比特封闭系统的退相干（无外部噪声），不同初态的纯度；(d) 量子达尔文主义：互信息 $I(S{:}F)$ 在 $\ln 2$ 处的平台；(e) $M_2(\Hq)$ 中 Dirac 波包质心（正能波包与定域波包）；(f) Zitterbewegung 振幅随 $m$ 的变化与预言 $mp_0/2E_0^3$。}
+\label{fig:q6}
+\end{figure}
+
+\begin{keybox}[title=Q6 回答]
+在完全封闭、无外部噪声的四元数浮点仿真中，经典粒子图像通过三条独立机制涌现：(i) 量子数 $j$ 或质量 $m$ 变大，量子期望值在 Ehrenfest 时间内跟随经典轨道，而这个时间在混沌系统中只按 $\ln j$ 增长；(ii) 系统与自身其余自由度纠缠，产生指针态退相干和冗余记录（达尔文主义平台）；(iii) Dirac 波包中正负能干涉产生的 Zitterbewegung 随 $1/m^2$ 消失。所以“退化到经典模型”是一个可以定量控制的\textbf{极限}，而不是一个可以在任意时间、任意观测量上成立的等价关系。
+\end{keybox}

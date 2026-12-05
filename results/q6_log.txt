@@ -1,0 +1,26 @@
+﻿A cert: {'engine_vs_dicke_n12_max|d<J>/j|': 6.961098364399732e-14}
+A j=8.0: chaotic k=6: tE=1, regular k=0.5: tE=8, mixed k=3: tE=1
+A j=16.0: chaotic k=6: tE=1, regular k=0.5: tE=14, mixed k=3: tE=1
+A j=32.0: chaotic k=6: tE=2, regular k=0.5: tE=19, mixed k=3: tE=2
+A j=64.0: chaotic k=6: tE=2, regular k=0.5: tE=28, mixed k=3: tE=2
+A j=128.0: chaotic k=6: tE=2, regular k=0.5: tE=39, mixed k=3: tE=3
+A j=256.0: chaotic k=6: tE=4, regular k=0.5: tE=55, mixed k=3: tE=3
+A j=512.0: chaotic k=6: tE=4, regular k=0.5: tE=77, mixed k=3: tE=4
+A j=1024.0: chaotic k=6: tE=4, regular k=0.5: tE=108, mixed k=3: tE=4
+A j=2048.0: chaotic k=6: tE=5, regular k=0.5: tE=155, mixed k=3: tE=4
+A chaotic k=6: lambda=0.9650 tE=[1, 1, 2, 2, 2, 4, 4, 4, 5] fit_log=[0.7453924377926312, -0.8388888888888874] fit_pow=[0.30479520632582424, -0.6069019501156775]
+A regular k=0.5: lambda=0.0004 tE=[8, 14, 19, 28, 39, 55, 77, 108, 155] fit_log=[24.357501273675332, -62.2944444444444] fit_pow=[0.5159803034564038, 1.1337145029204363]
+A mixed k=3: lambda=0.3388 tE=[1, 1, 2, 2, 3, 3, 4, 4, 4] fit_log=[0.6251678510518843, -0.36666666666666653] fit_pow=[0.276416041678686, -0.4809121083449858]
+B coherence vs prod cos: 2.4424906541753444e-15
+B Darwinism t=0.15: S_S=0.5458 I(f)= 0.000 0.130 0.168 0.319 0.379 0.425 0.521 0.579 0.589 0.675 0.768 0.795 0.880 0.999 1.092
+B Darwinism t=0.4: S_S=0.6931 I(f)= 0.000 0.390 0.594 0.601 0.670 0.672 0.689 0.691 0.701 0.700 0.718 0.752 0.859 0.970 1.386
+B Darwinism t=2.0: S_S=0.6931 I(f)= 0.000 0.273 0.425 0.587 0.668 0.687 0.690 0.695 0.695 0.708 0.784 0.769 0.835 0.930 1.386
+C checks: {'alpha1^2 - 1': 0.0, '{alpha1, beta}': 0.0, '[alpha1, R_i]': 0.0, 'max|{g_mu,g_nu} - 2 eta|': 0.0}
+C m=0.25: v_pos=0.894011 (p/E=0.894427) ZB mixed=0.34814 pred=0.35777 pos=4.1e-16 exact-dev mixed=7.1e-15 pos=8.9e-15
+C m=0.35: v_pos=0.818691 (p/E=0.819232) ZB mixed=0.37460 pred=0.38487 pos=1.7e-16 exact-dev mixed=6.2e-15 pos=8.9e-15
+C m=0.5: v_pos=0.706565 (p/E=0.707107) ZB mixed=0.34673 pred=0.35355 pos=1.2e-16 exact-dev mixed=8.9e-15 pos=1.6e-14
+C m=1.0: v_pos=0.446988 (p/E=0.447214) ZB mixed=0.17732 pred=0.17889 pos=2.1e-16 exact-dev mixed=1.1e-14 pos=1.3e-14
+C m=2.0: v_pos=0.242493 (p/E=0.242536) ZB mixed=0.05691 pred=0.05707 pos=5.1e-16 exact-dev mixed=2.1e-14 pos=2.2e-14
+C m=4.0: v_pos=0.124029 (p/E=0.124035) ZB mixed=0.01525 pred=0.01527 pos=1.5e-16 exact-dev mixed=4.9e-14 pos=4.6e-14
+C m=8.0: v_pos=0.062378 (p/E=0.062378) ZB mixed=0.00388 pred=0.00388 pos=6.6e-16 exact-dev mixed=8.2e-14 pos=8.3e-14
+done 171.5s

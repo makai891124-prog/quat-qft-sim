@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or report, please cite it as below."
+title: "quat-qft-sim: quaternion-matrix QFT - correspondence, symmetry folding and classical emergence (deterministic single-machine simulation, no external noise)"
+type: software
+authors:
+  - name: "makai891124-prog"
+repository-code: "https://github.com/makai891124-prog/quat-qft-sim"
+license: MIT
+date-released: "2026-12-06"
+keywords:
+  - quaternion
+  - quantum field theory
+  - Clifford algebra
+  - lattice gauge theory
+  - matchgate
+  - dynamical Lie algebra
+  - quantum advantage
+  - classical emergence
+  - reproducibility

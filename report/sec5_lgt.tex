@@ -1,0 +1,121 @@
+\section{Q2：四维 $SU(2)$ 格点规范理论——用四元数链变量做非平凡场论计算}
+\label{sec:lgt}
+
+第 4 节表明，$SU(2)$ 规范群正是单位四元数群 $S^3\subset\Hq$。这是四元数在标准模型中\emph{天然}出现的少数位置之一。本节因此直接在四元数上实现四维 $SU(2)$ 纯规范 Yang–Mills 理论的非微扰 Monte Carlo 计算，并与强耦合级数、弱耦合级数以及 Fingberg–Heller–Karsch（FHK）的高精度表格\cite{fhk}逐点比较。程序为 \code{exp\_q2\_lgt.py}，运行在一块 NVIDIA GeForce RTX 4070 Ti SUPER 上。
+
+\subsection{四元数字典与算法}
+\begin{itemize}
+\item \textbf{链变量.} $U_\mu(x)=w+x\mathbf i+y\mathbf j+z\mathbf k$，$|U|=1$，每条链 4 个实数。字典 $U\mapsto w\,I-\mathrm i(xX+yY+zZ)$ 把 Hamilton 乘积映为 $SU(2)$ 矩阵乘积，共轭 $\bar U$ 映为 $U^\dagger$，$\tfrac12\mathrm{Tr}\,U=w$。四元数乘积需要 16 次实数乘法，复 $2\times2$ 矩阵乘积需要 32 次。这一参数化自 Creutz 1980 年的首个 $SU(2)$ 计算起就是格点程序的标准做法\cite{creutz}；本节的目的是用它\emph{检验}四元数编码，而不是声称新算法。
+\item \textbf{作用量.} Wilson 作用量 $S=\beta\sum_P\big(1-\tfrac12\mathrm{Tr}\,U_P\big)$，$\beta=4/g^2$，平均方块 $\langle P\rangle=\langle\tfrac12\mathrm{Tr}\,U_P\rangle$。
+\item \textbf{关键结构事实.} 六个 staple 之和 $S_\mu(x)$ 是四元数之和，因此仍是四元数，可写成 $S=kV$（$k=|S|$，$V$ 为单位四元数）。条件分布 $\propto e^{\frac\beta2\mathrm{Re\,Tr}(US)}$ 于是化为 $X=UV$ 上的 $e^{\beta kX_0}\,d\mathrm{Haar}(X)$。这只对 $SU(2)$ 成立；$SU(3)$ 的 staple 和不在群内，只能用 Cabibbo–Marinari 子群拼接。
+\item \textbf{更新.} Kennedy–Pendleton 热浴\cite{kp}抽取 $X_0$（密度 $\propto\sqrt{1-X_0^2}\,e^{\beta kX_0}$），再取 $U=X\bar V$。过松弛为 $U\mapsto\bar V\,\bar U\,\bar V$，它保持 $\mathrm{Re}(US)$ 不变，属于微正则步。每个 sweep 含 1 次热浴与 3 次过松弛。对每个方向 $\mu$，同一棋盘奇偶性上的链互不相邻，因此整片并行更新。每次更新后把链重新归一化。
+\item \textbf{独立复矩阵核对.} 每个运行结束时，把全部链转换为 \code{complex128} 的 $2\times2$ 矩阵，用矩阵乘法重算平均方块。fp64 运行中二者之差 $\le\sci{1.1}{-16}$，fp32 运行中为 $\sci{1.1}{-8}$。fp64 下链的 $\max\big||U|-1\big|=\sci{2.2}{-16}$，fp32 下为 $\sci{1.2}{-7}$。
+\end{itemize}
+
+\textbf{运行参数.} 主扫描：$L=8$（$8^4$ 格点，16\,384 条链），冷启动，200 次热化 + 400 次测量 sweep，每个 sweep 测一次平均方块；误差由 10 个分箱估计，种子为 $1000+i$。另有五个检查点：热启动、fp32、$12^4$（两个 $\beta$）与 $16^4$；$L\ge12$ 时为 100 + 100 次 sweep。在 $\beta\in\{1.5,2.0,2.2986,2.5115,2.7395\}$ 上测量 $R\times T\le3\times3$ 的 Wilson 回路并计算 Creutz 比，误差用 jackknife。17 个 $\beta$ 与 5 个检查点合计 GPU 时间 8201 s。主扫描分成 4 个分片，在同一块 GPU 上并发；每个 $\beta$ 用自己的种子，结果与分片方式无关。$8^4$ 的计算受 kernel 启动延迟主导：$16^4$（链数为 16 倍）的单 sweep 耗时与 $8^4$ 相当。
+
+\subsection{平均方块：强耦合、弱耦合与 FHK}
+强耦合级数取 Denbleyker 等的四维 $O(\beta^7)$ 展开\cite{denbleyker}：$\langle P\rangle=\frac\beta4-\frac{\beta^3}{96}+\frac{7\beta^5}{1536}-\frac{31\beta^7}{23040}$。弱耦合级数取 FHK 式 (B.1) 的 $O(\beta^{-3})$ 展开：$\langle P\rangle=1-\frac{3}{4\beta}-\frac{c_2}{\beta^2}-\frac{c_3}{\beta^3}$，其中 $c_3=0.2370$。
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$\beta$ & $\langle P\rangle$（$8^4$） & 参照值 & 相对偏差 & 判读\\
+\midrule
+0.25 & 0.06255(14) & 强耦合 0.06234 & $+0.33\%$ & $1.4\sigma$\\
+0.5 & 0.12384(17) & 强耦合 0.12383 & $+0.01\%$ & $0.1\sigma$\\
+0.75 & 0.18438(10) & 强耦合 0.18401 & $+0.20\%$ & 2.1 倍末项（级数截断）\\
+1.0 & 0.24322(15) & 强耦合 0.24280 & $+0.18\%$ & 0.32 倍末项\\
+1.5 & 0.36195(11) & 两级数均不适用 & — & 交叉区\\
+1.88 & 0.46418(29) & FHK 0.47363 & $-2.00\%$ & 见 5.3 节\\
+2.0 & 0.50074(37) & — & — & 交叉区\\
+2.1768 & 0.56121(26) & FHK 0.56842 & $-1.27\%$ & 见 5.3 节\\
+2.2986 & 0.60199(18) & FHK 0.60254 & $-0.09\%$ & $-3.0\sigma$，见 5.3 节\\
+2.3726 & 0.62310(24) & FHK 0.62339 & $-0.05\%$ & $-1.2\sigma$\\
+2.4265 & 0.63680(26) & FHK 0.63648 & $+0.05\%$ & $+1.2\sigma$\\
+2.5115 & 0.65472(17) & FHK 0.65436 & $+0.06\%$ & $+2.1\sigma$\\
+2.7395 & 0.69145(14) & FHK 0.69131 & $+0.02\%$ & $+1.0\sigma$\\
+3.0 & 0.72337(12) & 弱耦合 0.72440 & $-0.14\%$ & 0.12 倍末项\\
+3.5 & 0.76796(8) & 弱耦合 0.76783 & $+0.02\%$ & 0.02 倍末项\\
+4.0 & 0.79973(10) & 弱耦合 0.79934 & $+0.05\%$ & 0.11 倍末项\\
+6.0 & 0.86991(5) & 弱耦合 0.86970 & $+0.02\%$ & 0.19 倍末项\\
+\bottomrule
+\end{tabular}
+\end{center}
+“末项”指级数最后保留的一项（$31\beta^7/23040$ 或 $c_3/\beta^3$），它是截断误差的量级。
+\begin{itemize}
+\item \textbf{强耦合区}（$\beta\le1$）：偏差不超过 $\sci{4.3}{-4}$。$\beta\le0.5$ 时完全是统计涨落；$\beta=0.75$、$1.0$ 时偏差与末项同量级，属于级数截断。
+\item \textbf{弱耦合区}（$\beta\ge2.74$）：偏差不超过末项的 27\%，并随 $\beta$ 增大而减小；$\beta\ge3.5$ 时相对偏差 $\le0.05\%$。$\beta=4$、$6$ 处残余的 $\sim\sci{3}{-4}$（约 $4\sigma$）与被略去的 $O(\beta^{-4})$ 项及 $8^4$ 有限体积修正同量级，我们没有进一步分解它。
+\item \textbf{交叉区}（$1.5\lesssim\beta\lesssim2.2$）：两个级数都失效，平均方块平滑地从一支过渡到另一支，没有一级相变的迹象。这与 Wilson 作用量下 $SU(2)$ 只有交叉、没有体相变的已知结论一致\cite{creutz}。
+\item \textbf{FHK 表 8}：$\beta\ge2.3726$ 的 4 个点偏差 $\le0.06\%$、$\le2.1\sigma$。
+\end{itemize}
+
+\textbf{稳健性检查.}
+\begin{center}\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+格点 & $\beta$ & 启动 / 精度 & $\langle P\rangle$ & 相对 FHK & 耗时\\
+\midrule
+$8^4$ & 2.2986 & 热 / fp64 & 0.60170(18) & $-0.14\%$ & 370 s\\
+$8^4$ & 2.2986 & 冷 / fp32 & 0.60166(24) & $-0.15\%$ & 116 s\\
+$12^4$ & 2.2986 & 冷 / fp64 & 0.60151(31) & $-0.17\%$ & 101 s\\
+$12^4$ & 2.5115 & 冷 / fp64 & 0.65416(20) & $-0.03\%$ & 125 s\\
+$16^4$ & 2.5115 & 冷 / fp64 & 0.65424(10) & $-0.02\%$ & 140 s\\
+\bottomrule
+\end{tabular}
+\end{center}
+冷、热启动收敛到同一平衡值，fp32 与 fp64 在统计误差内一致。$12^4$、$16^4$ 与 $8^4$ 之差 $\le\sci{5.6}{-4}$（$\le2.4\sigma$），所以在 $\beta\le2.51$ 时 $8^4$ 的有限体积效应不超过约 0.1\%。$\beta=2.5115$ 的大格点值与 FHK 更接近（$-0.02\%$）。$L\ge12$ 的检查点只有 100 次测量 sweep，误差估计相对粗糙。
+
+\subsection{与 FHK 表 8 的三点偏差：一个未完全解释的问题}
+$\beta=1.88$、$2.1768$、$2.2986$ 三点上，我们的结果系统性地低于 FHK 表 8。我们做了以下排查。
+\begin{enumerate}
+\item \textbf{抄录.} 原文表 8 列出 $1-\langle U_p\rangle$：1.8800 对应 0.52637(5)，2.1768 对应 0.43158(3)，2.2986 对应 0.39746(1)。我们使用的 0.47363、0.56842、0.60254 与之相符。
+\item \textbf{采样器.} KP 提议 $\lambda^2\sim\Gamma(3/2)$、接受概率 $\sqrt{1-\lambda^2}$、$X_0=1-2\lambda^2$，以及过松弛的反射公式，均已逐项核对。热浴与过松弛的比例不影响平衡分布。
+\item \textbf{独立代码.} 我们另写了 \code{exp\_q2\_indep.py}。它只用 \code{numpy} 复 $2\times2$ 矩阵，在 CPU 上做多次命中 Metropolis（每条链 6 次，步长 0.6），与四元数程序不共享任何代码，并用不同的随机数生成器。在 $6^4$ 对称格点上，它给出 1.88：0.46378(30)，2.1768：0.56184(50)，2.2986：0.60189(39)，与四元数热浴在 $1.3\sigma$ 内一致，因此偏差\emph{不是}四元数编码或热浴实现造成的。$\beta=2.2986$ 上的 5 个零温测量（冷、热、fp32、$12^4$、独立 $6^4$）彼此相容（$\chi^2/\mathrm{dof}=2.63/4$），合并为 0.60177(10)，比 FHK 低 0.13\%。
+\item \textbf{与 $N_\tau$ 的关联.} 表 8 的七个 $\beta$ 恰好是 FHK 表 5 中 $N_\tau=2,3,4,5,6,8,16$ 的退禁闭临界耦合 $\beta_c(N_\tau)$。偏差随 $N_\tau$ 减小而单调增大：$N_\tau\ge5$ 时 $\le0.06\%$，$N_\tau=4$ 时 $0.13\%$，$N_\tau=3$ 时 $1.3\%$，$N_\tau=2$ 时 $2.0\%$。FHK 的正文没有说明表 8 所用的格点；对 $SU(3)$ 的表 9，原文特别说明数据“取自大的对称格点”，对 $SU(2)$ 则只说“我们的数据”。一个自然的假设是：表 8 是在 $N_\sigma^3\times N_\tau$ 的有限温度格点上、于 $\beta_c(N_\tau)$ 处测量的。我们用独立代码在 $N_\tau\times8^3$ 格点上做了检验：
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$N_\tau\times8^3$ & $\beta$ & $\langle P\rangle$ & 相对 FHK & 对称格点值\\
+\midrule
+$2\times8^3$ & 1.88 & 0.47102(132) & $-0.55\%$（$-2.0\sigma$） & 0.46418(29)\\
+$3\times8^3$ & 2.1768 & 0.56308(82) & $-0.94\%$（$-6.5\sigma$） & 0.56121(26)\\
+$4\times8^3$ & 2.2986 & 0.60303(51) & $+0.08\%$（$+1.0\sigma$） & 0.60177(10)\\
+\bottomrule
+\end{tabular}
+\end{center}
+$N_\tau=4$ 时与 FHK 吻合；$N_\tau=2$ 时偏差缩小到 $2\sigma$；$N_\tau=3$ 虽向 FHK 移动，仍低 0.94\%。
+\end{enumerate}
+结论：两套互相独立的代码在零温对称格点上给出同样的值，并与 $\beta\ge2.37$ 的四个 FHK 值及两个微扰级数都一致；偏差集中在 $N_\tau\le4$ 的三个点。有限温度假设能解释 $N_\tau=4$ 和 $N_\tau=2$ 的大部分偏差，但不能解释 $N_\tau=3$。我们把它列为\textbf{开放问题}，不调整任何数据。本报告的定量结论只使用 $\beta\ge2.3726$ 的 FHK 值和两个级数。
+
+\subsection{Creutz 比与弦张力}
+Creutz 比 $\chi(R,R)=-\ln\frac{W(R,R)W(R-1,R-1)}{W(R,R-1)W(R-1,R)}$ 在 $R\to\infty$ 时趋于 $\sigma a^2$。
+\begin{center}\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+$\beta$ & $\chi(2,2)$，$8^4$ & $\chi(3,3)$，$8^4$ & $\chi(3,3)$，$12^4$ / $16^4$ & FHK 表 3 的 $\sigma a^2$ & $\chi(3,3)/\sigma a^2$\\
+\midrule
+1.5 & 0.962(26) & 未分辨 & — & — & —\\
+2.0 & 0.603(7) & 0.76(16) & — & — & —\\
+2.2986 & 0.3182(28) & 0.227(13) & 0.211(10) & 0.136（$\beta=2.30$） & 1.6\\
+2.5115 & 0.2079(20) & 0.102(5) & 0.099(3) / 0.110(2) & 0.036（$\beta=2.50$） & 2.9\\
+2.7395 & 0.1630(10) & 0.067(3) & — & 0.010（$\beta=2.70$） & 6.5\\
+\bottomrule
+\end{tabular}
+\end{center}
+Creutz 比随 $R$ 和 $\beta$ 单调下降，即面积律与渐近自由的定性特征。$R\le3$ 的小回路含有 Coulomb 项与周长项的污染，在格点单位下这部分大致与 $\beta$ 无关，而 $\sigma a^2$ 随 $\beta$ 指数下降，所以比值 $\chi(3,3)/\sigma a^2$ 随 $\beta$ 增大。要得到 $\sigma a^2$ 本身，需要 $R\gg1/\sqrt{\sigma}a$ 的大回路和噪声抑制技术（如 multilevel 或 smearing），超出本节范围。这里的对照只在量级与趋势上有意义。
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_q2.pdf}
+\caption{Q2 四维 $SU(2)$ 格点规范理论（单位四元数链变量）。(a) 平均方块对 $\beta$：圆点为 $8^4$ 四元数热浴，虚线为强耦合 $O(\beta^7)$，点线为弱耦合 $O(\beta^{-3})$，叉为 FHK 表 8。(b) 相对 FHK 表 8 的偏差：圆点为 $8^4$ 主扫描，菱形为检查点（热启动、fp32、$12^4$、$16^4$），方块为独立复矩阵 Metropolis（$6^4$），三角为独立代码在 $N_\tau\times8^3$ 上的结果；灰带为 $\pm0.1\%$。(c) Creutz 比的平方根与 FHK 表 3 的 $\sqrt\sigma a$。}
+\label{fig:q2}
+\end{figure}
+
+\begin{keybox}[title={Q2 结论}]
+\begin{enumerate}
+\item 用单位四元数作链变量，四维 $SU(2)$ Yang–Mills 的非微扰 Monte Carlo 计算能正确完成。它在强耦合区与级数相差 $\le0.33\%$（与截断同量级），在弱耦合区 $\beta\ge3.5$ 时相差 $\le0.05\%$，与 FHK 的 $\beta\ge2.37$ 数据相差 $\le0.06\%$。冷/热启动、fp32/fp64、$8^4$/$12^4$/$16^4$ 的结果一致，与复矩阵重算之差 $\le\sci{1.1}{-16}$。
+\item 四元数在这里的作用是\emph{结构性}的：staple 和仍是四元数，使 $SU(2)$ 热浴可以精确抽样。但这是 $SU(2)\cong S^3$ 的特性，不能推广到 $SU(3)$。
+\item 与 FHK 表 8 在 $\beta_c(N_\tau\le4)$ 三点上存在 0.13\%–2.0\% 的偏差。它被一套独立代码重现，与 $N_\tau$ 明显相关，部分可由有限温度格点解释；我们如实列为开放问题。
+\end{enumerate}
+\end{keybox}
+\FloatBarrier

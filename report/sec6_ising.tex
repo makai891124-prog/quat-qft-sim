@@ -1,0 +1,54 @@
+\section{Q3：二维 Ising 共形场论——四元数引擎与 $Cl(2N)$ 自由费米子}
+\label{sec:ising}
+
+\textbf{模型.} 横场 Ising 链 $H=-J\sum_jX_jX_{j+1}-h\sum_jZ_j$，周期边界，取 $J=h=1$（临界点）。它的连续极限是中心荷 $c=\tfrac12$ 的 Ising CFT，也就是一个无质量 Majorana 场。精确基态能为 $E_0=-2/\sin(\pi/2N)$，热力学极限下 $e_\infty=-4/\pi$。程序为 \code{exp\_q3\_ising.py}，总耗时 60 s。
+
+\textbf{两条独立路线.}
+(a) 用四元数引擎的哈密顿乘积核（\code{qsv.QuatSV}）实现 $H\psi$，配合完全重正交化的 Lanczos 算法，在固定宇称的子空间里分别求出偶、奇两个最低态。这条路线到 $N=20$ 为止，对应 $2^{20}$ 维。
+(b) 经 Jordan–Wigner 变换引入 $2N$ 个 Majorana 算符，它们生成 $Cl(2N,0)$。$H=\tfrac{\mathbf i}{4}c^TAc$ 只依赖一个 $2N\times2N$ 实反对称矩阵，所以基态由协方差矩阵 $G$ 完全决定，块纠缠熵也直接由 $G$ 的本征值算出。这条路线可以做到 $N=2048$，对应希尔伯特空间维数 $2^{2048}$。
+
+\subsection{词典与 $N\le20$ 交叉验证}
+在 $N=4$、$J=1$、$h=0.7$ 时，自旋哈密顿量与 Majorana 哈密顿量在两个宇称扇区内的投影之差分别为 $\sci{4.4}{-16}$ 和 0；$Cl(2N)$ 反对易关系的残差为 0。
+
+\begin{center}\small
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+$N$ & $E_0$（四元数引擎） & $|E_0-E_0^{\rm exact}|$ & $|E_{\rm odd}-\text{exact}|$ & $x_\sigma$ 估计 & $\max|S_{\rm quat}-S_{\rm Maj}|$ & 时间\\
+\midrule
+4 & $-5.226251859506$ & $\sci{8.9}{-16}$ & $\sci{8.9}{-16}$ & 0.12663 & $\sci{1.1}{-16}$ & 0.2 s\\
+8 & $-10.251661790966$ & $\sci{8.9}{-15}$ & $\sci{1.0}{-13}$ & 0.12540 & $\sci{8.6}{-9}$ & 0.9 s\\
+12 & $-15.322595151081$ & $\sci{1.8}{-13}$ & $\sci{2.8}{-13}$ & 0.12518 & $\sci{7.0}{-8}$ & 1.9 s\\
+16 & $-20.404594474756$ & $\sci{2.7}{-13}$ & $\sci{6.9}{-13}$ & 0.12510 & $\sci{3.9}{-8}$ & 3.6 s\\
+20 & $-25.490989686364$ & $\sci{5.2}{-13}$ & $\sci{5.5}{-13}$ & 0.12506 & $\sci{6.4}{-8}$ & 6.6 s\\
+\bottomrule
+\end{tabular}
+\end{center}
+纠缠熵在 $\sim10^{-8}$ 量级上的差别，来自 Lanczos 本征矢的收敛容差：能量误差是本征矢误差的平方，而熵对本征矢误差是一阶敏感的。$x_\sigma$ 由宇称能隙估计，$x_\sigma=N\Delta/(2\pi v)$，其中 $v=2$；它随 $N$ 单调收敛到 CFT 预言的自旋场标度维数 $\tfrac18=0.125$。
+
+\textbf{有限尺寸标度.} 用 $E_0(N)=Ne_\infty-\pi vc/(6N)$ 拟合，得 $e_\infty=-1.2732395577$（精确值 $-4/\pi=-1.2732395447$），$c=0.499993$，与 Blöte–Cardy–Nightingale 及 Affleck 的公式\cite{blote,affleck}一致。
+
+\subsection{大 $N$：Calabrese–Cardy 纠缠熵}
+周期链上长为 $l$ 的块，其纠缠熵满足 $S(l)=\tfrac c3\ln\!\big[\tfrac N\pi\sin\tfrac{\pi l}{N}\big]+c_1'$\cite{calabrese}。拟合结果：
+\begin{center}\small
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+$N$ & $|E_0-\text{exact}|$ & $c$ 拟合 & $c_1'$ & Majorana 矩阵维数 & 时间\\
+\midrule
+256 & $\sci{5.7}{-14}$ & 0.50003 & 0.47852 & 512 & 0.2 s\\
+1024 & $\sci{3.0}{-12}$ & 0.50002 & 0.47853 & 2048 & 2.9 s\\
+2048 & $\sci{4.0}{-11}$ & 0.50001 & 0.47854 & 4096 & 10.9 s\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{远离临界}时纠缠熵满足面积律而饱和。$N=1024$ 时的饱和值为：$h=2.0$（顺磁相）$S\to0.1777$；$h=0.5$（铁磁相）$S\to0.6990\approx\ln2$，额外的 $\ln 2$ 来自周期边界下的猫态基态；$h=0.9$ 与 $h=1.1$ 时 $S(l)$ 先随 $l$ 对数增长，在关联长度处转为饱和；只有 $h=1$ 时一直对数增长，在 $l=N/2$ 处达到 1.443。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_q3.pdf}
+\caption{Q3 Ising CFT。(a) 临界点 $N=256$--2048 的 Calabrese–Cardy 纠缠熵（Majorana 协方差矩阵），斜率给出 $c=0.5000$；(b) 偏离临界时的面积律饱和；(c) 四元数引擎 Lanczos 与解析解 / Majorana 结果之差。}
+\label{fig:q3}
+\end{figure}
+
+\begin{okbox}[title=Q3 结论]
+用 $2^{2048}$ 维希尔伯特空间上的 Ising CFT 来“模拟量子优越性”，在本机上只需要 11 秒。原因不是四元数，而是 $Cl(2N)$ 二次哈密顿量的高斯性：基态和动力学都只依赖 $O(N^2)$ 个实数。这正是第 7 节所说的“对称性折叠”的第一个实例，而且它对体积律纠缠同样有效（见第 7.1 节）。
+\end{okbox}

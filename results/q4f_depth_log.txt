@@ -1,0 +1,6 @@
+﻿n=20 depth= 10 collision/PT mean=2.57413 min=2.52392 max=2.62596  Haar single-state std ~ 4.4e-03
+n=20 depth= 20 collision/PT mean=1.19936 min=1.17029 max=1.23827  Haar single-state std ~ 4.4e-03
+n=20 depth= 30 collision/PT mean=1.04187 min=1.03547 max=1.05070  Haar single-state std ~ 4.4e-03
+n=20 depth= 40 collision/PT mean=1.00958 min=1.00921 max=1.00986  Haar single-state std ~ 4.4e-03
+n=20 depth= 80 collision/PT mean=0.99982 min=0.99918 max=1.00132  Haar single-state std ~ 4.4e-03
+done 25.6s

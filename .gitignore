@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+results/*.part*of*.json
+report/*.aux
+report/*.toc
+report/*.out
+report/*.log
+report/*.xdv
+report/*.synctex.gz

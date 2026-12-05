@@ -1,0 +1,15 @@
+﻿JW/Cl(2N) check: {'sector+1_|P(Hspin-Hfermion)P|max': 4.440892098500626e-16, 'sector-1_|P(Hspin-Hfermion)P|max': 0.0, 'Cl(2N) anticommutator residual': 0.0}
+N= 4 E0=-5.226251859506 exact=-5.226251859506 |d|=8.9e-16 Eodd|d|=8.9e-16 x_sigma=0.12663 max|dS|=1.1e-16 it=5,6 0.2s
+N= 6 E0=-7.727406610313 exact=-7.727406610313 |d|=1.8e-15 Eodd|d|=1.8e-15 x_sigma=0.12572 max|dS|=3.1e-15 it=14,15 0.4s
+N= 8 E0=-10.251661790966 exact=-10.251661790966 |d|=8.9e-15 Eodd|d|=1.0e-13 x_sigma=0.12540 max|dS|=8.6e-09 it=25,24 0.9s
+N=10 E0=-12.784906442999 exact=-12.784906442999 |d|=1.7e-13 Eodd|d|=1.5e-13 x_sigma=0.12526 max|dS|=4.1e-08 it=29,32 1.3s
+N=12 E0=-15.322595151081 exact=-15.322595151081 |d|=1.8e-13 Eodd|d|=2.8e-13 x_sigma=0.12518 max|dS|=7.0e-08 it=36,37 1.9s
+N=14 E0=-17.862808540761 exact=-17.862808540761 |d|=1.1e-13 Eodd|d|=4.4e-13 x_sigma=0.12513 max|dS|=1.7e-08 it=43,42 2.5s
+N=16 E0=-20.404594474756 exact=-20.404594474757 |d|=2.7e-13 Eodd|d|=6.9e-13 x_sigma=0.12510 max|dS|=3.9e-08 it=57,47 3.6s
+N=18 E0=-22.947426491339 exact=-22.947426491340 |d|=3.7e-13 Eodd|d|=5.9e-13 x_sigma=0.12508 max|dS|=8.3e-08 it=52,59 4.5s
+N=20 E0=-25.490989686364 exact=-25.490989686365 |d|=5.2e-13 Eodd|d|=5.5e-13 x_sigma=0.12506 max|dS|=6.4e-08 it=57,64 6.6s
+finite-size fit: {'e_inf': np.float64(-1.273239557736581), 'e_inf_exact': -1.2732395447351628, 'c_from_1/N': np.float64(0.499993335495037)}
+Majorana N=256: E0 err=5.7e-14  c_fit=0.50003  0.2s
+Majorana N=1024: E0 err=3.0e-12  c_fit=0.50002  2.9s
+Majorana N=2048: E0 err=4.0e-11  c_fit=0.50001  10.9s
+done in 60.0s

@@ -1,0 +1,68 @@
+\section{综合：一个统一判据与对各问题的回答}
+\label{sec:synth}
+
+\subsection{范畴论判据：把 $\otimes$ 变成 $\oplus$ 的“指数函子”}
+标准量子力学是对称幺半范畴 $(\mathbf{FdHilb}_\C,\otimes)$：$n$ 个比特是 $n$ 重张量积，维数相乘，$\dim=2^n$。这就是“指数增长”在范畴语言里的来源。
+
+本报告的全部“折叠”实例都可以归入同一个模式。在一个受限子范畴 $\mathcal C$（某类门、某个态轨道）上，存在一个函子
+\[
+F:(\mathcal C,\otimes)\longrightarrow(\mathbf{Vect},\oplus),\qquad \dim F(A\otimes B)=\dim F(A)+\dim F(B),
+\]
+并且关心的可观测量能从 $F$ 的像中读出。这样的 $F$ 把乘法变成加法，指数代价随之变成多项式代价：
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{3.0cm}p{3.6cm}p{3.1cm}X@{}}
+\toprule
+类 & $F$ 的像 & 李代数 & 本报告证据\\
+\midrule
+自由费米子 / matchgate & Majorana 单粒子空间 $\R^{2n}$（Fock 函子 $\Lambda(V\oplus W)\cong\Lambda V\hat\otimes\Lambda W$ 的逆） & $\mathfrak{so}(2n)$，$n(2n-1)$ 维 & Q3：$N=2048$；Q4-A/B：$n=4096$\\
+稳定子 / Clifford 群 & 辛空间 $\mathbb F_2^{2n}$ & $Sp(2n,\mathbb F_2)$（有限群） & Q4-D：$n=4096$\\
+置换对称（Dicke） & $\mathrm{Sym}^n(\C^2)$，$n+1$ 维 & $\mathfrak{su}(2)$ 的 $j=n/2$ 表示 & Q5-B：$n=4096$；Q6：$j=2048$\\
+乘积态（平均场） & $(S^2)^n$，$2n$ 个实数 & 无：近似，非精确 & Q5-A/B/D\\
+一般（随机线路） & 不存在 & $\mathfrak{su}(2^n)$ & Q4-C/F\\
+\bottomrule
+\end{tabularx}
+\end{center}
+李代数这一列就是 Q4-C 测得的\textbf{动力学李代数}（DLA）。可模拟性与 DLA 维数的关系，与 Goh 等的 $\mathfrak g$-sim 框架\cite{gsim}和 Wiersema 等对二体自旋链 DLA 的分类\cite{wiersema,ragone}一致：DLA 维数为多项式时，经典代价是 $\mathrm{poly}(\dim\mathfrak g)$。
+
+\textbf{四元数（时间反演）对称性落在哪里？} 若所有生成元都与反幺正算符 $\mathcal J$（$\mathcal J^2=\pm1$）对易，DLA 被限制在 $\mathfrak{sp}(2^{n-1})$（$n$ 奇，$\mathcal J^2=-1$，四元数型）或 $\mathfrak{so}(2^n)$（$n$ 偶，$\mathcal J^2=+1$，实型）之内。Q4-C 测得：$n=3$ 时为 36，对照 $\mathfrak{su}(8)$ 的 63；$n=4$ 时为 120，对照 255；$n=5$ 时为 528，对照 1023。维数约为 $4^n/2$，\textbf{只省一个常数因子 2}。这与 Q1 的 Frobenius–Schur 指标、GSE 能谱统计一致：四元数结构是一种\textbf{约束}（Kramers 简并、能级排斥），而不是一个把 $\otimes$ 变成 $\oplus$ 的函子。
+
+\subsection{Clifford 几何代数视角：折叠恰好止于二阶元}
+$Cl(2n)$ 的二阶元（bivector）$e_ie_j$ 张成 $\mathfrak{so}(2n)$。rotor $R=e^{B/2}$ 以 $v\mapsto Rv\tilde R$ 作用在一阶元上，给出一个 $2n\times2n$ 正交矩阵。这正是 Gaussian / matchgate 演化（Q4-A：引擎与显式 matchgate 的残差 $\sci{1.4}{-16}$，$G^\dagger cG\in\mathrm{span}(c)$ 的残差 $\sci{1.1}{-16}$）。四元数是最小的例子：$\Hq\cong Cl^+(3,0)$，单位四元数是 $\R^3$ 上的 rotor；两比特 matchgate 的 $Spin(4)=SU(2)\times SU(2)$ 由四元数对 $L(p)R(\bar q)$ 实现（Q4-A：交缠子零度为 1，而 $L(p)R(q)$、$L(p)L(q)$ 的零度为 0）。
+
+一旦生成元中出现\textbf{四阶元}（例如 $Z_jZ_{j+1}=-\gamma_{2j-1}\gamma_{2j}\gamma_{2j+1}\gamma_{2j+2}$ 这种四 Majorana 相互作用），DLA 立刻跳到宇称保持的 $\mathfrak{su}(2^{n-1})\oplus\mathfrak{su}(2^{n-1})$（$n=4$ 时为 126，$n=5$ 时为 510）。所以“几何代数折叠”是一个精确的二分：二阶以内是 $O(n^2)$，加入任何四阶相互作用就是 $O(4^n)$，中间不存在逐步变差的情形。
+
+需要区分两个同名概念：\textbf{Clifford 代数}（几何代数，对应自由费米子的折叠）与 \textbf{Clifford 群}（Pauli 群的正规化子，对应稳定子的折叠）。二者都可高效模拟，但依赖的是两个不同的指数函子；它们的“交集之外”（如 Clifford+$T$）代价按 $2^{\alpha t}$ 增长（Q4-E 测得 $\alpha\approx0.45$–$0.48$，$n=8$ 与 $n=12$）。
+
+\subsection{“自我交叉乘积”能否压制长程纠缠}
+按四元数对易子 $[b,s]=2\,b\times s$ 闭合的动力学，就是乘积态流形 $(S^2)^n$ 上的平均场。Q5 的结论是：
+\begin{itemize}
+\item 它\textbf{精确地}压制了纠缠（纠缠恒为 0），但代价是偏离真实动力学。偏离程度由\textbf{配位数}决定：全连接模型中误差 $\propto n^{-1.03}$（$t\le2$，$n\ge64$），$n=4096$ 时为 $\sci{5.6}{-5}$；一维混沌链（配位数 2）在 $t\approx1.0$ 就失败。
+\item 可控截断（MPS 键维 $\chi$，纠缠上限 $\ln\chi$）的代价由真实纠缠决定。在低纠缠淬火（$S_{10}\approx1$）中，$\chi=64$ 时 $F=0.986$，$\chi=256$ 时 $F=0.9995$。在深度 40 的随机线路中（$S_{10}=5.88$，为 Page 值的 91\%），$\chi=512$ 也只有 $F=0.948$；$F\approx f_\chi^{N_{\rm gate}}$，所需 $\chi$ 随深度指数增长并趋于 $2^{n/2}$。
+\item 折叠后的平均场模型本身是一个良定义的经典哈密顿系统：$n=4096$ 运行 $10^5$ 步后，$\max||s|-1|=\sci{3.0}{-12}$（舍入线性累积）；$|E-E_0|/n\le\sci{6.4}{-7}$，且无长期漂移。它可以“长时间稳定运行”，但它模拟的是\textbf{另一个}系统。
+\end{itemize}
+因此，自交叉积形式能且只能在两种情形下替代量子演化：高配位（误差 $\sim1/n$），或短于 Ehrenfest 时间的演化。这正是经典极限成立的条件（第 9 节），而不是绕开指数增长的普遍办法。
+
+\subsection{与量子优越性实验的一致性}
+本机的“量子优越性风格”实验给出的结果与第 3.5 节的实验数据\textbf{相容}：
+\begin{itemize}
+\item 随机线路（Q4-F）在 $n\le26$ 时可用四元数引擎精确模拟，并复现三个指纹：Page 纠缠（$S_{n/2}/S_{\rm Page}$ 从 $n=8$ 的 0.984 增至 $n=24$ 的 0.9999）、Porter–Thomas 碰撞概率（$2^n\sum p^2\to2$）、墙钟时间与内存 $\propto2^n$。外推到 Sycamore 的 53 比特，需要 $2^{53}\times16$ 字节 $\approx$ 144 PB 的 fp64 态矢，远超单机。
+\item 本机用 11 秒算出 $2^{2048}$ 维希尔伯特空间中的 Ising 临界基态（Q3），用 65 秒跑完 $2^{4096}$ 维的 matchgate 线路（Q4-B）。二者都属于可折叠类，\textbf{不构成}对量子优越性的反驳。实验中的随机线路刻意避开了所有这些结构。
+\item 凡是四元数引擎与独立参照（复矩阵、解析解、协方差矩阵、稳定子表、文献表格）都能运行的地方，二者在 fp64 舍入水平上一致。
+\end{itemize}
+
+\subsection{逐问回答}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}p{2.0cm}X@{}}
+\toprule
+问题 & 结论 & 依据\\
+\midrule
+QFT 能否翻译为四元数矩阵并一一对应 & \textbf{能（编码意义）} & Q1：15 个 Clifford 代数、Dirac/Maxwell/Lorentz/Wilson–Dirac/Higgs 全部残差 $\le\sci{3.6}{-14}$；张量积须共享复结构 $J$\\
+四元数是否带来新物理 & \textbf{否} & 天然四元数只出现在伪实表示；QCD 色为复表示；局域实/四元数结构已被实验排除\\
+非平凡 QFT 计算 & \textbf{一致} & Q2：$SU(2)$ 格点规范与强/弱耦合级数及 FHK（$\beta\ge2.37$）一致；FHK 表 8 中 $N_\tau\le4$ 的三点偏差由两套独立代码共同给出，列为开放问题（第 5 节）；Q3：$c=0.50001$\\
+对称性折叠能否控制指数增长 & \textbf{仅对特定类} & Gaussian、稳定子、置换对称：$\le4096$ 比特；四元数对称只省因子 2；一般线路 DLA 为 $\mathfrak{su}(2^n)$\\
+自交叉积能否压制长程纠缠 & \textbf{近似且有条件} & 高配位误差 $\sim1/n$；低配位 $t\approx1$ 即失败；MPS 代价 $\sim e^{S}$\\
+能否退化到经典粒子模型 & \textbf{能，作为极限} & Q6：$t_E\propto\ln j$（混沌）或 $\sqrt j$（规则）；封闭系统退相干与达尔文主义平台；ZB $\propto1/m^2$\\
+本机模拟与量子优越性是否一致 & \textbf{一致} & 随机线路代价 $\propto2^n$；可折叠类不在优越性实验范围内\\
+\bottomrule
+\end{tabularx}
+\end{center}

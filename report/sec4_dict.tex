@@ -1,0 +1,108 @@
+\section{Q1：四元数矩阵词典——与标准量子场论逐项对应}
+\label{sec:dict}
+
+\textbf{做法.} 每一条对应都用两种独立方式算一遍：一种是四元数矩阵形式，另一种是教科书上的复矩阵或张量形式，然后比较两者的残差。另外每条都配一个\textbf{阴性对照}，也就是一个本应失败的情形，用来证明检验本身有区分能力。所有计算都在 fp64 下进行，相关代码见 \code{exp\_q1\_dict.py}，总耗时 22.6 s。
+
+\subsection{Clifford 周期表：哪些物理代数本身就是四元数矩阵}
+本节约定 $Cl(p,q)$ 中有 $p$ 个生成元平方为 $+1$，$q$ 个平方为 $-1$。程序在候选矩阵代数中逐一构造生成元，检验 $e_ae_b+e_be_a=2\eta_{ab}$ 以及它们张成的维数是否为 $2^{p+q}$。$p+q\le4$ 的全部 15 个签名都找到了，关系残差都是 \textbf{0}，张成维数都满。
+
+\begin{center}\small
+\begin{tabular}{@{}c|ccccc@{}}
+\toprule
+$p+q$ & \multicolumn{5}{c}{$Cl(p,q)$}\\
+\midrule
+1 & $Cl(1,0)=\R\oplus\R$ & $Cl(0,1)=\C$ &&&\\
+2 & $Cl(2,0)=M_2(\R)$ & $Cl(1,1)=M_2(\R)$ & $Cl(0,2)=\boldsymbol{\Hq}$ &&\\
+3 & $Cl(3,0)=M_2(\C)$ & $Cl(2,1)=M_2(\R)^{\oplus2}$ & $Cl(1,2)=M_2(\C)$ & $Cl(0,3)=\boldsymbol{\Hq\oplus\Hq}$ &\\
+4 & $Cl(4,0)=\boldsymbol{M_2(\Hq)}$ & $Cl(3,1)=M_4(\R)$ & $Cl(2,2)=M_4(\R)$ & $Cl(1,3)=\boldsymbol{M_2(\Hq)}$ & $Cl(0,4)=\boldsymbol{M_2(\Hq)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+阴性对照：在 $M_4(\R)$ 中找不到 $Cl(1,3)$ 的生成元，在 $M_2(\Hq)$ 中也找不到 $Cl(3,1)$ 的生成元，搜索都返回 False。这说明两种时空号差 $(+,-,-,-)$ 与 $(-,+,+,+)$ 在实数层面\textbf{不是}同一个代数：前者是四元数代数，后者是实代数（Majorana 表示）。
+
+\subsection{Dirac 场：$Cl(1,3)\cong M_2(\Hq)$}
+取
+\[
+\gamma^0=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+\gamma^k=\begin{pmatrix}0&e_k\\e_k&0\end{pmatrix},\quad e_k\in\{\mathbf i,\mathbf j,\mathbf k\},
+\]
+旋量 $\psi\in\Hq^2$（实维数 8，等于复维数 4）。物理上需要的虚数单位取为\textbf{右乘} $\mathbf i$，它与所有左乘的 $\gamma$ 矩阵对易，数值残差为 0。逐项检验结果：
+\begin{itemize}
+\item $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}$ 残差 0，16 个乘积张成全部 $M_2(\Hq)$；$\not{k}^2=k^2$ 残差 0。
+\item 平面波 $\psi e^{-\mathbf i(Et-\vec p\cdot\vec x)}$：在 $E=\pm\sqrt{p^2+m^2}$ 时，$(\gamma^\mu p_\mu-m)\psi=0$ 的解空间实维数是 4（即两个自旋态）；取离壳的 $E$ 时解空间维数为 0。代入偏微分方程，用四阶差分（$h=10^{-3}$）算得残差 $\sci{3.4}{-13}$。
+\item 经复伴随映射 $\chi:M_2(\Hq)\to M_4(\C)$ 得到的 4 个复矩阵同样满足 Clifford 关系（残差 0）。与教科书 Dirac 表示之间的相似变换残差为 $\sci{3.6}{-15}$，条件数为 $1.0000$，即两者之间只差一个酉变换。
+\end{itemize}
+
+\subsection{Lorentz 群：rotor}
+在偶子代数中取 rotor $\Lambda(\theta)=\exp(\tfrac{\theta}{2}\gamma^0\gamma^1)$，经 $\gamma^\mu\mapsto \Lambda\gamma^\mu\tilde\Lambda$ 得到 $4\times4$ 实矩阵 $\Lambda^\mu{}_\nu$。$(\gamma^0\gamma^1)^2=1$，所以 boost 的形式是 $\cosh$。测得 $\Lambda^T\eta\Lambda-\eta=\sci{8.9}{-16}$，$\Lambda^0{}_0-\cosh\theta=\sci{2.2}{-16}$；200 个随机 rotor 的最大残差为 $\sci{3.2}{-14}$，$\det\in[1-\sci{2}{-14},1+\sci{6}{-15}]$，$\Lambda^0{}_0\ge1.057$，即都是保时向的真洛伦兹变换。赝标量 $I_5=\gamma^0\gamma^1\gamma^2\gamma^3$ 满足 $I_5^2=-1$，与偶元对易、与 $\gamma^\mu$ 反对易，残差都是 0。偶子代数的实维数为 8，即 $Spin(1,3)\cong SL(2,\C)$。
+
+\subsection{Maxwell 方程：一个方程 $\nabla F=J$}
+取双矢量 $F=\vec E+I_5\vec B$ 和 $\nabla=\gamma^\mu\partial_\mu$，把 $\nabla F$ 按 16 个基元展开，得到的系数与 Gauss、Ampère、Faraday、无单极这四组方程逐项相差至多 $\sci{5.3}{-15}$，多余的分量为 0。真空平面波满足 $\nabla F=0$，残差 $\sci{2.2}{-16}$。阴性对照是对 $\vec B$ 做时间反演后得到的错误方程组，它与正确方程的差高达 $8.46$。
+
+\subsection{格点费米子：Wilson–Dirac 与费米子倍增}
+动量空间中的 $M_2(\Hq)$ 格点 Dirac 哈密顿量 $H(k)=\sum_k\alpha_k\sin k+\beta\big(m+r\sum_k(1-\cos k)\big)$，其色散与解析式之差不超过 $\sci{4.4}{-15}$。由于四元数结构自带 Kramers 二重简并，每个能级严格二重简并，劈裂 $\le\sci{8}{-15}$。在布里渊区的 8 个角点上：$r=0$ 时有 8 个能量为 $m$ 的轻模，即 $2^3$ 个倍增子；$r=1$ 时只剩 1 个，其余被抬升到 $m+2r\cdot(1,2,3)$。这与 Nielsen–Ninomiya 定理及 Wilson 项的标准行为完全一致。
+
+\subsection{$Spin(4)=SU(2)\times SU(2)$ 与 Higgs 二重态}
+对单位四元数 $p,q$，映射 $x\mapsto p\,x\,\bar q$ 属于 $SO(4)$，残差 $\sci{1.6}{-15}$；它是群同态，残差 $\sci{4.4}{-16}$；随机取的 $SO(4)$ 元素都能分解回 $(p,q)$，重构误差 $\sci{1.2}{-15}$。$L(a)R(b)$ 张成全部 $M_4(\R)$，维数 16。在 magic basis 中，只有 $L(p)R(\bar q)$ 与 $p\otimes q$ 之间存在缠绕算子（零空间维数 1，残差 $\sim10^{-15}$），其余两种组合都不存在。\textbf{物理含义}：标准模型的 Higgs 二重态 $\Phi=(\phi^+,\phi^0)$ 恰好是一个四元数 $\Phi\in\Hq$，$SU(2)_L\times SU(2)_R$（custodial 对称性）作用为 $\Phi\mapsto p\Phi\bar q$，超荷 $U(1)_Y$ 是 $SU(2)_R$ 中的右乘 $e^{\mathbf i\theta}$。这是四元数结构在标准模型中最自然的位置。
+
+\subsection{哪些表示“天生是四元数的”：Frobenius–Schur 指标与随机矩阵}
+Frobenius–Schur 指标 $\nu=\int\chi(g^2)\,dg$ 取 $+1$、$0$、$-1$，分别对应实表示、复表示、四元数（赝实）表示。程序对 $SU(2)$ 和 $SU(3)$ 做了数值 Haar 积分，归一化都是 $1.0000$：
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$SU(2)$ 自旋 $j$ & $\tfrac12$ & 1 & $\tfrac32$ & 2 & $\tfrac52$ & 3\\
+$\nu$ & $\mathbf{-1}$ & $+1$ & $\mathbf{-1}$ & $+1$ & $\mathbf{-1}$ & $+1$\\
+\midrule
+$SU(3)$ 表示 & $\mathbf3$ & $\bar{\mathbf3}$ & $\mathbf6$ & $\mathbf8$ & $\mathbf{10}$ & $\overline{\mathbf{10}}$ & $\mathbf{27}$\\
+$\nu$ & 0 & 0 & 0 & $+1$ & 0 & 0 & $+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{结论}：半整数自旋天然是四元数表示，所以电子、夸克的自旋部分是四元数的。但 $SU(3)$ 的夸克三重态 $\mathbf3$ 是\textbf{复}表示，QCD 的色自由度并非天然四元数，只能通过 $\C\subset\Hq$ 嵌入，或借助复伴随 $\chi$ 来编码。
+
+Dyson 三分法\cite{dyson}也可以用能谱统计来检验。程序对 400 维随机矩阵各取 60 个样本，计算相邻能级间距比的平均值 $\langle\tilde r\rangle$，与 Atas 等\cite{atas}的理论值对照：GOE（实）$0.5317\pm0.0023$，理论 0.5307；GUE（复）$0.5983\pm0.0021$，理论 0.5996；GSE（四元数）$0.6760\pm0.0026$，理论 0.6744。GSE 用四元数自共轭矩阵构造，满足 $T^2=-1$，残差 0，Kramers 劈裂不超过 $\sci{6.4}{-13}$。所以四元数结构在物理上有确定的签名：\textbf{带半整数自旋、时间反演对称而自旋轨道耦合不可忽略的系统}。
+
+\subsection{张量积问题与范畴论视角}
+\label{sec:tensor}
+\textbf{这是“四元数矩阵 QFT 能否与现有 QFT 一一对应”的核心技术障碍。}
+
+实化（realification）$\mathcal R:\mathbf{Hilb}_\C\to\mathbf{Hilb}_\R$ 是一个保持复合、单位元和 $\dagger$ 的函子，三项残差分别为 $\sci{1.8}{-15}$、0、0。但它\textbf{不是}强幺半函子：取 $\dim_\C V=3$、$\dim_\C W=2$，得 $\dim_\R\mathcal R(V\otimes_\C W)=12$，而 $\dim_\R\mathcal R(V)\otimes_\R\mathcal R(W)=24$。正确的幺半结构必须在 $\mathcal R(V)\otimes_\R\mathcal R(W)$ 上对 $J\otimes1-1\otimes J$ 取商。数值上，自然映射 $\Phi$ 的秩恰为 12，它把 $J\otimes1-1\otimes J$ 映为零（残差 0），并且满足 $\Phi(\mathcal R A\otimes\mathcal R B)=\mathcal R(A\otimes B)\Phi$（残差 $\sci{8.9}{-16}$）。
+
+多体情形更突出：如果把每个比特各自编码为一个四元数（或实二维平面）再做实张量积，$n$ 个比特需要 $4^n$ 个实数，其中大部分对应非物理态；所有比特\textbf{共享同一个复结构} $J$ 时，只需 $2^{n+1}$ 个实数。$n=26$ 时两者分别为 $4.5\times10^{15}$ 和 $1.3\times10^{8}$。本仓库的四元数引擎（态张量末轴的 $(\mathrm{Re},\mathrm{Im})$ 就是全局 $J$）走的是后一条路，因此它是标准复量子力学的\textbf{忠实编码}。
+
+“各子系统独立的实数或四元数结构”正是 Renou 等\cite{renou}的实验所排除的理论，已在超导与光子平台上被证伪\cite{chen2022,li2022}；Adler 的四元数量子力学在多体张量积上也有类似困难\cite{baez}。
+
+\subsection{ZX 演算的数值核对}
+相位 spider 用单比特 rotor 实现，以下四条规则全部成立，残差均不超过 $\sci{4.6}{-16}$：颜色变换 $HZ(\alpha)H=X(\alpha)$，spider 融合 $Z(\alpha)Z(\beta)=Z(\alpha+\beta)$，$\pi$ 对易规则 $X(\pi)Z(\alpha)=Z(-\alpha)X(\pi)$，Euler 分解 $H=Z(\tfrac\pi2)X(\tfrac\pi2)Z(\tfrac\pi2)$（相差一个整体相位）。
+
+\subsection{对应总表}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{3.0cm}p{4.3cm}X p{1.6cm}@{}}
+\toprule
+标准 QFT 构件 & 四元数矩阵形式 & 状态（本报告证据） & 天然?\\
+\midrule
+Dirac 旋量、$\gamma^\mu$ & $\Hq^2$, $Cl(1,3)\cong M_2(\Hq)$ & 精确，残差 $\le\sci{3.6}{-15}$（4.2） & \textbf{是}\\
+Weyl 旋量 & $\Hq$（右 $\mathbf i$ 复结构） & 推论：$I_5$ 与右乘 $\mathbf i$ 组合给出手征投影（未单独数值检验） & \textbf{是}\\
+Lorentz 群 & rotor $\in$ 偶子代数 & 精确，$\le\sci{3.2}{-14}$（4.3） & \textbf{是}\\
+Maxwell / QED 规范场 & $\nabla F=J$ in $Cl(1,3)$；$U(1)\subset\Hq$ 为右 $e^{\mathbf i\theta}$ & 精确，$\sci{5.3}{-15}$（4.4） & 部分\\
+$SU(2)$ Yang–Mills & 链变量 $U\in S^3\subset\Hq$ & 精确；Q2 的大规模 Monte Carlo 与级数及文献一致，仅 FHK 表 8 的三点有未解释偏差（第 5 节） & \textbf{是}\\
+Higgs 二重态 & $\Phi\in\Hq$, $p\Phi\bar q$ & 精确，$\sci{1.6}{-15}$（4.6） & \textbf{是}\\
+QCD $SU(3)$ 色 & 只能经 $\C\subset\Hq$ 或 $\chi$ 嵌入 & FS 指标为 0：复表示（4.7） & 否\\
+格点费米子 & $M_2(\Hq)$ Wilson–Dirac & 倍增子 $8\to1$，Kramers 精确（4.5） & \textbf{是}\\
+二维 Ising CFT & Majorana $\equiv Cl(2N)$ 协方差 & $c=0.49999$（第 6 节） & 实结构\\
+多体希尔伯特空间 & 共享 $J$ 的实张量 & 忠实，$2^{n+1}$ 实数（4.8） & 编码\\
+独立四元数子系统 & $\Hq^{\otimes_\R n}$ & 维数错误，已被实验排除 & \textcolor{Crimson}{不可用}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_q1.pdf}
+\caption{Q1 结构签名。(a) Dyson 三分法：GOE/GUE/GSE（四元数）400 维随机矩阵相邻能级间距比的平均值 $\langle\tilde r\rangle$（60 个样本，误差棒为标准误）与 Atas 等的理论值；(b) Frobenius–Schur 指标：$SU(2)$ 半整数自旋为 $-1$（四元数），$SU(3)$ 的 $\mathbf3,\bar{\mathbf3},\mathbf6,\mathbf{10}$ 为 0（复），$\mathbf8,\mathbf{27}$ 为 $+1$（实）；(c) 张量积所需实数个数：独立四元数子系统 $4^n$ 与共享复结构 $2^{n+1}$。}
+\label{fig:q1}
+\end{figure}
+
+\begin{keybox}[title=Q1 回答]
+在\textbf{编码}意义下，现有 QFT 的每个构件都能写成四元数矩阵，且与标准形式逐项相等，残差在 fp64 舍入水平。在\textbf{结构}意义下，四元数只在以下几处是天然的：$Cl(1,3)$、半整数自旋、$SU(2)$ 规范群、Higgs 二重态、$T^2=-1$ 的时间反演。QCD 的色自由度和多体张量积都必须借助一个全局复结构 $J$。因此这里的“四元数矩阵 QFT”是标准 QFT 的一种重写，而不是一个能预言新现象的新理论。
+\end{keybox}
