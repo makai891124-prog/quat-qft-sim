@@ -2,7 +2,7 @@
 
 **四元数矩阵量子场论：对应、折叠与经典涌现**（单机确定性浮点仿真，无外部噪声）
 
-📄 **Report (Chinese):** [`report/report.pdf`](report/report.pdf) · **Phase-II Monograph:** [`report/phase2_report.pdf`](report/phase2_report.pdf) · **Phase-III Quantum-Coupled AI & Evolution Monograph:** [`report/phase3_report.pdf`](report/phase3_report.pdf) · **Interactive 3D Topological Explorer:** [`results/topo3d_viewer.html`](results/topo3d_viewer.html) · TeX sources in [`report/`](report/)
+📄 **Phase-IV Open-Source Quantum Agent Report (Chinese):** [`report/phase4_agent_report.pdf`](report/phase4_agent_report.pdf) · 🤗 **Hugging Face Weights & Runtime:** [`makai891124/QuatSO4-QuantumAgent-25M`](https://huggingface.co/makai891124/QuatSO4-QuantumAgent-25M) · **Phase-III Monograph:** [`report/phase3_report.pdf`](report/phase3_report.pdf) · **Phase-II Monograph:** [`report/phase2_report.pdf`](report/phase2_report.pdf) · **Volume I:** [`report/report.pdf`](report/report.pdf) · **Interactive 3D Topological Explorer:** [`results/topo3d_viewer.html`](results/topo3d_viewer.html) · TeX sources in [`report/`](report/)
 
 This repository contains the code, raw data, figures and report for a reproducible numerical
 study of one idea: *rewrite standard quantum field theory in quaternion-matrix form
@@ -62,6 +62,35 @@ python -m unittest discover -s tests -v
 These new experiments are CPU-only and use the existing dependencies. Then, in
 `formal`, run `lean -DwarningAsError=true Fold.lean` (Lean 4.36.0); in `report`, run
 `tectonic -X compile froberg.tex`.
+
+## Phase-IV: `QuatSO4-QuantumAgent-25M` — Standalone From-Scratch Quantum-Coupled AI Agent (`v4.0.0`, Hugging Face + GitHub)
+
+🤗 **Hugging Face Model & Runtime:** [makai891124/QuatSO4-QuantumAgent-25M](https://huggingface.co/makai891124/QuatSO4-QuantumAgent-25M) ·
+📄 **Phase-IV Report (Chinese):** [`report/phase4_agent_report.pdf`](report/phase4_agent_report.pdf) ·
+[TeX](report/phase4_agent_report.tex) ·
+[Self-Contained HF Release Package `hf_release/QuatSO4-QuantumAgent-25M/`](hf_release/QuatSO4-QuantumAgent-25M/) ·
+[Raw Q14/Q15 JSONs](results/)
+
+Trained **100% from scratch** on a single NVIDIA RTX 4070 Ti SUPER (no base Transformer weights, no LoRA wrapper), **`QuatSO4-QuantumAgent-25M`** (`25,732,200` params, lossless EN+ZH Byte-BPE `vocab=8192`) natively combines 6 non-abelian $SO(4) \cong (S^3\times S^3)/\mathbb{Z}_2$ associative parallel-scan layers (`sm_89` CUDA + PyTorch Blelloch fallback), $\mathrm{Cl}(2d)$ Matchgate orthogonal FFN mixers, 2 physically-certified CPTP single-qubit Bloch Kraus channel layers ($\|\vec{r}\|_{\max} \le 1$), 2 sparse RoPE attention layers, $O(1)$ recurrent `QuatSO4Cache`, 6 deterministic NumPy quantum verification tools (`qagent_tools.py`), and built-in real-time `so(4)` Lie-group online self-evolution (`model.evolve_online(...)`):
+
+```python
+from transformers import AutoModelForCausalLM, AutoTokenizer
+tok = AutoTokenizer.from_pretrained("makai891124/QuatSO4-QuantumAgent-25M", trust_remote_code=True)
+model = AutoModelForCausalLM.from_pretrained("makai891124/QuatSO4-QuantumAgent-25M", trust_remote_code=True)
+```
+
+1. **Q14 Zero-Shot Context Extrapolation (`exp_q14_agent_pretrain.py`, WikiText-103 $T_{\text{train}}=512$)**:
+   - Matched `32.77M` tokens: `RoPE-Transformer-25M` (`26.75M`) collapses **`+121.5%`** at $4\times$ context ($T=512\to 2048$: `32.71 -> 72.45`), whereas attention-free `QuatSO4-Pure-25M` (`26.14M`) monotonically *improves* (`61.38 -> 60.98 -> 60.80`, beating RoPE by `11.65` PPL with flat $O(T)$ prefill `350.6k -> 349.5k tok/s`), and `QuatSO4-Hybrid-25M` (`25.73M`, **1.02M fewer params**) beats RoPE at both $T=1024$ (`41.48` vs `42.86`) and $T=2048$ (`45.50` vs `72.45`, **`-37.2%`**).
+   - Flagship `98.30M`-token base (`6,000` steps): `valid_T512 = 26.68 (1.1684 BPB)`, `test_T512 = 26.26 (1.1860 BPB)`, `test_T1024 = 28.08`, `test_T2048 = 33.37`, `CPTP max_bloch_norm = 0.9988`, `causal_leak = 0.0`.
+2. **Q15 Stage-2 SFT & 180-Prompt Held-Out Bilingual Tool Evaluation (`exp_q15_agent_sft_and_eval.py`)**:
+   - Under matched `32.8M` pretraining + `1,200`-step SFT, `QuatSO4-Hybrid-25M` (`25.73M`) beats `RoPE-Transformer-25M` (`26.75M`) on **every tool-use metric** (`100.0%` vs `96.67%` valid JSON, `95.56%` vs `92.22%` grounded answer, `92.73%` vs `85.45%` Chinese, `73.33%` vs `53.33%` multi-gate `qsv_simulate`) while holding `-34.1%` lower $T=2048$ PPL (`48.02` vs `72.84`).
+   - Released **`QuatSO4-QuantumAgent-25M`** (`98.3M` base + `1,600`-step SFT) achieves **`99.44%` valid JSON, `98.33%` exact args, `97.78%` grounded answer (`99.20%` EN, `94.55%` ZH)** — hitting **`100.0%`** on 5 of 6 tools (`qec513_verify`, `a5_word_reduce`, `so4_group_eval`, `clifford_t_bloch`, `matchgate_lightcone`) and `86.67%` on `qsv_simulate`, with `CPTP max_bloch_norm = 0.9980 <= 1.0`, `scalar_leak = 8.10e-8`, `causal_leak = 0.0`.
+3. **Real-Time Online Lie-Group `Q-EvoEngine` on Unseen 7th Tool (`pauli_commutator`)**:
+   - Freezing base weights and adapting only `0.669%` (`172,032`) `so(4)` tangent parameters with disjoint anchor-orthogonal regularization + atomic rollback cuts unseen-tool loss **`51.3×`** (`3.6361 -> 0.0709`), raises held-out accuracy `0.0% -> 68.75%`, accepts `18` / rolls back `6` steps, and holds **`0/24 (0.0%)` anchor violations** (`WT PPL 30.45 -> 32.34`), whereas unverified full-weight online SGD incurs **`24/24 (100.0%)` violations** and `+30.0%` forgetting (`PPL 39.57`).
+4. **Full Verification & Live HF Hub Round-Trip**:
+   - `57/57` unit tests pass (`tests/test_hf_agent.py` adds 8 HF/cache/CPTP/tool/online-evo tests); `15/15` Lean 4.36.0 theorems; verified live public `AutoModelForCausalLM.from_pretrained("makai891124/QuatSO4-QuantumAgent-25M", trust_remote_code=True)` download and 3-qubit GHZ tool execution (`verified=True`).
+
+---
 
 ## Phase-III: Local Quantum-Advantage Certification & Quantum-Coupled Strong AI Self-Evolution Engine (`v3.0.0`)
 
@@ -244,7 +273,13 @@ evolution inside the symmetric subspace.
 | `exp_q12_evolution.py` | Q12: 4-way real-time `[[5,1,3]]` QEC drift control + autonomous 4-qubit Magic W-state circuit discovery (verified vs unverified reward-hacking ablation). |
 | `exp_q13_wikitext_lm.py` | Q13: Real 538 MB WikiText-103 lossless UTF-8 byte-level LM ablation across 5 parameter-matched architectures (with automatic local fallback corpus). |
 | `make_phase3_figs.py` | Generates Phase-III publication PDF figures (`fig_p3_1..4.pdf`) into `results/fig/` and `report/fig/`. |
-| `tests/test_qagent.py` | 16 Phase-III verification, gradcheck, zero-trust audit, and Lean static check tests (full suite: **49 tests** across `tests/`). |
+| `tests/test_qagent.py` | 16 Phase-III verification, gradcheck, zero-trust audit, and Lean static check tests. |
+| `hf_release/QuatSO4-QuantumAgent-25M/` | Self-contained Hugging Face package (`configuration_quat_so4.py`, `modeling_quat_so4.py`, `qagent_tools.py`, `agent_cli.py`, lossless BPE-8192 tokenizer, config & HF Model Card; 103 MB `model.safetensors` hosted on HF Hub). |
+| `qagent/build_tokenizer.py`, `qagent/build_sft_corpus.py` | Lossless EN+ZH Byte-BPE-8192 trainer, WikiText-103 binary shard builder, and 24,000 live-verified zero-overlap bilingual SFT dialogue generator. |
+| `exp_q14_agent_pretrain.py` | Q14: 25M 3-way from-scratch WikiText-103 pretraining ablation (`RoPE` vs `QuatSO4-Pure` vs `QuatSO4-Hybrid`), 98.3M flagship base, and $T=512\to 2048$ zero-shot length extrapolation. |
+| `exp_q15_agent_sft_and_eval.py` | Q15: Controlled Stage-2 SFT ablation, HF flagship export, 180-prompt 5-axis bilingual tool evaluation, and 24-step online `Q-EvoEngine` unseen-tool benchmark. |
+| `make_phase4_figs.py`, `publish_to_hf.py` | Phase-IV PDF figure generator (`fig_p4_1..2.pdf`) and Hugging Face Hub upload + live public round-trip verifier. |
+| `tests/test_hf_agent.py` | 8 Phase-IV unit tests (full suite: **57 tests** across `tests/`). |
 | `results/` | All JSON data and logs used by the report (Q2 has per-shard logs `q2_log_s0..s3.txt`). |
 | `report/` | LaTeX sources, figures and the compiled `report.pdf`. |
 
@@ -256,7 +291,13 @@ and otherwise on CPU (slower); Q1 and `exp_q2_indep.py` are CPU-only.
 
 | Command | Time on the reference machine (RTX 4070 Ti SUPER) |
 |---|---|
-| `python -m unittest discover -s tests -v` | ~77 s (**49 tests** across Q1–Q13, Fröberg, CUDA v2, 3D topology, `qagent`, & Lean static audits) |
+| `python -m unittest discover -s tests -v` | ~53 s (**57 tests** across Q1–Q15, Fröberg, CUDA v2, 3D topology, `qagent`, HF `QuatSO4ForCausalLM`, & Lean static audits) |
+| `python qagent/build_tokenizer.py && python qagent/build_sft_corpus.py` | ~95 s (trains lossless BPE-8192, tokenizes WikiText-103, generates 24,000 live-verified SFT dialogues) |
+| `python exp_q14_agent_pretrain.py` | ~2,017 s GPU (3-way 32.8M ablation + 98.3M flagship base + $T=512..2048$ extrapolation) |
+| `python exp_q15_agent_sft_and_eval.py` | ~2,400 s GPU (3-way SFT + HF export + 180-prompt 5-axis eval + 24-step online `Q-EvoEngine`) |
+| `python make_phase4_figs.py` | ~2 s (writes `results/fig/fig_p4_*.pdf` & copies to `report/fig/`) |
+| `cd report && tectonic -X compile phase4_agent_report.tex` | ~10 s (builds `report/phase4_agent_report.pdf`) |
+| `python publish_to_hf.py` | ~45 s (publishes `makai891124/QuatSO4-QuantumAgent-25M` & verifies live HF round-trip) |
 | `cd formal && lean -DwarningAsError=true QAgentVerify.lean` | ~22 s (15 Phase-III formal theorems, 0 `sorry`, 0 `native_decide`) |
 | `python exp_q10_advantage.py` | 47 s GPU (2D RCS `n=28..30`, DCS, `[[5,1,3]]` QEC, 1024Q lightcone, MPS wall, `DiffPauliProp`) |
 | `python exp_q11_ablation_nc1.py` | ~680 s GPU (CUDA `so4_scan` bench + 6-model × 3-seed $A_5$ / $SO(3)+4\pi$ / Clifford+T ablations) |

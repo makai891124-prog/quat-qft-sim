@@ -11,3 +11,11 @@ report/*.synctex.gz
 formal/*.olean
 formal/*.ilean
 qcuda/_build/
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.u16
+*.u8
+*.pyd

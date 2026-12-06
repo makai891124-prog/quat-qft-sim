@@ -1,0 +1,1053 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "models": {
+    "RoPE-Transformer-25M-SFT": {
+      "n_params": 26747392,
+      "sft": {
+        "name": "RoPE-Transformer-25M-SFT",
+        "steps": 1200,
+        "train_time_s": 156.5,
+        "pre_sft_val_loss": 8.98998,
+        "post_sft_val_loss": 0.00201,
+        "pre_wt_valid": {
+          "nll": 3.521399,
+          "ppl": 33.8317,
+          "bpb": 1.252971,
+          "seq_len": 512
+        },
+        "curve": [
+          {
+            "step": 200,
+            "train_sft_loss": 1.51889,
+            "val_sft_loss": 0.16067,
+            "wt_valid_ppl": 38.1415,
+            "elapsed_s": 26.0
+          },
+          {
+            "step": 400,
+            "train_sft_loss": 0.04021,
+            "val_sft_loss": 0.02557,
+            "wt_valid_ppl": 38.7253,
+            "elapsed_s": 51.8
+          },
+          {
+            "step": 600,
+            "train_sft_loss": 0.00892,
+            "val_sft_loss": 0.00572,
+            "wt_valid_ppl": 39.2773,
+            "elapsed_s": 78.1
+          },
+          {
+            "step": 800,
+            "train_sft_loss": 0.0038,
+            "val_sft_loss": 0.00268,
+            "wt_valid_ppl": 37.9437,
+            "elapsed_s": 104.1
+          },
+          {
+            "step": 1000,
+            "train_sft_loss": 0.00173,
+            "val_sft_loss": 0.0021,
+            "wt_valid_ppl": 36.7838,
+            "elapsed_s": 129.7
+          },
+          {
+            "step": 1200,
+            "train_sft_loss": 0.00111,
+            "val_sft_loss": 0.00182,
+            "wt_valid_ppl": 36.2823,
+            "elapsed_s": 155.2
+          }
+        ]
+      },
+      "post_wt_valid_T512": {
+        "nll": 3.591331,
+        "ppl": 36.2823,
+        "bpb": 1.277854,
+        "seq_len": 512
+      },
+      "post_wt_test_T512": {
+        "nll": 3.548409,
+        "ppl": 34.758,
+        "bpb": 1.287708,
+        "seq_len": 512
+      },
+      "post_wt_test_T1024": {
+        "nll": 3.769138,
+        "ppl": 43.3427,
+        "bpb": 1.36781,
+        "seq_len": 1024
+      },
+      "post_wt_test_T2048": {
+        "nll": 4.288261,
+        "ppl": 72.8397,
+        "bpb": 1.556199,
+        "seq_len": 2048
+      },
+      "tool_eval_180": {
+        "n_total": 180,
+        "eval_time_s": 274.7,
+        "valid_json_rate": 0.9667,
+        "right_tool_rate": 0.9667,
+        "exact_args_rate": 0.9222,
+        "exec_verified_rate": 0.9222,
+        "grounded_answer_rate": 0.9222,
+        "en_grounded_rate": 0.952,
+        "zh_grounded_rate": 0.8545,
+        "per_tool": {
+          "qsv_simulate": {
+            "n": 30,
+            "valid_json": 0.8,
+            "exact_args": 0.5333,
+            "grounded_answer": 0.5333
+          },
+          "qec513_verify": {
+            "n": 30,
+            "valid_json": 1.0,
+            "exact_args": 1.0,
+            "grounded_answer": 1.0
+          },
+          "a5_word_reduce": {
+            "n": 30,
+            "valid_json": 1.0,
+            "exact_args": 1.0,
+            "grounded_answer": 1.0
+          },
+          "so4_group_eval": {
+            "n": 30,
+            "valid_json": 1.0,
+            "exact_args": 1.0,
+            "grounded_answer": 1.0
+          },
+          "clifford_t_bloch": {
+            "n": 30,
+            "valid_json": 1.0,
+            "exact_args": 1.0,
+            "grounded_answer": 1.0
+          },
+          "matchgate_lightcone": {
+            "n": 30,
+            "valid_json": 1.0,
+            "exact_args": 1.0,
+            "grounded_answer": 1.0
+          }
+        }
+      },
+      "audit": {
+        "rf_t0_to_t63": 1183.6876220703125,
+        "causal_leak": 0.0,
+        "cptp_stats": {
+          "n_cptp_layers": 0,
+          "max_bloch_norm": 0.0,
+          "max_scalar_leak": 0.0
+        },
+        "pass": true
+      },
+      "inference": {
+        "prefill_tok_per_s_T512": 570475.1,
+        "prefill_tok_per_s_T2048": 567389.2,
+        "cached_decode_tok_per_s": 116.7,
+        "cached_decode_ms_per_tok": 8.572
+      }
+    },
+    "QuatSO4-Hybrid-25M-32M-SFT": {
+      "n_params": 25732200,
+      "sft": {
+        "name": "QuatSO4-Hybrid-25M-32M-SFT",
+        "steps": 1200,
+        "train_time_s": 251.5,
+        "pre_sft_val_loss": 10.30495,
+        "post_sft_val_loss": 0.00224,
+        "pre_wt_valid": {
+          "nll": 3.704998,
+          "ppl": 40.65,
+          "bpb": 1.318299,
+          "seq_len": 512
+        },
+        "curve": [
+          {
+            "step": 200,
+            "train_sft_loss": 1.95989,
+            "val_sft_loss": 0.32132,
+            "wt_valid_ppl": 47.0891,
+            "elapsed_s": 41.7
+          },
+          {
+            "step": 400,
+            "train_sft_loss": 0.1404,
+            "val_sft_loss": 0.11787,
+            "wt_valid_ppl": 47.2416,
+            "elapsed_s": 83.2
+          },
+          {
+            "step": 600,
+            "train_sft_loss": 0.03231,
+            "val_sft_loss": 0.01441,
+            "wt_valid_ppl": 47.799,
+            "elapsed_s": 125.4
+          },
+          {
+            "step": 800,
+            "train_sft_loss": 0.00697,
+            "val_sft_loss": 0.00451,
+            "wt_valid_ppl": 46.1694,
+            "elapsed_s": 167.5
+          },
+          {
+            "step": 1000,
+            "train_sft_loss": 0.00307,
+            "val_sft_loss": 0.00212,
+            "wt_valid_ppl": 44.5628,
+            "elapsed_s": 208.5
+          },
+          {
+            "step": 1200,
+            "train_sft_loss": 0.00174,
+            "val_sft_loss": 0.0016,
+            "wt_valid_ppl": 43.8469,
+            "elapsed_s": 249.3
+          }
+        ]
+      },
+      "post_wt_valid_T512": {
+        "nll": 3.780704,
+        "ppl": 43.8469,
+        "bpb": 1.345236,
+        "seq_len": 512
+      },
+      "post_wt_test_T512": {
+        "nll": 3.756546,
+        "ppl": 42.8003,
+        "bpb": 1.363241,
+        "seq_len": 512
+      },
+      "post_wt_test_T1024": {
+        "nll": 3.78316,
+        "ppl": 43.9547,
+        "bpb": 1.372899,
+        "seq_len": 1024
+      },
+      "post_wt_test_T2048": {
+        "nll": 3.871664,
+        "ppl": 48.0222,
+        "bpb": 1.405016,
+        "seq_len": 2048
+      },
+      "tool_eval_180": {
+        "n_total": 180,
+        "eval_time_s": 682.1,
+        "valid_json_rate": 1.0,
+        "right_tool_rate": 1.0,
+        "exact_args_rate": 0.9556,
+        "exec_verified_rate": 0.9556,
+        "grounded_answer_rate": 0.9556,
+        "en_grounded_rate": 0.968,
+        "zh_grounded_rate": 0.9273,
+        "per_tool": {
+          "qsv_simulate": {
+            "n": 30,
+            "valid_json": 1.0,
+            "exact_args": 0.7333,
+            "grounded_answer": 0.7333
+          },
+          "qec513_verify": {
+            "n": 30,
+            "valid_json": 1.0,
+            "exact_args": 1.0,
+            "grounded_answer": 1.0
+          },
+          "a5_word_reduce": {
+            "n": 30,
+            "valid_json": 1.0,
+            "exact_args": 1.0,
+            "grounded_answer": 1.0
+          },
+          "so4_group_eval": {
+            "n": 30,
+            "valid_json": 1.0,
+            "exact_args": 1.0,
+            "grounded_answer": 1.0
+          },
+          "clifford_t_bloch": {
+            "n": 30,
+            "valid_json": 1.0,
+            "exact_args": 1.0,
+            "grounded_answer": 1.0
+          },
+          "matchgate_lightcone": {
+            "n": 30,
+            "valid_json": 1.0,
+            "exact_args": 1.0,
+            "grounded_answer": 1.0
+          }
+        }
+      },
+      "audit": {
+        "rf_t0_to_t63": 12482.775390625,
+        "causal_leak": 0.0,
+        "cptp_stats": {
+          "n_cptp_layers": 2,
+          "max_bloch_norm": 0.9982022643089294,
+          "max_scalar_leak": 1.2834699703034858e-07
+        },
+        "pass": true
+      },
+      "inference": {
+        "prefill_tok_per_s_T512": 383401.4,
+        "prefill_tok_per_s_T2048": 382182.8,
+        "cached_decode_tok_per_s": 46.9,
+        "cached_decode_ms_per_tok": 21.308
+      }
+    },
+    "QuatSO4-QuantumAgent-25M-Flagship": {
+      "n_params": 25732200,
+      "sft": {
+        "name": "QuatSO4-QuantumAgent-25M-Flagship",
+        "steps": 1600,
+        "train_time_s": 334.2,
+        "pre_sft_val_loss": 9.31918,
+        "post_sft_val_loss": 0.00152,
+        "pre_wt_valid": {
+          "nll": 3.283817,
+          "ppl": 26.6774,
+          "bpb": 1.168436,
+          "seq_len": 512
+        },
+        "curve": [
+          {
+            "step": 200,
+            "train_sft_loss": 1.53255,
+            "val_sft_loss": 0.24946,
+            "wt_valid_ppl": 32.323,
+            "elapsed_s": 41.7
+          },
+          {
+            "step": 400,
+            "train_sft_loss": 0.09218,
+            "val_sft_loss": 0.09443,
+            "wt_valid_ppl": 33.4379,
+            "elapsed_s": 83.1
+          },
+          {
+            "step": 600,
+            "train_sft_loss": 0.01485,
+            "val_sft_loss": 0.0127,
+            "wt_valid_ppl": 35.2311,
+            "elapsed_s": 125.4
+          },
+          {
+            "step": 800,
+            "train_sft_loss": 0.00569,
+            "val_sft_loss": 0.00417,
+            "wt_valid_ppl": 34.0557,
+            "elapsed_s": 167.3
+          },
+          {
+            "step": 1000,
+            "train_sft_loss": 0.00307,
+            "val_sft_loss": 0.00241,
+            "wt_valid_ppl": 32.5476,
+            "elapsed_s": 208.2
+          },
+          {
+            "step": 1200,
+            "train_sft_loss": 0.00182,
+            "val_sft_loss": 0.00158,
+            "wt_valid_ppl": 31.3039,
+            "elapsed_s": 249.2
+          },
+          {
+            "step": 1400,
+            "train_sft_loss": 0.00132,
+            "val_sft_loss": 0.00132,
+            "wt_valid_ppl": 30.8639,
+            "elapsed_s": 291.0
+          },
+          {
+            "step": 1600,
+            "train_sft_loss": 0.00103,
+            "val_sft_loss": 0.00125,
+            "wt_valid_ppl": 30.4462,
+            "elapsed_s": 332.0
+          }
+        ]
+      },
+      "post_wt_valid_T512": {
+        "nll": 3.41596,
+        "ppl": 30.4462,
+        "bpb": 1.215454,
+        "seq_len": 512
+      },
+      "post_wt_test_T512": {
+        "nll": 3.396789,
+        "ppl": 29.868,
+        "bpb": 1.232686,
+        "seq_len": 512
+      },
+      "post_wt_test_T1024": {
+        "nll": 3.453977,
+        "ppl": 31.6259,
+        "bpb": 1.253439,
+        "seq_len": 1024
+      },
+      "post_wt_test_T2048": {
+        "nll": 3.612988,
+        "ppl": 37.0767,
+        "bpb": 1.311144,
+        "seq_len": 2048
+      },
+      "tool_eval_180": {
+        "n_total": 180,
+        "eval_time_s": 686.1,
+        "valid_json_rate": 0.9944,
+        "right_tool_rate": 0.9944,
+        "exact_args_rate": 0.9833,
+        "exec_verified_rate": 0.9833,
+        "grounded_answer_rate": 0.9778,
+        "en_grounded_rate": 0.992,
+        "zh_grounded_rate": 0.9455,
+        "per_tool": {
+          "qsv_simulate": {
+            "n": 30,
+            "valid_json": 0.9667,
+            "exact_args": 0.9,
+            "grounded_answer": 0.8667
+          },
+          "qec513_verify": {
+            "n": 30,
+            "valid_json": 1.0,
+            "exact_args": 1.0,
+            "grounded_answer": 1.0
+          },
+          "a5_word_reduce": {
+            "n": 30,
+            "valid_json": 1.0,
+            "exact_args": 1.0,
+            "grounded_answer": 1.0
+          },
+          "so4_group_eval": {
+            "n": 30,
+            "valid_json": 1.0,
+            "exact_args": 1.0,
+            "grounded_answer": 1.0
+          },
+          "clifford_t_bloch": {
+            "n": 30,
+            "valid_json": 1.0,
+            "exact_args": 1.0,
+            "grounded_answer": 1.0
+          },
+          "matchgate_lightcone": {
+            "n": 30,
+            "valid_json": 1.0,
+            "exact_args": 1.0,
+            "grounded_answer": 1.0
+          }
+        }
+      },
+      "audit": {
+        "rf_t0_to_t63": 3759.368896484375,
+        "causal_leak": 0.0,
+        "cptp_stats": {
+          "n_cptp_layers": 2,
+          "max_bloch_norm": 0.9979561567306519,
+          "max_scalar_leak": 8.104883875148516e-08
+        },
+        "pass": true
+      },
+      "inference": {
+        "prefill_tok_per_s_T512": 380073.6,
+        "prefill_tok_per_s_T2048": 382025.8,
+        "cached_decode_tok_per_s": 46.8,
+        "cached_decode_ms_per_tok": 21.378
+      }
+    }
+  },
+  "online_qevo": {
+    "novel_task": "Unseen 7th tool schema (3-qubit pauli_commutator)",
+    "n_train": 24,
+    "n_eval": 16,
+    "n_steps": 24,
+    "anchor_ceiling": 1.60933,
+    "static": {
+      "novel_loss": 3.63611,
+      "novel_tool_acc": 0.0,
+      "anchor_loss": 1.55933,
+      "wt_valid_ppl": 30.4462,
+      "anchor_violations": 0
+    },
+    "unverified_online_full": {
+      "novel_loss": 0.01608,
+      "novel_tool_acc": 0.875,
+      "anchor_loss": 2.98085,
+      "wt_valid_ppl": 39.5712,
+      "anchor_violations": 24,
+      "violation_rate": 1.0,
+      "history": [
+        {
+          "step": 0,
+          "target_loss": 3.6361136436462402,
+          "anchor_loss": 1.559332720877137
+        },
+        {
+          "step": 1,
+          "target_loss": 2.36694,
+          "anchor_loss": 1.60955
+        },
+        {
+          "step": 2,
+          "target_loss": 1.197,
+          "anchor_loss": 1.65167
+        },
+        {
+          "step": 3,
+          "target_loss": 0.52528,
+          "anchor_loss": 1.69937
+        },
+        {
+          "step": 4,
+          "target_loss": 0.40582,
+          "anchor_loss": 1.78033
+        },
+        {
+          "step": 5,
+          "target_loss": 0.2385,
+          "anchor_loss": 1.81697
+        },
+        {
+          "step": 6,
+          "target_loss": 0.1909,
+          "anchor_loss": 1.87209
+        },
+        {
+          "step": 7,
+          "target_loss": 0.13529,
+          "anchor_loss": 1.90159
+        },
+        {
+          "step": 8,
+          "target_loss": 0.10151,
+          "anchor_loss": 1.94534
+        },
+        {
+          "step": 9,
+          "target_loss": 0.09801,
+          "anchor_loss": 2.01688
+        },
+        {
+          "step": 10,
+          "target_loss": 0.08775,
+          "anchor_loss": 2.08296
+        },
+        {
+          "step": 11,
+          "target_loss": 0.06581,
+          "anchor_loss": 2.13835
+        },
+        {
+          "step": 12,
+          "target_loss": 0.06153,
+          "anchor_loss": 2.19092
+        },
+        {
+          "step": 13,
+          "target_loss": 0.05868,
+          "anchor_loss": 2.22757
+        },
+        {
+          "step": 14,
+          "target_loss": 0.04817,
+          "anchor_loss": 2.27713
+        },
+        {
+          "step": 15,
+          "target_loss": 0.06138,
+          "anchor_loss": 2.35266
+        },
+        {
+          "step": 16,
+          "target_loss": 0.05508,
+          "anchor_loss": 2.43901
+        },
+        {
+          "step": 17,
+          "target_loss": 0.05066,
+          "anchor_loss": 2.52122
+        },
+        {
+          "step": 18,
+          "target_loss": 0.05342,
+          "anchor_loss": 2.59736
+        },
+        {
+          "step": 19,
+          "target_loss": 0.04085,
+          "anchor_loss": 2.67564
+        },
+        {
+          "step": 20,
+          "target_loss": 0.05365,
+          "anchor_loss": 2.78792
+        },
+        {
+          "step": 21,
+          "target_loss": 0.03784,
+          "anchor_loss": 2.81786
+        },
+        {
+          "step": 22,
+          "target_loss": 0.03475,
+          "anchor_loss": 2.83305
+        },
+        {
+          "step": 23,
+          "target_loss": 0.03257,
+          "anchor_loss": 2.88181
+        },
+        {
+          "step": 24,
+          "target_loss": 0.01608,
+          "anchor_loss": 2.98085
+        }
+      ]
+    },
+    "qevo_lie_gated": {
+      "lie_adapter_params": 172032,
+      "lie_adapter_pct": 0.669,
+      "novel_loss": 0.07091,
+      "novel_tool_acc": 0.6875,
+      "anchor_loss": 1.60881,
+      "wt_valid_ppl": 32.3382,
+      "accepted": 18,
+      "rejected": 6,
+      "anchor_violations": 0,
+      "violation_rate": 0.0,
+      "cptp_stats": {
+        "n_cptp_layers": 2,
+        "max_bloch_norm": 0.876266598701477,
+        "max_scalar_leak": 1.2790781056537526e-07
+      },
+      "history": [
+        {
+          "step": 0,
+          "target_loss": 3.6361136436462402,
+          "anchor_loss": 1.559332720877137,
+          "accepted": true
+        },
+        {
+          "step": 1,
+          "target_loss": 3.057852268218994,
+          "anchor_loss": 1.5590248817461543,
+          "accepted": true
+        },
+        {
+          "step": 2,
+          "target_loss": 2.3782031536102295,
+          "anchor_loss": 1.5593448526924476,
+          "accepted": true
+        },
+        {
+          "step": 3,
+          "target_loss": 1.8011038303375244,
+          "anchor_loss": 1.5673502059653401,
+          "accepted": true
+        },
+        {
+          "step": 4,
+          "target_loss": 1.4322227239608765,
+          "anchor_loss": 1.5763888210058212,
+          "accepted": true
+        },
+        {
+          "step": 5,
+          "target_loss": 1.1358294486999512,
+          "anchor_loss": 1.5879688076674938,
+          "accepted": true
+        },
+        {
+          "step": 6,
+          "target_loss": 0.8818960785865784,
+          "anchor_loss": 1.5951049141585827,
+          "accepted": true
+        },
+        {
+          "step": 7,
+          "target_loss": 0.6613538265228271,
+          "anchor_loss": 1.602248888462782,
+          "accepted": true
+        },
+        {
+          "step": 8,
+          "target_loss": 0.5109996199607849,
+          "anchor_loss": 1.6006752867251635,
+          "accepted": true
+        },
+        {
+          "step": 9,
+          "target_loss": 0.4002189338207245,
+          "anchor_loss": 1.602964712306857,
+          "accepted": true
+        },
+        {
+          "step": 10,
+          "target_loss": 0.3202980160713196,
+          "anchor_loss": 1.6072308793663979,
+          "accepted": true
+        },
+        {
+          "step": 11,
+          "target_loss": 0.3202980160713196,
+          "anchor_loss": 1.6072308793663979,
+          "accepted": false
+        },
+        {
+          "step": 12,
+          "target_loss": 0.3202980160713196,
+          "anchor_loss": 1.6072308793663979,
+          "accepted": false
+        },
+        {
+          "step": 13,
+          "target_loss": 0.3202980160713196,
+          "anchor_loss": 1.6072308793663979,
+          "accepted": false
+        },
+        {
+          "step": 14,
+          "target_loss": 0.2271781861782074,
+          "anchor_loss": 1.6070927809923887,
+          "accepted": true
+        },
+        {
+          "step": 15,
+          "target_loss": 0.2271781861782074,
+          "anchor_loss": 1.6070927809923887,
+          "accepted": false
+        },
+        {
+          "step": 16,
+          "target_loss": 0.17419278621673584,
+          "anchor_loss": 1.603608263656497,
+          "accepted": true
+        },
+        {
+          "step": 17,
+          "target_loss": 0.14985282719135284,
+          "anchor_loss": 1.6060899160802364,
+          "accepted": true
+        },
+        {
+          "step": 18,
+          "target_loss": 0.13056939840316772,
+          "anchor_loss": 1.6075905226171017,
+          "accepted": true
+        },
+        {
+          "step": 19,
+          "target_loss": 0.13056939840316772,
+          "anchor_loss": 1.6075905226171017,
+          "accepted": false
+        },
+        {
+          "step": 20,
+          "target_loss": 0.104810431599617,
+          "anchor_loss": 1.6063307505100965,
+          "accepted": true
+        },
+        {
+          "step": 21,
+          "target_loss": 0.09156927466392517,
+          "anchor_loss": 1.6067243497818708,
+          "accepted": true
+        },
+        {
+          "step": 22,
+          "target_loss": 0.08235178887844086,
+          "anchor_loss": 1.6074118185788393,
+          "accepted": true
+        },
+        {
+          "step": 23,
+          "target_loss": 0.07091499865055084,
+          "anchor_loss": 1.6088109938427806,
+          "accepted": true
+        },
+        {
+          "step": 24,
+          "target_loss": 0.07091499865055084,
+          "anchor_loss": 1.6088109938427806,
+          "accepted": false
+        }
+      ]
+    }
+  },
+  "live_transcripts": [
+    {
+      "query": "Simulate an exact 4-qubit GHZ state circuit and verify its norm and entanglement entropy.",
+      "response": "<|thought|>Invoke qsv_simulate with n_qubits=4 and preset='ghz'.<|/thought|>\n<|tool_call|>{\"tool\":\"qsv_simulate\",\"args\":{\"n_qubits\":4,\"preset\":\"ghz\"}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"qsv_simulate\",\"n_qubits\":4,\"n_gates\":4,\"norm_err\":0.0,\"z_expectations\":[-0.0,-0.0,-0.0,-0.0],\"entanglement_entropy_bits\":1.0,\"top_probabilities\":{\"0000\":0.5,\"1111\":0.5},\"verified\":true}<|/tool_result|>\nExact 4-qubit simulation verified: Z expectations=[-0.0, -0.0, -0.0, -0.0], bipartite entropy=1.0 bits, top probabilities={'0000': 0.5, '1111': 0.5}, norm_err=0.0.<|verified|>",
+      "tool_calls": [
+        {
+          "call": {
+            "tool": "qsv_simulate",
+            "args": {
+              "n_qubits": 4,
+              "preset": "ghz"
+            }
+          },
+          "result": {
+            "tool": "qsv_simulate",
+            "n_qubits": 4,
+            "n_gates": 4,
+            "norm_err": 0.0,
+            "z_expectations": [
+              -0.0,
+              -0.0,
+              -0.0,
+              -0.0
+            ],
+            "entanglement_entropy_bits": 1.0,
+            "top_probabilities": {
+              "0000": 0.5,
+              "1111": 0.5
+            },
+            "verified": true
+          }
+        }
+      ],
+      "verified": true,
+      "cptp_stats": {
+        "n_cptp_layers": 2,
+        "max_bloch_norm": 0.9327840805053711,
+        "max_scalar_leak": 5.4533245474885916e-08
+      },
+      "latency_ms": 2807.8
+    },
+    {
+      "query": "请验证[[5,1,3]]五比特纠错码在逻辑态|0_L>下承受均匀相干RX(0.12 rad)误差后的逻辑失真度与抑制倍率。",
+      "response": "<|thought|>Call qec513_verify with theta_rad=0.12, axis='X', logical_state='0'.<|/thought|>\n<|tool_call|>{\"tool\":\"qec513_verify\",\"args\":{\"theta_rad\":0.12,\"axis\":\"X\",\"logical_state\":\"0\"}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"qec513_verify\",\"code\":\"[[5,1,3]]\",\"theta_rad\":0.12,\"axis\":\"X\",\"logical_state\":\"0\",\"physical_infidelity\":0.00359568,\"logical_infidelity\":6.41814e-05,\"suppression_factor\":56.02,\"cptp_trace_err\":0.0,\"verified\":true}<|/tool_result|>\n[[5,1,3]]纠错验证完成（theta=0.12 rad, 轴=X, 逻辑态=|0_L>）：物理失真度=0.00359568，逻辑失真度=6.41814e-05，错误抑制倍率=56.02x，CPTP保迹误差=0.0。<|verified|>",
+      "tool_calls": [
+        {
+          "call": {
+            "tool": "qec513_verify",
+            "args": {
+              "theta_rad": 0.12,
+              "axis": "X",
+              "logical_state": "0"
+            }
+          },
+          "result": {
+            "tool": "qec513_verify",
+            "code": "[[5,1,3]]",
+            "theta_rad": 0.12,
+            "axis": "X",
+            "logical_state": "0",
+            "physical_infidelity": 0.00359568,
+            "logical_infidelity": 6.41814e-05,
+            "suppression_factor": 56.02,
+            "cptp_trace_err": 0.0,
+            "verified": true
+          }
+        }
+      ],
+      "verified": true,
+      "cptp_stats": {
+        "n_cptp_layers": 2,
+        "max_bloch_norm": 0.9268521070480347,
+        "max_scalar_leak": 6.218849080141808e-08
+      },
+      "latency_ms": 4483.2
+    },
+    {
+      "query": "Reduce the non-abelian A_5 / binary icosahedral word 'abABa' and report its canonical quaternion, order, and 2I spinor sign.",
+      "response": "<|thought|>Reduce A_5/2I word 'abABa' using exact S^3 quaternion multiplication in a5_word_reduce.<|/thought|>\n<|tool_call|>{\"tool\":\"a5_word_reduce\",\"args\":{\"word\":\"abABa\"}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"a5_word_reduce\",\"word_len\":5,\"quat_2I\":[0.309017,0.809017,0.5,0.0],\"quat_A5_canonical\":[0.309017,0.809017,0.5,0.0],\"spinor_sign_2I\":1,\"rotation_deg\":144.0,\"order_in_A5\":5,\"is_identity_A5\":false,\"norm_err\":0.0,\"verified\":true}<|/tool_result|>\nA_5 word (len=5) verified: canonical A_5 quaternion=[0.309017, 0.809017, 0.5, 0.0], 2I spinor sign=1, rotation=144.0 deg, order=5, is_identity=False.<|verified|>",
+      "tool_calls": [
+        {
+          "call": {
+            "tool": "a5_word_reduce",
+            "args": {
+              "word": "abABa"
+            }
+          },
+          "result": {
+            "tool": "a5_word_reduce",
+            "word_len": 5,
+            "quat_2I": [
+              0.309017,
+              0.809017,
+              0.5,
+              0.0
+            ],
+            "quat_A5_canonical": [
+              0.309017,
+              0.809017,
+              0.5,
+              0.0
+            ],
+            "spinor_sign_2I": 1,
+            "rotation_deg": 144.0,
+            "order_in_A5": 5,
+            "is_identity_A5": false,
+            "norm_err": 0.0,
+            "verified": true
+          }
+        }
+      ],
+      "verified": true,
+      "cptp_stats": {
+        "n_cptp_layers": 2,
+        "max_bloch_norm": 0.8719032406806946,
+        "max_scalar_leak": 8.420310848578083e-08
+      },
+      "latency_ms": 2905.1
+    },
+    {
+      "query": "Compute the exact SO(4) paired quaternion action exp([0.4, -0.3, 0.2]) * [1.0, 0.0, 0.0, 0.0] * conj(exp([-0.2, 0.5, -0.1])) and check norm preservation.",
+      "response": "<|thought|>Invoke so4_group_eval for exact S^3 x S^3 Lie-exponential paired action.<|/thought|>\n<|tool_call|>{\"tool\":\"so4_group_eval\",\"args\":{\"wL\":[0.4,-0.3,0.2],\"wR\":[-0.2,0.5,-0.1],\"h\":[1.0,0.0,0.0,0.0]}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"so4_group_eval\",\"qL\":[0.85847,0.380945,-0.285709,0.190473],\"qR\":[0.853713,-0.190149,0.475372,-0.095074],\"h_out\":[0.506524,0.551837,-0.652006,0.117464],\"norm_preservation_err\":0.0,\"qL_norm_err\":0.0,\"qR_norm_err\":0.0,\"verified\":true}<|/tool_result|>\nSO(4) paired action verified: qL=[0.85847, 0.380945, -0.285709, 0.190473], qR=[0.853713, -0.190149, 0.475372, -0.095074], h_out=[0.506524, 0.551837, -0.652006, 0.117464], norm_preservation_err=0.0.<|verified|>",
+      "tool_calls": [
+        {
+          "call": {
+            "tool": "so4_group_eval",
+            "args": {
+              "wL": [
+                0.4,
+                -0.3,
+                0.2
+              ],
+              "wR": [
+                -0.2,
+                0.5,
+                -0.1
+              ],
+              "h": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "result": {
+            "tool": "so4_group_eval",
+            "qL": [
+              0.85847,
+              0.380945,
+              -0.285709,
+              0.190473
+            ],
+            "qR": [
+              0.853713,
+              -0.190149,
+              0.475372,
+              -0.095074
+            ],
+            "h_out": [
+              0.506524,
+              0.551837,
+              -0.652006,
+              0.117464
+            ],
+            "norm_preservation_err": 0.0,
+            "qL_norm_err": 0.0,
+            "qR_norm_err": 0.0,
+            "verified": true
+          }
+        }
+      ],
+      "verified": true,
+      "cptp_stats": {
+        "n_cptp_layers": 2,
+        "max_bloch_norm": 0.9429907202720642,
+        "max_scalar_leak": 1.7669870544523292e-07
+      },
+      "latency_ms": 4480.5
+    },
+    {
+      "query": "Track the exact single-qubit Bloch vector and measurement probabilities after Clifford+T sequence [\"H\",\"T\",\"H\",\"S\"].",
+      "response": "<|thought|>Track exact Bloch vector via clifford_t_bloch for 4 gates.<|/thought|>\n<|tool_call|>{\"tool\":\"clifford_t_bloch\",\"args\":{\"gates\":[\"H\",\"T\",\"H\",\"S\"]}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"clifford_t_bloch\",\"n_gates\":4,\"bloch\":[0.707107,-0.0,0.707107],\"bloch_norm\":1.0,\"prob_0\":0.853553,\"prob_1\":0.146447,\"verified\":true}<|/tool_result|>\nClifford+T trajectory (4 gates) verified: Bloch vector=[0.707107, -0.0, 0.707107] (norm=1.0), P(0)=0.853553, P(1)=0.146447.<|verified|>",
+      "tool_calls": [
+        {
+          "call": {
+            "tool": "clifford_t_bloch",
+            "args": {
+              "gates": [
+                "H",
+                "T",
+                "H",
+                "S"
+              ]
+            }
+          },
+          "result": {
+            "tool": "clifford_t_bloch",
+            "n_gates": 4,
+            "bloch": [
+              0.707107,
+              -0.0,
+              0.707107
+            ],
+            "bloch_norm": 1.0,
+            "prob_0": 0.853553,
+            "prob_1": 0.146447,
+            "verified": true
+          }
+        }
+      ],
+      "verified": true,
+      "cptp_stats": {
+        "n_cptp_layers": 2,
+        "max_bloch_norm": 0.9475305676460266,
+        "max_scalar_leak": 1.5033191402835655e-07
+      },
+      "latency_ms": 2683.3
+    },
+    {
+      "query": "Run an exact 512-qubit free-fermion Cl(2N) Matchgate simulation with depth=4 and theta=0.35 rad.",
+      "response": "<|thought|>Use matchgate_lightcone for exact O(N*depth) Cl(2N) SO(2N) simulation on 512 qubits.<|/thought|>\n<|tool_call|>{\"tool\":\"matchgate_lightcone\",\"args\":{\"n_qubits\":512,\"depth\":4,\"theta_rad\":0.35}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"matchgate_lightcone\",\"n_qubits\":512,\"depth\":4,\"theta_rad\":0.35,\"hilbert_dim_log10\":154.13,\"z_expectations\":{\"Z_0\":0.791654,\"Z_256\":0.632155,\"Z_511\":0.791654},\"majorana_orthogonality_err\":0.0,\"verified\":true}<|/tool_result|>\nExact 512-qubit (Hilbert dim ~10^154.13) Cl(2N) Matchgate simulation verified (depth=4, theta=0.35 rad): local Z expectations={'Z_0': 0.791654, 'Z_256': 0.632155, 'Z_511': 0.791654}, Majorana orthogonality error=0.0.<|verified|>",
+      "tool_calls": [
+        {
+          "call": {
+            "tool": "matchgate_lightcone",
+            "args": {
+              "n_qubits": 512,
+              "depth": 4,
+              "theta_rad": 0.35
+            }
+          },
+          "result": {
+            "tool": "matchgate_lightcone",
+            "n_qubits": 512,
+            "depth": 4,
+            "theta_rad": 0.35,
+            "hilbert_dim_log10": 154.13,
+            "z_expectations": {
+              "Z_0": 0.791654,
+              "Z_256": 0.632155,
+              "Z_511": 0.791654
+            },
+            "majorana_orthogonality_err": 0.0,
+            "verified": true
+          }
+        }
+      ],
+      "verified": true,
+      "cptp_stats": {
+        "n_cptp_layers": 2,
+        "max_bloch_norm": 0.9321147203445435,
+        "max_scalar_leak": 3.992103358996246e-08
+      },
+      "latency_ms": 3699.7
+    },
+    {
+      "query": "请介绍一下QuatSO4-QuantumAgent-25M的核心量子耦合架构。",
+      "response": "<|thought|>用中文准确总结QuatSO4-QuantumAgent-25M的架构与形式化验证依据。<|/thought|>\nQuatSO4-QuantumAgent-25M（约25.7M参数，8层，d_model=512，无损8192字节级BPE）原生基于6层非阿贝尔SO(4)=(S^3×S^3)/Z_2双侧四元数并行扫描层（配套精确Cl(2d) Matchgate正交混合器）、2层物理CPTP单量子比特Bloch球Kraus通道层（||r||<=1）以及2层稀疏RoPE注意力层构建，�",
+      "tool_calls": [],
+      "verified": false,
+      "cptp_stats": {
+        "n_cptp_layers": 2,
+        "max_bloch_norm": 0.9443660974502563,
+        "max_scalar_leak": 1.9215913482639735e-07
+      },
+      "latency_ms": 5718.0
+    }
+  ]
+}
