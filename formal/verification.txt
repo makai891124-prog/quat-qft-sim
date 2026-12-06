@@ -1,0 +1,9 @@
+﻿Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'CertifiedFold.composition' does not depend on any axioms
+'CertifiedFold.powers' does not depend on any axioms
+'CertifiedFold.unique_reduction' depends on axioms: [Quot.sound]
+'CertifiedFold.symmetry_transport' does not depend on any axioms
+'CertifiedFold.compatible_segments' does not depend on any axioms
+'CertifiedFold.quotient_step_commutes' depends on axioms: [Quot.sound]
+'CertifiedFold.stable_composition' does not depend on any axioms
+'CertifiedFold.stable_powers' does not depend on any axioms

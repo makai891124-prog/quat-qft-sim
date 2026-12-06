@@ -1,0 +1,584 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage{xeCJK}
+\setCJKmainfont[AutoFakeSlant=0.18]{Microsoft YaHei}
+\setCJKmonofont{Microsoft YaHei}
+\setmainfont{Segoe UI}
+\setmonofont[Scale=0.85]{Consolas}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,longtable}
+\usepackage{graphicx,xcolor,enumitem,siunitx}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=green!40!black]{hyperref}
+\usepackage{fancyhdr,lastpage}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Fröberg 形式化与四元数矩阵动力学}
+\fancyhead[R]{\small 有条件的多项式算法，非普遍解法}
+\fancyfoot[C]{\thepage/\pageref{LastPage}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\linespread{1.18}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newtheorem{proposition}{命题}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\title{\textbf{从 Fröberg 四变量形式化到可认证的时间复用}\\[0.4em]
+  \large 四元数矩阵量子场论的条件多项式通路、局部验证与反例}
+\author{makai891124-prog\\
+  \small\url{https://github.com/makai891124-prog/quat-qft-sim}}
+\date{研究与来源核查：2026 年 12 月 6--7 日}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本研究回应一个具体问题：四变量 Fröberg 猜想的新形式化，能否把一般量子场论
+转为多项式时间的四元数矩阵计算？结论是：\textbf{没有建立这种普遍转化}。
+Hilbert 级数控制商环分次维数，不自动给出物理内积、幺正演化、不变子空间、
+有效初态或可读出的观测量。四个交换变量更不是四元数的四个非交换基元。
+
+有建设性的推进是把“折叠”拆成可核验的四层：\textbf{计数、闭合、分段兼容、精度}。
+我们给出四组四变量理想的有理数精确秩证据；用本地 Lean 4 内核验证八条条件
+复合／幂／商下降定理；实现并交叉验证两个受限的多项式模拟族：
+自由费米子／Ising 格点的 Majorana 协方差，以及具有相互作用的全对称 Dicke
+扇区。有限种分段传播子可缓存，重复周期可以二进制幂复用。
+六自旋四元数门引擎与约化传播子在 32 周期后的态误差为
+$7.24\times10^{-14}$；Gaussian 协方差与完整自旋参照的最大误差为
+$3.15\times10^{-13}$。这不是一般量子优越性线路的经典去量子化。
+
+反例同样是结果：重复生成元偏离泛型 Hilbert 预测；微分不保持关系理想；
+幂零乘法矩阵不自动产生幺正演化；局域扰动使对称扇区泄漏；
+相同维数的分段空间不保证可以拼接。在 $10^{12}$ 周期，fp64 复用的正交残差
+达到 $6.17\times10^{-3}$，故不能用仅 52 次矩阵乘法宣称无限精度长时间模拟。
+上游固定主证明的本地重建／公理审计与本项目自有定理的内核验证分开记录。
+\end{abstract}
+\tableofcontents
+
+\section{研究对象、版本与可信度}
+\subsection{上游的实际陈述}
+固定特征零域 $K$，令 $S=K[x_0,x_1,x_2,x_3]$，给定任意有限正整数列
+$d_1,\ldots,d_r$。上游 \code{Solution.lean} 的主结论是：
+存在系数参数空间上的非零有理多项式 $D$，使得对\emph{每个}特征零域，
+$D(a)\ne0$ 所定义的主开集非空，而且其上\emph{所有}齐次次数都满足
+\[
+ \dim_K(S/(f_1,\ldots,f_r))_t
+ = [z^t]\left[\frac{\prod_{i=1}^r(1-z^{d_i})}{(1-z)^4}\right]_+ .
+\]
+这里 $[\,]_+$ 保留从零次开始的\textbf{整个严格正前缀}：
+一旦出现第一个非正系数，其自身与所有后续系数都变为零，而非逐项取最大值。
+例如六个二次式的未截断系数为
+\[
+(1,4,4,-4,-10,-4,4,4,1),
+\]
+正确预测是 $(1,4,4,0,0,0,0,0,0)$。
+
+主定理通过 \code{FrobergFour.main\_result} 进入比较用的
+\code{FrobergFourChallenge.main\_result}，没有额外“物理泛型”的假设。
+系数空间使用 $\sum_i\mathrm{Sym}(\mathrm{Fin}\,4,d_i)$ 作为指标；
+Hilbert 函数定义为齐次子空间映入理想商之后的线性像的 \code{finrank}。
+这不是 Hilbert \emph{空间}的概率态维度定义。
+
+另外两个推论分别涉及一般完全交的四维线性截面，以及商非零次数处第一 Koszul
+同调消失、首个非正系数处同调维数等于该系数的相反数。
+它们提供关系冗余／秩亏的控制，不提供量子动力学传播子。
+
+\subsection{固定版本与验证账本}
+本次审读固定仓库提交：
+\begin{center}
+\code{255230722f3e8cb60f96525d80324a3a09ad1d80}.
+\end{center}
+上游要求 Lean \code{v4.35.0-rc3}，Mathlib 固定到
+\code{8accc04827c389e678c3ef83e623b402e7480394}。
+库中有 318 个 Lean 文件、约 6.17 万行；连入口共 321 个 Lean 文件。
+源码扫描发现的真正 \code{sorry} 位于故意留空的 \code{Challenge.lean}，
+不能据此判定 \code{Solution} 依赖闭包失败；反过来，文本扫描无洞也不等于内核检查成功。
+仓库元数据把审查状态标为 \emph{self-assessed}。
+
+本地包附 19 页稿，元数据指向 Hexagon \code{2612.00504v2}。
+网络核查发现该记录已被 \code{v3}（页面记为 17 页）取代；
+两版网页摘要的主陈述一致，但本研究\textbf{不声称已经逐段验证 v3 与此固定 Lean
+提交的证明对应}。Hexagon 编号不是 arXiv 编号，登记页面也不是独立审稿证明。
+
+\input{froberg_audit}
+
+\subsection{为何这可能是重要推进}
+按固定稿及代码的实际结构，目标从已知三变量、部分等次数及有限次数结果，
+推进到四变量\emph{任意混合正次数}的全部 Hilbert 系数。
+与 Boij--Dannetun--Lundqvist 的 2026 年有限次数结果\cite{boij}相比，
+这是不同且更广的四变量目标；其正确性仍应按上面的核查等级理解，而不是由本报告背书。
+
+证明的结构性启发包括：
+\begin{enumerate}
+\item 用三变量输入与第一 Koszul 同调，将无限多个系数的目标缩到临界次数
+$T-1,T$ 的秩问题；它依赖该问题的专门引理，不能任意迁移到动力学截断。
+\item 对生成元总次数归纳，选择性降次，利用公共线性因子的特殊化与一阶变形恢复秩。
+\item 在不同数值范围采用 Pfaffian 点概形、Lefschetz 对称及平面截面关联维数估计。
+\item 非零子式把一个秩见证提升为开集上的泛型结论：
+“找到可检验证据”比单纯数值拟合更接近可形式化算法。
+\end{enumerate}
+上游勘误明确：论文的某关联引理表述任意长度，Lean 使用并证明的是足够的长度 1、2；
+纸面三变量引用 Anick，Lean 走 Nenashev 匹配／初始理想路线。
+这些差异不能省略，也不意味着自动发现了 QFT 对应。
+
+\section{不能跳过的五个结构障碍}
+\subsection{交换坐标与四元数乘法不是一回事}
+四元数 $q=a+bi+cj+dk$ 的系数 $a,b,c,d$ 是四个实坐标；
+$ij=k=-ji$ 是乘法规则。交换多项式环的四个自变量互相交换，
+故不能直接把它们替换成 $1,i,j,k$ 并沿用 Fröberg 的理想理论。
+可用的路线是先对\emph{交换系数环／符号／不变量}做代数，再明确表示到
+$M_d(\HH)$；这还需一个保持关系与所需 $*$ 结构的映射。
+本次动力学在共同复结构所选的切片 $\C_i\subset\HH$ 内计算，避免把任意复矩阵
+错误当成标量四元数。
+
+\subsection{固定变量数的多项式不是多体规模的多项式}
+四变量总次数不超过 $D$ 的单项式数为 $\binom{D+4}{4}=O(D^4)$。
+若每个格点有四个坐标，$N$ 格点就有 $4N$ 个变量。
+当次数也随 $N$ 增长，例如 $D=N$，仅次数 $N$ 的计数已是
+$\binom{5N-1}{N}$，呈指数增长。四变量定理不把 $4N$ 变量变回四变量。
+此外，若 $D$ 用二进制输入，$O(D^4)$ 并非关于 $\log D$ 的多项式。
+显式列出 $2^N$ 个振幅本身也需指数输出空间。
+
+\subsection{“泛型”不等于“物理”}
+规范约束、Bianchi 恒等式、运动方程、积分分部、反交换关系会把物理数据
+限制在特殊子簇上，可能恰好落在 $D=0$。
+非空主开集的存在性不提供低成本求出其定义式、找到点或检测物理输入的程序。
+相同 Hilbert 函数也不能决定谱、内积或散射振幅。
+高斯随机系数的数值成功更不能替代有理证书。
+
+\subsection{商上的演化需要关系稳定}
+若原演化生成元为线性算子 $L:S\to S$，要使
+$\overline L([f])=[Lf]$ 良定义，必要充分条件是
+\[
+ L(I)\subseteq I.
+\]
+例如 $I=(x^2)$，$0$ 与 $x^2$ 是同一商类，但
+$\partial_x0=0$，$\partial_xx^2=2x\notin I$。
+相反 $x\partial_x$ 保持此理想。Hilbert 函数相同，下降性质完全不同。
+对于一般线性 $L$，仅检查理想生成元通常还不够；
+若 $L$ 是导子则可用 Leibniz 规则延伸，否则必须检查整个关系空间或证明模块兼容性。
+
+\subsection{计数正确仍不等于量子幺正性}
+在 $\Q[x]/(x^2)$ 基 $(1,x)$ 上，乘以 $x$ 的矩阵为
+$N=\left(\begin{smallmatrix}0&0\\1&0\end{smallmatrix}\right)$。
+它是幂零而非 Hermitian，直接作为 Hamiltonian 时
+$\|e^{iN^\dagger}e^{-iN}-I\|_F=\sqrt3$。
+非零幂零自伴矩阵不可能具有正定物理内积：
+正定内积下自伴算子可对角化，幂零强迫所有本征值为零，故算子为零。
+因此不能把含幂零元的商环的所有实坐标乘法，都忠实当作自伴可观测量。
+作为\emph{算子计数}或辅助代数仍然有用，但 Hilbert 级数不提供概率解释。
+
+\section{结构性关联：六条可用线索，而非类比证明}
+本次检索覆盖代数几何、有效场论、动力系统、量子疤痕、Lie 代数与快进理论，
+并核对下列原始论文／机构全文页。它是有目的的跨领域检索，非声称遍历全网。
+
+\begin{longtable}{p{0.22\textwidth}p{0.34\textwidth}p{0.34\textwidth}}
+\toprule 来源 & 可迁移结构 & 必须保留的限制\\\midrule
+EFT Hilbert series\cite{eft,heft}
+& 用动量多项式、EOM／IBP 去冗余，分次生成函数统计独立算子；后续 HEFT 扩展到有质量粒子与非线性规范实现。
+& 计数／基选择不等于实时演化；2015 年透明例子是 $(0+1)$ 维标量场，不能当成已解全部四维 QFT。\\
+Koopman 不变观测空间\cite{koopman}
+& 非线性系统在合适观测量空间中可以线性化；寻找\emph{闭合}观测族比压缩全部态更合理。
+& 有限封闭观测空间并非普遍存在；有限阶 Carleman 截断会向高次泄漏。\\
+Shiraishi--Mori 嵌入\cite{scar}
+& 先选定目标子空间，再构造保持／湮灭它的局域项；提示反向设计可认证模拟族。
+& 少量非热态不意味着整个谱或任意初态高效可模拟。\\
+交换子代数与疤痕\cite{commutant}
+& 研究一族 Hamiltonian 的共同交换子，寻找共同不变扇区，而非逐段单独找维数小的空间。
+& 交换子存在不保证构造便宜，扇区或重数可能指数大。\\
+$\mathfrak g$-sim\cite{gsim}
+& 若可观测量在小 Lie 模中闭合，可只演化期望值。
+& 小 DLA 本身不足；还要高效结构常数、初始期望与所需读出。\\
+Hamiltonian／Krylov 快进\cite{fast,qkrylov}
+& 周期传播子缓存、子空间投影、谱相位复用有明确先例。
+& QKFF 使用量子制备的基态与测量，不能直接当经典算法；通用快进有复杂性障碍。\\
+\bottomrule
+\end{longtable}
+
+其中最有建设性的组合不是“Fröberg 证明 QFT 可解”，而是：
+\[
+\boxed{\text{分次计数预算}}
+\ \longrightarrow\
+\boxed{\text{寻找稳定理想／不变模}}
+\ \longrightarrow\
+\boxed{\text{检查逐段交织}}
+\ \longrightarrow\
+\boxed{\text{复用并控制精度}}.
+\]
+每一个箭头都是新的证明义务。Koszul 同调控制代数关系可能帮助设计候选基，
+但尚未证明它控制实时可观测量链的闭合。本报告把这一点列为研究猜想而非成果。
+
+还有一个值得保留的关联是\textbf{滤过代数与关联分次代数}。
+Clifford 关系 $c_ac_b+c_bc_a=2\delta_{ab}$ 含常数项，并非这里的交换齐次理想；
+按生成元次数滤过后，其关联分次代数为外代数。
+$2N$ 个 Majorana 生成的 Clifford 代数仍有 $2^{2N}$ 个基元，
+外代数 Hilbert 多项式为 $(1+z)^{2N}$，没有消除指数维数。
+Gaussian 高效性来自二次生成元的交换子保持线性 Majorana 空间，
+以及协方差／Wick 规则，而不是整个 Clifford 代数变小。
+“用分次结构估计候选规模，再用交换子检验闭合”是可迁移的方法；
+直接把 Fröberg 公式套在非齐次 Clifford 关系上则是不合法的。
+
+\section{可形式化通路：带证书的条件折叠}
+\subsection{固定扇区与移动标架}
+设 $V:\C^d\to\mathcal H$ 是等距嵌入，完整一步 $U$ 与约化一步 $B$ 满足
+\[
+V^\dagger V=I,\qquad UV=VB.
+\]
+则初态 $V\psi$ 的演化是 $U^mV\psi=VB^m\psi$。
+若只读 $\langle O\rangle$，可在约化空间使用 $V^\dagger OV$；
+但构造和读取该矩阵同样必须高效，不能把指数开销藏在输入准备里。
+
+更一般地，各段选不同嵌入 $V_j$，所需条件是
+\[
+ U_j V_j=V_{j+1} B_j.
+\]
+归纳给出
+$U_{m-1}\cdots U_0 V_0=V_m B_{m-1}\cdots B_0$。
+注意 $U_jV_j=V_jB_j$ 各自成立，并不保证换到 $V_{j+1}$ 时兼容。
+若强行用 $V_{j+1}^\dagger V_j$ 投影，必须记录丢失的范数，不能静默归一化。
+
+对称复用也是同一个条件：
+若 $U=S U_0 S^{-1}$，且 $U_0V_0=V_0B$，则
+$U(SV_0)=SV_0B$。若 $S$ 保持同一扇区，则可在小空间里计算其作用；
+若不保持，则进入移动标架问题，不能省略边界转换。
+
+连续时间也存在同样的陷阱。取 $\hbar=1$，令 $\psi(t)=V(t)\phi(t)$，
+直接代入 Schrödinger 方程得到
+\[
+ H_{\rm red}(t)=V^\dagger H V-iV^\dagger\dot V,\qquad
+ (I-VV^\dagger)(HV-i\dot V)=0 .
+\]
+后一个条件才是精确的动态闭合，前一个式子中的联络项不能被忽略。
+这是标准移动标架公式，不需要绝热近似，也不是本次的新定理。
+本地增加了一个刻意简单的反例：物理 $H=0$，初态 $|+\rangle$，
+坐标基沿 $V(\theta)=e^{-i\theta Z/2}$ 旋转到 $\theta=\pi/2$。
+正确的离散桥为 $B_j=V_{j+1}^\dagger V_j$，重构态保持不动；
+若仅因“空间没变”就省略桥接，重构态与真态的失真度为 $1/2$。
+此项数值检验同时说明：连同一空间的不同基都不能无条件复用，更不用说不同扇区。
+连续公式仅作解析推导，Lean 的 \code{compatible\_segments} 核验的是离散版本。
+
+\subsection{Lean 内核实际验证的八条内容}
+\code{formal/Fold.lean} 只依赖 \code{Init}，固定 Lean 4.36.0。
+使用任意类型上的函数，故证明适用于精确矩阵作用，但不自动涵盖浮点程序。
+\begin{enumerate}
+\item \code{composition}：两个共同交织关系在有序复合下保持。
+\item \code{powers}：交织关系在任意自然数次迭代下保持。
+\item \code{unique\_reduction}：嵌入单射时约化一步唯一。
+\item \code{symmetry\_transport}：有左逆的坐标变换传递交织关系。
+\item \code{compatible\_segments}：逐边界兼容推出全时序正确性。
+\item \code{quotient\_step\_commutes}：保持等价关系的函数下降到商，且与商映射交换。
+\item \code{stable\_composition}：关系稳定性在复合下保持。
+\item \code{stable\_powers}：关系稳定性在任意迭代下保持。
+\end{enumerate}
+本地运行全部通过；六条不依赖任何公理，唯一性与商下降的输出仅含标准
+\code{Quot.sound}。没有 \code{sorry}、自定义公理或 \code{native\_decide}。
+\code{verification.txt} 保存编译器版本与逐条 \code{\#print axioms} 原始输出。
+
+\textbf{范围限制：}这些是已知代数原理的新本地编码与核验，
+不是宣布新的数学定理；没有形式化矩阵指数、Hilbert 定理、Gaussian 字典、
+Dicke 解析构造、浮点误差界或位复杂度。假设中保留闭合关系，恰恰是为了不把
+最难的“自动寻找小空间”伪装成已解决。具体模型的闭合另以解析论证和小规模
+全空间数值证据核验。
+
+\subsection{算法及资源账本}
+给定约化维数 $d$、$K$ 种分段模板、一个长度 $L$ 的周期和周期重复数 $m$：
+\begin{enumerate}
+\item 明确初态与观测集合，构造可高效使用的 $V$ 或观测空间；给出闭合证明。
+\item 缓存 $K$ 个传播子，若满足对称共轭条件则复用其模板。
+\item 按物理时间顺序组成 $F=B_{L-1}\cdots B_0$。
+\item 二进制幂计算 $F^m$，再计算要求的少数观测量，不展开整个多体振幅表。
+\end{enumerate}
+对稠密矩阵，忽略位长时算术成本为
+\[
+ C_{\rm prepare}+C_{\rm certify}+C_{\rm read}
+ +O\bigl((K+L+\log(m+1))d^3\bigr),
+ \qquad O(Kd^2)\ \text{缓存}.
+\]
+这里小规模全空间 \code{certify\_step} 的成本仍可能是指数的；
+大型实验依赖结构化解析闭合，并非在大尺度数值检查完整 $UV=VB$。
+无周期的显式 $M$ 段输入至少要读取 $M$ 个描述，不能声称对任意时变模型
+都有 $\log M$ 时间。
+
+实现的二进制幂在 $m>0$ 时使用
+\[
+\lfloor\log_2 m\rfloor+\operatorname{popcount}(m)
+\]
+次矩阵乘法；$m=0$ 返回单位阵。
+这只是算术操作数，不是经过机器证明的位复杂度结论。
+
+\section{本地实验一：精确 Hilbert 见证与反例}
+四变量单项式按固定枚举排列，以固定种子 \code{20261206} 从
+$\{-3,-2,\ldots,3\}$ 选取整数系数。对每个次数 $t$，Macaulay 矩阵的行
+是 $x^\alpha f_i$，$|\alpha|=t-d_i$；列是全部次数 $t$ 单项式。
+用整数消元与公因子约分求\textbf{有理数上的精确秩}，不使用浮点阈值或模素数猜测。
+\[
+h_t=\binom{t+3}{3}-\operatorname{rank}_{\Q}M_t.
+\]
+\begin{center}
+\begin{tabular}{lll}
+\toprule 次数列表 & 实测精确 Hilbert 前缀 & 此后全零\\\midrule
+$(2,2,2,2)$ & $(1,4,6,4,1,0)$ & $t\ge5$\\
+$(2,2,2,2,2)$ & $(1,4,5,0)$ & $t\ge3$\\
+$(2,2,2,2,2,2)$ & $(1,4,4,0)$ & $t\ge3$\\
+$(2,2,3,3,3)$ & $(1,4,8,9,4,0)$ & $t\ge5$\\\bottomrule
+\end{tabular}
+\end{center}
+首次 $h_T=0$ 意味着整个 $S_T$ 已包含于理想，乘以变量即覆盖更高次数；
+因此这些\emph{具体输入}的后续全零不是有限截断外推。
+每个系数列表完整保存在 JSON，任何读者都可独立构造矩阵复核。
+本程序与这些整数秩\textbf{没有}在 Lean 中重新形式化。
+
+将五个二次式全部改为同一个平方单项式，则得到
+$(1,4,9,16,25,36)$，而非 $(1,4,5,0,\ldots)$。
+这既是泛型假设的必要警示，也是预测函数与数据生成链的负对照。
+四个平方生成元 $(x_0^2,\ldots,x_3^2)$ 则另作为可手算回归：
+商基为平方自由单项式，Hilbert 系数恰为 $\binom4t$。
+我们展示的是有限精确见证，不是独立重证全部 Fröberg 定理。
+
+\section{本地实验二：有相互作用的对称扇区}
+\subsection{明确模型，不冒称任意连续场论}
+$N$ 个自旋的共同全对称空间
+$K_N=\mathrm{Sym}^N(\C^2)$ 维数为 $d=N+1$。
+集体 $J_x,J_z$ 以及 $J_z^2$ 保持它，所以含两体全连接相互作用的扭转
+也精确闭合。使用周期
+\[
+F=T S K S^\dagger T K,\quad
+T=e^{-0.7iJ_z^2/N},\quad K=e^{-0.4iJ_x},\quad S=e^{-0.61iJ_z}.
+\]
+这是指定的分段踢击模型，\textbf{没有}把有限步分裂近似说成某个连续 Hamiltonian
+的精确指数；非对易各段的顺序不被交换。
+它是先前 Q5／Q6 对称模型的扩展，而非四维局域规范场论的解。
+
+用实对称本征分解构造复切片传播子：
+\[
+H=W\Lambda W^T,\quad C=W\cos(t\Lambda)W^T,\quad
+S_H=W\sin(t\Lambda)W^T,\quad
+\mathcal R(e^{-itH})=
+\begin{pmatrix}C&S_H\\-S_H&C\end{pmatrix}.
+\]
+约化主路径全部为实数浮点；小系统另调用既有四元数 Hamilton 乘法，
+与复数矩阵参照交叉核对。四元数是忠实编码，不是降低维数的原因。
+
+\subsection{三条独立检查}
+\begin{itemize}
+\item 直接在 $2^6$ 维自旋空间构造 $\sum X_j,\sum Z_j$ 并计算复矩阵指数：
+一步交织 Frobenius 残差 $4.05\times10^{-15}$。
+\item 本地 \code{QuatSV} 从全零态出发，以四元数旋转、CNOT--Rz--CNOT 实现每个
+$ZZ$ 因子，且保留全局相位。第 1、8、32 周期的完整态差分别为
+$2.58\times10^{-15},1.70\times10^{-14},7.24\times10^{-14}$。
+\item 切片四元数平方与复矩阵平方的最大元素差 $1.69\times10^{-16}$；
+对称共轭与独立复指数的残差 $3.04\times10^{-15}$。
+\end{itemize}
+负对照从 $|D_6^3\rangle$ 出发加局域 $e^{-i\theta Z_0}$。
+留在扇区外的概率精确为 $\sin^2\theta$；实测 $\theta=0.05,0.2,0.8$ 时
+分别为 $0.002498,0.03947,0.5146$。
+不进行再归一化，也不把丢失部分隐藏为数值误差。
+
+另一负对照用 $V$ 与 $Z_0V$ 两个七维嵌入：其联合张成空间维数为 12，
+且中间 Dicke 态从第一个投到第二个空间的保留概率仅
+$7.70\times10^{-34}$（数值零）。\textbf{每一段维数相同不构成时间复用证书。}
+\code{certify\_step} 遇到这种不相容固定扇区会显式抛出错误。
+
+\section{本地实验三：自由场／Clifford 路线}
+对周期横场 Ising 链的偶宇称扇区，
+\[
+H=-J\sum_j X_jX_{j+1}-h\sum_j Z_j
+=\frac i4\sum_{a,b}A_{ab}c_ac_b,\quad
+\{c_a,c_b\}=2\delta_{ab}.
+\]
+沿用既有 \code{majorana\_A} 的边界符号，$A$ 是 $2N$ 维实反对称矩阵，
+$\Gamma_{ab}=\langle i c_ac_b\rangle$（非对角元），
+\[
+R(t)=e^{tA},\qquad \Gamma(t)=R(t)\Gamma(0)R(t)^T.
+\]
+从全零态出发，$\Gamma(0)$ 的每个二维块是
+$\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$。
+交替两段 $(J,h,t)=(0.7,0.3,0.17),(0.4,1.1,0.23)$，缓存组成一个周期，
+再二进制复用。
+
+在 $N=4,6$，完整自旋 Hamiltonian 独立指数化，以 Jordan--Wigner 算子直接
+计算协方差；第 1、17、1000 周期的六项测试最大元素差
+$3.142\times10^{-13}$。
+在 $N=32,128$，只执行约化路径，各做 $10^6$ 周期（26 次矩阵乘法）：
+$\|\Gamma^2+I\|_2$ 分别为 $4.44\times10^{-10},4.17\times10^{-10}$。
+$N=128$ 的一张实传播矩阵为 524288 字节。
+这些大型结果没有 $2^{128}$ 维全态参照；纯度约束只是稳定性诊断，不是充分的正确性证明。
+
+该算法是已知自由费米子可模拟性的复用实现，连接自由场的格点正则化；
+尚未验证连续极限、重整化、任意相互作用或真实设备数据。
+加入 $Z_0Z_1$ 后，$i[Z_0Z_1,c_0]$ 包含三 Majorana 项，不再在线性
+$\mathrm{span}\{c_a\}$ 内。小系统 Hilbert--Schmidt 投影显示：
+开放边界二次生成元的相对外泄为 0，而该四次项为 1。
+这否定\emph{本特定闭合表示}，不证明所有经典模拟方法都失败。
+
+\section{长时间复用：成功与精度失败必须同时报告}
+\begin{center}
+\input{froberg_table}
+\end{center}
+表中正交残差为 $\|\widetilde F^{\,m\,T}\widetilde F^{\,m}-I\|_2$；
+范数误差针对初始全零 Dicke 态。
+在 $10^{12}$ 周期，52 次乘法确实很少，但 $N=128$ 的正交残差已经
+$6.17\times10^{-3}$，不再支持高精度模拟的说法。
+独立复 Schur 相位路径在六自旋 $10^6$ 周期与实数幂路径相差
+$2.15\times10^{-9}$；它本身仍是 fp64 参照，不是严格高精度真值。
+
+单位传播子 $U$ 的每步近似 $\widetilde U$ 若满足
+$\|\widetilde U-U\|\le\delta$ 且两者范数均不大于 1，则伸缩恒等式给出
+\[
+\|\widetilde U^m-U^m\|\le m\delta.
+\]
+若 $\|\widetilde U\|\le1+\delta$，相应上界为
+$(1+\delta)^m-1$。所以二进制幂的 $O(\log m)$
+\emph{操作数}不意味着只有 $O(\log m)$ 的\emph{前向误差累积}。
+忽略条件数与常数时，为保证精度 $\epsilon$ 至少应计划
+$p\gtrsim\log_2m+\log_2(1/\epsilon)$ 位有效精度，并计入矩阵构造误差。
+重新正交化可修补范数，但不能自动修复错误的本征相位。
+本次未实现高精度／区间算术，不能把上式当作已经认证的误差界。
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig/froberg_checks.pdf}
+\caption{精确计数见证、长时 fp64 漂移和局域破坏对称性的负对照。图由公开 JSON 生成。}
+\end{figure}
+
+\section{与量子优势、范畴论及经典极限的关系}
+\subsection{不是通用多项式去量子化}
+我们得到的是\textbf{特定输入／演化／观测族}的条件多项式表示。
+如果一般通用量子电路的输出概率都能以合适精度经典高效计算，
+会带来相应 BQP 经典模拟的复杂性后果；这里既没有这样的算法，也没有无条件不可能性证明。
+Atia--Aharonov\cite{fast} 在其定义下排除通用 Hamiltonian 快进，
+除非 BQP=PSPACE；这是量子快进的结论，不应偷换成本文所有经典问题的下界。
+
+随机优越性线路一般不保持这里的高斯闭合或给定的对称初态扇区。
+本次没有新执行 IBM／Google 设备实验，没有声称覆盖其噪声、校准或取样分布，
+也未把理想模型中的多项式成功与硬件运行时间直接比较。
+先前 Q1--Q6 原始数据与其未解决的格点表格偏差全部保留，不以本研究“修正”它们。
+
+\subsection{范畴语言应该表达什么}
+可以把“空间配一步演化”作为对象，把交织映射作为态射；
+复合与迭代定理正是其交换图。
+用不同 $V_j$ 描述时间依赖坐标时，逐段桥接关系可视为时间路径上的兼容图。
+对称群作用给出共轭运输；对共同不变模的限制是保结构操作。
+这些语言帮助明确证书，并不自动建立将任意张量积压缩为直和的强幺半函子。
+
+特别是 $K_n\otimes K_m$ 维数为 $(n+1)(m+1)$，
+不是 $K_{n+m}$ 的 $n+m+1$。
+Clebsch--Gordan 分解还包含所有低自旋扇区；
+选择最高自旋是一种有信息损失的限制，除非物理初态与门集本来保持它。
+本次完全沿用前次更正后的边界。
+
+\subsection{不靠压制纠缠实现经典极限}
+Dicke 扇区里的态可以纠缠，Gaussian 态也可有显著纠缠；
+压缩来源是结构，而非把纠缠强行清零。
+令平均场／半经典极限适用需要另行估计 $1/N$、时间尺度和观测误差。
+本次未新增普遍经典涌现定理，不能从 Hilbert 截断推得经典粒子轨迹。
+
+\section{下一条真正可检验的研究通路}
+\begin{enumerate}
+\item \textbf{EFT 算子模而非全态压缩。}
+选一个固定场内容、有限导数阶数与明确 EOM／IBP 的理论，构造实际关系矩阵；
+先测它是否满足可用的泛型条件，再比较 Hilbert 预测。不能先假定四变量。
+\item \textbf{闭合导子／交换子证书。}
+寻找 $\operatorname{ad}_H$ 保持的关系空间或观测模。若不断出现高次新算子，
+必须扩大空间并记录增长，而不能只截掉它们。
+\item \textbf{反向设计共同扇区。}
+借鉴疤痕嵌入、交换子代数，从目标小模出发构造相互作用 Hamiltonian 族；
+这可能给出新的可模拟模型，但仍是受限族，不是任意 QFT。
+\item \textbf{符号秩与数值稳定性双证书。}
+Fröberg 的非零子式方法可启发精确秩证明；
+同时记录最小奇异值／条件数，防止“代数泛型”却数值病态。
+\item \textbf{扩展形式化边界。}
+把解析 Gaussian／Dicke 交织、内积和精度传播引入 Mathlib，
+再连接可检查的整数矩阵证书。现有八条核心定理只是组合层，不是这项工作的替代物。
+\end{enumerate}
+以上是明确的未来工作，不计入本次已完成实验或新定理。
+
+\section{复现、许可证与结果分类}
+在仓库根目录执行：
+\begin{verbatim}
+python -m unittest discover -s tests -v
+python exp_froberg.py
+python make_froberg_figs.py
+\end{verbatim}
+在 \code{formal} 中执行 \code{lean -DwarningAsError=true Fold.lean}；
+在 \code{report} 中执行 \code{tectonic -X compile froberg.tex}。
+Python 依赖与原仓库相同；本次新增实验无需 GPU。
+报告使用 Windows 字体，可在其他平台改为已安装的 CJK 字体。
+
+主要文件是 \code{exp\_froberg.py}、\code{tests/test\_froberg.py}、
+\code{results/froberg.json}、\code{formal/Fold.lean} 与本报告源文件。
+整数数据保存所有输入，数值数据保存规模、次数、实际乘法数、残差、计时。
+计时为单次测量，不提供跨硬件性能保证。
+固定种子只用于生成代数测试系数，不向物理演化注入随机噪声。
+源码 MIT；报告及图 CC BY 4.0。
+上游 Lean 采用 Apache-2.0，本项目仅引用其固定提交，未复制其大型证明库。
+
+\begin{center}
+\begin{tabularx}{\textwidth}{lX}
+\toprule 等级 & 本次可以主张的内容\\\midrule
+来源审读 & 四变量主陈述、量词、版本差异、推论、构造思路与上游自述验证状态。\\
+本地内核验证 & 上游固定主证明成功重建，主定理及两推论仅依赖标准三公理；另有八条自有条件定理通过，无占位证明。\\
+精确离散计算 & 四组具体有理理想的 Hilbert 前缀及全零终止，和退化负对照。\\
+浮点实验 & 两个结构化模型的周期复用、独立小系统参照、闭合破坏与长时漂移。\\
+未取得 & 任意 QFT 多项式转化、自动发现一般小模、所有场论一一对应、严格长时误差认证、真实量子优势实验去量子化。\\\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{最终判断：}这项新形式化最有价值的启发是“用有限、可核验的代数证书替代
+无边界的类比”。本次把该启发落实到了计数见证、组合层证明和受限动力学实验；
+仍没有跨越从维数计数到普遍量子模拟的缺口。
+
+{\small
+\begin{thebibliography}{99}
+\bibitem{froberg} V. Vojdanovski.
+\emph{Fröberg's conjecture in four variables}.
+固定源码 \url{https://github.com/Vlado-V/froberg-four-variables}；
+Hexagon v2 \url{https://hexagonmath.org/2612.00504v2}，
+检索到的更新版 \url{https://hexagonmath.org/2612.00504v3} (2026).
+另见仓库 \code{formalization.yaml}、\code{LEAN\_ERRATA.md}。
+\bibitem{boij} M. Boij, E. Dannetun, S. Lundqvist.
+\emph{Independence of generic forms and the Fröberg conjecture} (2026).
+\url{https://arxiv.org/abs/2605.03872}.
+\bibitem{eft} B. Henning, X. Lu, T. Melia, H. Murayama.
+\emph{Hilbert series and operator bases with derivatives in effective field theories}.
+\url{https://arxiv.org/abs/1507.07240}.
+DOI: \href{https://doi.org/10.1007/s00220-015-2518-2}{10.1007/s00220-015-2518-2}.
+\bibitem{heft} L. Gráf et al.
+\emph{Hilbert Series, the Higgs Mechanism, and HEFT}.
+JHEP 02 (2023) 064. \url{https://arxiv.org/abs/2211.06275}.
+\bibitem{koopman} S. L. Brunton, B. W. Brunton, J. L. Proctor, J. N. Kutz.
+\emph{Koopman Invariant Subspaces and Finite Linear Representations of Nonlinear
+Dynamical Systems for Control}. PLoS ONE 11(2), e0150171 (2016).
+\url{https://doi.org/10.1371/journal.pone.0150171}.
+\bibitem{scar} N. Shiraishi, T. Mori.
+\emph{Systematic Construction of Counterexamples to the Eigenstate Thermalization Hypothesis}.
+Phys. Rev. Lett. 119, 030601 (2017).
+\url{https://arxiv.org/abs/1702.08227}.
+\bibitem{commutant} S. Moudgalya, O. Motrunich.
+\emph{Exhaustive Characterization of Quantum Many-Body Scars Using Commutant Algebras} (2024).
+原始机构记录：\url{https://authors.library.caltech.edu/records/4besj-h4g53}.
+\bibitem{gsim} M. L. Goh et al.
+\emph{Lie-algebraic classical simulations for quantum computing}.
+Phys. Rev. Research 7, 033266 (2025).
+\url{https://arxiv.org/abs/2308.01432}.
+\bibitem{fast} Y. Atia, D. Aharonov.
+\emph{Fast-forwarding of Hamiltonians and Exponentially Precise Measurements}.
+Nature Communications (2017).
+\url{https://arxiv.org/abs/1610.09619}.
+DOI: \href{https://doi.org/10.1038/s41467-017-01637-7}{10.1038/s41467-017-01637-7}.
+\bibitem{qkrylov} C. L. Cortes, A. E. DePrince, S. K. Gray.
+\emph{Fast-forwarding quantum simulation with real-time quantum Krylov subspace algorithms}.
+Phys. Rev. A 106, 042409 (2022).
+\url{https://arxiv.org/abs/2208.00948}.
+\bibitem{previous} makai891124-prog.
+\emph{四元数矩阵量子场论：对应、折叠与经典涌现}，
+本仓库先前报告及更正提交 \code{0e6f08a} (2026).
+\url{https://github.com/makai891124-prog/quat-qft-sim}.
+\end{thebibliography}
+}
+\end{document}

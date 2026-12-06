@@ -1,0 +1,726 @@
+{
+  "schema": 1,
+  "python": "3.10.11",
+  "numpy": "2.2.6",
+  "upstream_commit": "255230722f3e8cb60f96525d80324a3a09ad1d80",
+  "hilbert": {
+    "seed": 20261206,
+    "cases": [
+      {
+        "degrees": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "forms": [
+          [
+            2,
+            2,
+            -1,
+            -2,
+            -2,
+            2,
+            -3,
+            -2,
+            -2,
+            -2
+          ],
+          [
+            -1,
+            2,
+            -1,
+            2,
+            -2,
+            -2,
+            0,
+            2,
+            0,
+            -2
+          ],
+          [
+            2,
+            -3,
+            1,
+            2,
+            2,
+            -1,
+            -2,
+            3,
+            -1,
+            2
+          ],
+          [
+            3,
+            2,
+            -1,
+            1,
+            0,
+            -3,
+            -3,
+            0,
+            -1,
+            3
+          ]
+        ],
+        "signed_to_8": [
+          1,
+          4,
+          6,
+          4,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "predicted_to_8": [
+          1,
+          4,
+          6,
+          4,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exact_Q_hilbert": [
+          1,
+          4,
+          6,
+          4,
+          1,
+          0
+        ],
+        "zero_from_degree": 5
+      },
+      {
+        "degrees": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "forms": [
+          [
+            -3,
+            0,
+            2,
+            2,
+            3,
+            -1,
+            -1,
+            -2,
+            3,
+            2
+          ],
+          [
+            -2,
+            1,
+            2,
+            -1,
+            2,
+            -2,
+            0,
+            -1,
+            -2,
+            3
+          ],
+          [
+            1,
+            3,
+            0,
+            -3,
+            2,
+            2,
+            2,
+            -3,
+            -1,
+            0
+          ],
+          [
+            3,
+            -1,
+            -1,
+            -2,
+            0,
+            0,
+            -3,
+            -3,
+            -1,
+            2
+          ],
+          [
+            2,
+            -3,
+            -3,
+            1,
+            -1,
+            -3,
+            -1,
+            0,
+            3,
+            -1
+          ]
+        ],
+        "signed_to_8": [
+          1,
+          4,
+          5,
+          0,
+          -5,
+          -4,
+          -1,
+          0,
+          0
+        ],
+        "predicted_to_8": [
+          1,
+          4,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exact_Q_hilbert": [
+          1,
+          4,
+          5,
+          0
+        ],
+        "zero_from_degree": 3
+      },
+      {
+        "degrees": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "forms": [
+          [
+            -3,
+            2,
+            1,
+            -2,
+            2,
+            2,
+            3,
+            -1,
+            -1,
+            2
+          ],
+          [
+            3,
+            1,
+            -1,
+            1,
+            -2,
+            -3,
+            1,
+            3,
+            3,
+            3
+          ],
+          [
+            -2,
+            -1,
+            2,
+            -2,
+            1,
+            -3,
+            -1,
+            -3,
+            0,
+            -3
+          ],
+          [
+            -3,
+            1,
+            1,
+            0,
+            -3,
+            3,
+            -2,
+            -1,
+            -2,
+            -2
+          ],
+          [
+            0,
+            -1,
+            -3,
+            -1,
+            2,
+            2,
+            0,
+            -2,
+            0,
+            2
+          ],
+          [
+            3,
+            1,
+            -1,
+            0,
+            -1,
+            -3,
+            1,
+            0,
+            2,
+            0
+          ]
+        ],
+        "signed_to_8": [
+          1,
+          4,
+          4,
+          -4,
+          -10,
+          -4,
+          4,
+          4,
+          1
+        ],
+        "predicted_to_8": [
+          1,
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exact_Q_hilbert": [
+          1,
+          4,
+          4,
+          0
+        ],
+        "zero_from_degree": 3
+      },
+      {
+        "degrees": [
+          2,
+          2,
+          3,
+          3,
+          3
+        ],
+        "forms": [
+          [
+            0,
+            1,
+            2,
+            -2,
+            3,
+            -3,
+            0,
+            3,
+            1,
+            -2
+          ],
+          [
+            -3,
+            2,
+            -2,
+            3,
+            3,
+            -2,
+            3,
+            -2,
+            -1,
+            -2
+          ],
+          [
+            -1,
+            -2,
+            3,
+            0,
+            1,
+            2,
+            3,
+            1,
+            3,
+            3,
+            -1,
+            2,
+            -3,
+            -1,
+            -1,
+            -2,
+            0,
+            -3,
+            -2,
+            -3
+          ],
+          [
+            1,
+            -2,
+            2,
+            -3,
+            0,
+            -3,
+            -2,
+            1,
+            -2,
+            3,
+            -2,
+            2,
+            -1,
+            -3,
+            -1,
+            2,
+            3,
+            2,
+            0,
+            -1
+          ],
+          [
+            -2,
+            -2,
+            1,
+            0,
+            -2,
+            2,
+            -2,
+            -2,
+            2,
+            3,
+            -3,
+            1,
+            -3,
+            1,
+            2,
+            2,
+            2,
+            -2,
+            -2,
+            -1
+          ]
+        ],
+        "signed_to_8": [
+          1,
+          4,
+          8,
+          9,
+          4,
+          -4,
+          -9,
+          -8,
+          -4
+        ],
+        "predicted_to_8": [
+          1,
+          4,
+          8,
+          9,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exact_Q_hilbert": [
+          1,
+          4,
+          8,
+          9,
+          4,
+          0
+        ],
+        "zero_from_degree": 5
+      }
+    ],
+    "repeated_quadric_hilbert": [
+      1,
+      4,
+      9,
+      16,
+      25,
+      36
+    ],
+    "fixed_4_variable_cumulative_dimensions": {
+      "4": 70,
+      "16": 4845,
+      "64": 814385,
+      "256": 186043585
+    },
+    "4N_variables_degree_N": {
+      "4": 3876,
+      "8": 61523748,
+      "16": 21566576904406820,
+      "32": 3717186806705382788297298835572516
+    }
+  },
+  "quotient_controls": {
+    "derivative_of_0_and_x2_mod_x2": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "x_times_derivative_of_0_and_x2_mod_x2": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "multiplication_by_x_nilpotence_residual": 0.0,
+    "naive_unitarity_residual": 1.7320508075688772
+  },
+  "moving_frames": {
+    "bridge_residual": 2.482534153247273e-16,
+    "correct_physical_state_error": 7.850462293418876e-17,
+    "omitted_transfer_infidelity": 0.5000000000000001
+  },
+  "collective": {
+    "engine_n": 6,
+    "engine_checkpoints": [
+      {
+        "periods": 1,
+        "state_error": 2.578753030416335e-15,
+        "norm_error": 4.440892098500626e-15
+      },
+      {
+        "periods": 8,
+        "state_error": 1.7027738490983665e-14,
+        "norm_error": 3.419486915845482e-14
+      },
+      {
+        "periods": 32,
+        "state_error": 7.239610126898232e-14,
+        "norm_error": 1.318944953254686e-13
+      }
+    ],
+    "numerical_certificate": {
+      "isometry_residual": 2.220446049250313e-16,
+      "intertwining_residual": 2.6590490507666212e-15,
+      "tolerance": 1e-11
+    },
+    "full_intertwining_error": 4.0505061362641586e-15,
+    "quaternion_product_error": 1.6883057536160646e-16,
+    "symmetry_conjugacy_error": 3.033306156109616e-15,
+    "power_vs_schur_T1e6": 2.147353581377025e-09,
+    "local_perturbation": [
+      {
+        "theta": 0.0,
+        "discarded_probability": 1.3096323621833204e-32
+      },
+      {
+        "theta": 0.05,
+        "discarded_probability": 0.0024979173609871166
+      },
+      {
+        "theta": 0.2,
+        "discarded_probability": 0.03946950299855745
+      },
+      {
+        "theta": 0.8,
+        "discarded_probability": 0.5145997611506442
+      }
+    ],
+    "segment_space_union_dimension": 12,
+    "single_segment_dimension": 7,
+    "middle_state_transfer_retained_probability": 7.703719777548943e-34,
+    "scaling": [
+      {
+        "n": 16,
+        "dimension": 17,
+        "periods": 1000,
+        "real_matrix_bytes": 9248,
+        "setup_seconds": 0.00024179997853934765,
+        "power_seconds": 5.479995161294937e-05,
+        "matrix_products": 15,
+        "norm_error": 5.138112157965224e-13,
+        "orthogonality_error": 3.4964291295968028e-12
+      },
+      {
+        "n": 16,
+        "dimension": 17,
+        "periods": 1000000,
+        "real_matrix_bytes": 9248,
+        "setup_seconds": 0.00024179997853934765,
+        "power_seconds": 8.279993198812008e-05,
+        "matrix_products": 26,
+        "norm_error": 5.391198598658775e-10,
+        "orthogonality_error": 3.4959783856330834e-09
+      },
+      {
+        "n": 16,
+        "dimension": 17,
+        "periods": 1000000000000,
+        "real_matrix_bytes": 9248,
+        "setup_seconds": 0.00024179997853934765,
+        "power_seconds": 0.00015050009824335575,
+        "matrix_products": 52,
+        "norm_error": 0.0005396330516940218,
+        "orthogonality_error": 0.0035020938048661394
+      },
+      {
+        "n": 64,
+        "dimension": 65,
+        "periods": 1000,
+        "real_matrix_bytes": 135200,
+        "setup_seconds": 0.004371999995782971,
+        "power_seconds": 0.0022594002075493336,
+        "matrix_products": 15,
+        "norm_error": 8.659739592076221e-15,
+        "orthogonality_error": 2.456059944451052e-12
+      },
+      {
+        "n": 64,
+        "dimension": 65,
+        "periods": 1000000,
+        "real_matrix_bytes": 135200,
+        "setup_seconds": 0.004371999995782971,
+        "power_seconds": 0.00367269990965724,
+        "matrix_products": 26,
+        "norm_error": 4.387379348713694e-12,
+        "orthogonality_error": 2.432231879831485e-09
+      },
+      {
+        "n": 64,
+        "dimension": 65,
+        "periods": 1000000000000,
+        "real_matrix_bytes": 135200,
+        "setup_seconds": 0.004371999995782971,
+        "power_seconds": 0.006175299873575568,
+        "matrix_products": 52,
+        "norm_error": 4.495389964276342e-06,
+        "orthogonality_error": 0.002429275720878701
+      },
+      {
+        "n": 128,
+        "dimension": 129,
+        "periods": 1000,
+        "real_matrix_bytes": 532512,
+        "setup_seconds": 0.014254099922254682,
+        "power_seconds": 0.0072366001550108194,
+        "matrix_products": 15,
+        "norm_error": 2.8821389719269064e-13,
+        "orthogonality_error": 6.156382387221219e-12
+      },
+      {
+        "n": 128,
+        "dimension": 129,
+        "periods": 1000000,
+        "real_matrix_bytes": 532512,
+        "setup_seconds": 0.014254099922254682,
+        "power_seconds": 0.013813199941068888,
+        "matrix_products": 26,
+        "norm_error": 2.914832819556068e-10,
+        "orthogonality_error": 6.155913313187006e-09
+      },
+      {
+        "n": 128,
+        "dimension": 129,
+        "periods": 1000000000000,
+        "real_matrix_bytes": 532512,
+        "setup_seconds": 0.014254099922254682,
+        "power_seconds": 0.021392500028014183,
+        "matrix_products": 52,
+        "norm_error": 0.0002903572028685186,
+        "orthogonality_error": 0.00617442109391386
+      }
+    ]
+  },
+  "gaussian": {
+    "small_full_spin_checks": [
+      {
+        "n": 4,
+        "periods": 1,
+        "matrix_products": 1,
+        "covariance_error": 6.661338147750939e-16
+      },
+      {
+        "n": 4,
+        "periods": 17,
+        "matrix_products": 6,
+        "covariance_error": 4.6629367034256575e-15
+      },
+      {
+        "n": 4,
+        "periods": 1000,
+        "matrix_products": 15,
+        "covariance_error": 2.8843594179761567e-13
+      },
+      {
+        "n": 6,
+        "periods": 1,
+        "matrix_products": 1,
+        "covariance_error": 3.3306690738754696e-16
+      },
+      {
+        "n": 6,
+        "periods": 17,
+        "matrix_products": 6,
+        "covariance_error": 4.773959005888173e-15
+      },
+      {
+        "n": 6,
+        "periods": 1000,
+        "matrix_products": 15,
+        "covariance_error": 3.141931159689193e-13
+      }
+    ],
+    "large_reduced_only": [
+      {
+        "n": 32,
+        "periods": 1000000,
+        "matrix_products": 26,
+        "seconds": 0.0022387998178601265,
+        "matrix_bytes": 32768,
+        "purity_residual": 4.436277101191884e-10
+      },
+      {
+        "n": 128,
+        "periods": 1000000,
+        "matrix_products": 26,
+        "seconds": 0.032837599981576204,
+        "matrix_bytes": 524288,
+        "purity_residual": 4.1603599987100006e-10
+      }
+    ],
+    "generator_closure_controls": [
+      {
+        "n": 4,
+        "generator": "open_quadratic",
+        "relative_outside_majorana_span": 0.0
+      },
+      {
+        "n": 4,
+        "generator": "quartic_ZZ",
+        "relative_outside_majorana_span": 1.0
+      },
+      {
+        "n": 6,
+        "generator": "open_quadratic",
+        "relative_outside_majorana_span": 0.0
+      },
+      {
+        "n": 6,
+        "generator": "quartic_ZZ",
+        "relative_outside_majorana_span": 1.0
+      }
+    ]
+  },
+  "seconds": 0.7395844999700785
+}

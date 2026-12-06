@@ -8,3 +8,5 @@ report/*.out
 report/*.log
 report/*.xdv
 report/*.synctex.gz
+formal/*.olean
+formal/*.ilean

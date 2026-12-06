@@ -19,6 +19,50 @@ published tables, or a second code that shares nothing with the quaternion one.
 > Companion project: [quat-qec-sim](https://github.com/makai891124-prog/quat-qec-sim) — the
 > quaternion state-vector engine (`qsv.py`, `quat_prims.py`) reused here comes from it.
 
+## Follow-up: Fröberg, certified folding and time reuse
+
+📄 **New report (Chinese):** [`report/froberg.pdf`](report/froberg.pdf) ·
+[TeX](report/froberg.tex) · [raw data](results/froberg.json) ·
+[Lean proofs and audit instructions](formal/README.md)
+
+This extension studies the [four-variable Fröberg formalization](https://github.com/Vlado-V/froberg-four-variables)
+at commit `255230722f3e8cb60f96525d80324a3a09ad1d80`. It does **not** infer a universal
+polynomial-time QFT algorithm from a Hilbert-series theorem. Four commuting polynomial
+variables are not the four noncommuting quaternion basis elements.
+
+- Four exact rational Macaulay-rank examples agree with the positive-prefix formula;
+  a repeated-generator control fails the generic prediction.
+- Eight independent, locally kernel-checked Lean lemmas certify **conditional**
+  composition, powers, symmetry transport, compatible segment boundaries and quotient
+  descent. **Separately, the pinned upstream Fröberg Solution was rebuilt successfully
+  (3892 jobs)**; actual axiom queries of its main theorem and two corollaries returned
+  only `propext`, `Classical.choice`, and `Quot.sound`. See the explicit
+  [audit record and limits](formal/upstream_verification.txt).
+- Real-valued periodic reuse in a Dicke sector agrees with the quaternion gate engine
+  to `7.24e-14` at six spins / 32 periods. Free-fermion covariance reuse agrees with
+  independent full-spin evolution to `3.15e-13` in the small checks.
+- Repeating a compact period `10^6` times needs 26 matrix products; `10^12` needs 52.
+  **Precision is not free:** the latter's fp64 orthogonality residual reaches `6.17e-3`.
+  We report the failure rather than renormalizing it away.
+- Negative controls cover unstable quotient relations, nonunitary nilpotent
+  multiplication, local symmetry breaking, incompatible equal-dimensional segment
+  spaces, omitted moving-frame transfers (50% infidelity even with physical H=0),
+  and a quartic term leaving the Gaussian closure.
+
+这是“计数 → 闭合 → 分段兼容 → 精度”的可核验通路，不是把任意量子场论或量子优势
+实验去量子化。新报告包含跨领域原始文献、版本差异、形式化边界与未解决问题。
+原 Q1–Q6 数据及原报告保持不变。
+
+```text
+python exp_froberg.py
+python make_froberg_figs.py
+python -m unittest discover -s tests -v
+```
+
+These new experiments are CPU-only and use the existing dependencies. Then, in
+`formal`, run `lean -DwarningAsError=true Fold.lean` (Lean 4.36.0); in `report`, run
+`tectonic -X compile froberg.tex`. The full suite now has 20 tests.
+
 ---
 
 ## Key results / 主要结论

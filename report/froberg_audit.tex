@@ -1,0 +1,19 @@
+\begin{quote}
+\textbf{上游的本地验证状态：固定提交的主证明已成功重建，并完成实际公理审计。}
+最初通过 Elan 获取固定编译器时遇到 Schannel TLS 握手失败；
+随后经保持证书验证的 HTTPS 获取官方发行包，SHA-256 与 GitHub 官方值一致。
+使用该精确编译器与固定 Mathlib 缓存，\code{lake build Solution}
+最终输出 \code{Build completed successfully (3892 jobs).}
+全程未修改上游源码，构建后工作区干净；出现两条非证明错误的 linter 提示：
+\code{letI/let} 风格与未使用的节变量。
+然后对主定理与两个推论实际运行 \code{\#print axioms}，
+三者均仅列出标准公理
+\code{propext, Classical.choice, Quot.sound}
+，未出现 \code{sorryAx} 或新增公理。核查记录与入口代码随项目公开。
+
+这支持固定 Lean 陈述的形式正确性，\textbf{不是}全部非形式化论文或物理延伸的
+独立认证。导入的 Mathlib 使用官方缓存，并非本机从零重建整个数学库。
+Linux／Bubblewrap 的 Comparator 未在本 Windows 主机运行；
+我们另比较了 Challenge／Solution 主陈述文本，503 字符完全一致。
+本项目自有八条 Lean 定理也已独立通过内核检查，详见后文。
+\end{quote}

@@ -1,0 +1,30 @@
+Upstream verification record (2026-12-07)
+Repository: https://github.com/Vlado-V/froberg-four-variables
+Commit: 255230722f3e8cb60f96525d80324a3a09ad1d80
+Worktree after verification: clean
+Mathlib commit: 8accc04827c389e678c3ef83e623b402e7480394
+Official Windows release archive SHA-256:
+60dc217df401fda0878efd0d5fdead952e4c7459ecab6d02f8348d7bfa12cf97
+Archive digest matched GitHub's official expanded release-assets page.
+Lean (version 4.35.0-rc3, x86_64-w64-windows-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+
+Command: lake exe cache get
+Decompressed 8960 file(s)
+Already decompressed 8960 file(s)
+
+Command: lake --no-ansi --fail-fast build Solution
+Build completed successfully (3892 jobs).
+The build emitted two non-proof linter warnings: letI/let style in
+PlaneInductionTuple.lean:67 and an unused section variable in CrossMatrixInduction.lean:26.
+Upstream sources were not modified. Imported Mathlib used its official pinned cache.
+
+Command: lake env lean <absolute-path-to-formal/UpstreamAudit.lean>
+'FrobergFourChallenge.main_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrobergFour.corollary_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrobergFour.corollary_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The 503-character main theorem statement text matched exactly between Challenge.lean
+and Solution.lean. Challenge.lean's intentional placeholder was not built as the proof.
+The Linux/Bubblewrap Comparator was NOT run.
+No claim is made that every line of the newer Hexagon v3 manuscript was audited
+against the pinned repository's v2 manuscript and formal definitions.
