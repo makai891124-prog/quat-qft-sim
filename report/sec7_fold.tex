@@ -105,7 +105,7 @@ $n$ & 最终 Pauli 项数 & 去掉 $T$ 后 & $\langle Z\rangle$ 与引擎之差 
 \bottomrule
 \end{tabular}
 \end{center}
-不含 $T$ 门时，项数始终为 1，因为 Clifford 门把 Pauli 串映为 Pauli 串。所测线路的平均每个 $T$ 门对应约 $2^{0.45\text{--}0.48}$ 的项数增长，受 $4^n$ 上限限制。这与非 Clifford 资源会增加某些展开方法代价的结论\cite{bravyi_gosset}相容；它是本算法在这些样本上的结果，不是任何非 Clifford 线路的复杂度下界。
+不含 $T$ 门时，项数始终为 1，因为 Clifford 门把 Pauli 串映为 Pauli 串。所测线路的平均每个 $T$ 门对应约 $2^{0.45\text{--}0.48}$ 的项数增长，受 $4^n$ 上限限制。这与非 Clifford 资源会增加某些展开方法代价的结论\cite{bravyi}相容；它是本算法在这些样本上的结果，不是任何非 Clifford 线路的复杂度下界。
 
 \textbf{随机线路采样（RCS）.} 每层对每个比特作用 Haar 随机单位四元数，再加一层 CZ 砖墙。$n\le24$ 时深度为 $4n$，$n=26$ 时为 $2n$。全部在四元数引擎上精确演化（fp64）：
 \begin{center}\small

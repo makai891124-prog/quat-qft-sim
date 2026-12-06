@@ -1,0 +1,99 @@
+% !TEX program = xelatex
+% 编译: tectonic -X compile phase2_report.tex
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage{xeCJK}
+\setCJKmainfont[AutoFakeSlant=0.18]{Microsoft YaHei}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{Microsoft YaHei}
+\setmainfont{Segoe UI}
+\setsansfont{Segoe UI}
+\setmonofont[Scale=0.86]{Consolas}
+\xeCJKsetup{CJKecglue={\hskip 0.18em plus 0.08em minus 0.05em}}
+
+\usepackage{geometry}
+\geometry{left=2.0cm,right=2.0cm,top=2.2cm,bottom=2.2cm,headheight=15pt}
+\linespread{1.28}
+\setlength{\parskip}{0.42em}
+\setlength{\parindent}{0pt}
+\raggedbottom
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{fig/}}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage[hidelinks,bookmarks=true,bookmarksnumbered=true,colorlinks=true,
+            linkcolor=Navy,citecolor=Teal,urlcolor=Cyan]{hyperref}
+
+\renewcommand{\contentsname}{目录}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+
+\definecolor{Navy}{HTML}{1B365D}
+\definecolor{Teal}{HTML}{0D7377}
+\definecolor{Cyan}{HTML}{0891B2}
+\definecolor{Crimson}{HTML}{B91C1C}
+\definecolor{Slate}{HTML}{475569}
+\definecolor{Ink}{HTML}{1E293B}
+\definecolor{SoftBlue}{HTML}{EFF6FF}
+\color{Ink}
+
+\captionsetup{font={small},labelfont={bf,color=Navy},textfont={color=Slate},skip=6pt,justification=centering}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt,parsep=1pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=3pt,parsep=1pt}
+\renewcommand{\arraystretch}{1.18}
+
+\titleformat{\section}{\Large\bfseries\color{Navy}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{Teal}}{\thesubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Slate} 四元数矩阵量子场论（二期专题报告）}
+\fancyhead[R]{\small\color{Slate} Lean 4 形式化 $\cdot$ 3D/4D 拓扑阻碍 $\cdot$ 127 比特仿真}
+\fancyfoot[C]{\small\color{Slate} \thepage\,/\,\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newtcolorbox{keybox}[1][]{enhanced,breakable,colback=SoftBlue,colframe=Navy!70,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,#1}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\Hq}{\mathbb{H}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\sci}[2]{#1{\times}10^{#2}}
+
+\title{\textbf{\LARGE 四元数矩阵量子场论：二期交叉验证与深化创新报告}\\[0.35em]
+\large Lean 4 形式化证明 $\cdot$ 3D/4D 空间拓扑阻碍 $\cdot$ CUDA 屋脊加速 $\cdot$ 127 比特 Heavy-Hex 实用级验证}
+\author{开源复现仓库 \code{github.com/makai891124-prog/quat-qft-sim} $\cdot$ 作者 \code{makai891124-prog}}
+\date{2026-12-07}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{keybox}[title=二期验收摘要（零幻觉确定性准则）]
+本专题报告汇总对一期《四元数矩阵量子场论：对应、折叠与经典涌现》的交叉验证修订及五项实质性推进：
+(1) 纯 Lean 4.36.0 核心库完成 16 条非同义反复代数/拓扑定理形式化核验（零 \code{sorry}、零 \code{native\_decide}），严格证明手征 Weyl $SU(2)_L$ 右乘反对易阻碍；
+(2) 闭合 FHK 表 8 有限温度热力学极限问题，并用规范协变四元数 APE 涂抹提取渐近弦张力 $\sqrt{\sigma}a$；
+(3) 构建三维/四维四元数拓扑阻碍仿真套件与离线交互 3D 演示台（Dirac $2\pi/4\pi$ 皮带弛豫、Hopf 环绕数 $=1$、$Q_8$ 非阿贝尔旋错编织 $[-1]$、$6^4$ BPST 瞬子手征零模）；
+(4) 融合 CUDA \code{sm\_89} 算子达到硬件显存带宽峰值的 $77.6\%$（$521.5$ GB/s，$28\times$ 提速），单张 16 GB 显卡精确态矢推进至 $n=29$（fp64）与 $n=30$（fp32，逾 10 亿态），位打包 \code{FastTableau} 推进至 $n=8192$；
+(5) 256 位辛键四元数转子 Pauli 传播完成 127 比特 Heavy-Hex 晶格多锚点动力学，并完成四元数 dTWA、$O(n^3)$ Schur–Weyl 开放系统与 $2O/2I$（$\mathsf{TC}^0\to\mathsf{NC}^1$）复杂度相变实验。
+\end{keybox}
+
+\input{sec12_phase2}
+\input{sec_refs}
+
+\end{document}

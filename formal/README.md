@@ -10,6 +10,7 @@ Install the official Lean toolchain specified in `lean-toolchain`, then:
 ```text
 cd formal
 lean -DwarningAsError=true Fold.lean
+lean -DwarningAsError=true QuatPhysics.lean
 ```
 
 `Fold.lean` proves composition, iteration, uniqueness under an injective embedding,
@@ -18,6 +19,17 @@ composition/iteration. Each theorem ends with an actual `#print axioms` command.
 The checked output is in [verification.txt](verification.txt). Six declarations use
 no axioms; uniqueness and quotient descent use only Lean's standard `Quot.sound`.
 There are no custom axioms or proof placeholders.
+
+`QuatPhysics.lean` formalizes 16 concrete quaternion-matrix algebraic and topological
+theorems underlying Q1, Q5, Q7, and Q9 purely in Lean 4 core (`import Init`, zero Mathlib):
+Euler's four-square norm multiplicativity, Hamilton associativity, Lie–Poisson cross-product
+bracket `[B, s] = 2(B × s)`, `SO(3)` unit-rotor norm conservation, Hopf fibration `S^3 -> S^2`
+norm and right-`U(1)_k` gauge invariance, `(M_2(H), H)` bimodule commutativity, all 15 Dirac
+`Cl(1, 3)` anticommutator / `I_5^2 = -I` relations, chirality involution `Gamma_5^2 = id`,
+the **Chiral Weyl `SU(2)_L` Obstruction Theorem** (`chirality (X · j) = -(chirality X) · j`),
+non-abelian `Q_8` disclination braiding `[i, j] = -1 != +1` and class-2 nilpotency collapse,
+and Dicke tensor-product leakage `symDim n * symDim m - symDim (n + m) = n * m >= 1`.
+Checked axiom output is recorded in [quat_physics_verification.txt](quat_physics_verification.txt).
 
 The proofs work with exact functions. They do not certify the Python implementation,
 matrix exponentials, floating-point accuracy, bit complexity, or construction of

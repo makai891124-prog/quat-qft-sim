@@ -27,6 +27,11 @@ from typing import Dict, Sequence, Tuple
 import numpy as np
 import torch
 
+try:
+    import qcuda as _qcuda
+except Exception:
+    _qcuda = None
+
 DTYPES: Dict[str, torch.dtype] = {
     "fp64": torch.float64,
     "fp32": torch.float32,
@@ -81,6 +86,7 @@ class QuatSV:
         gate_bits: int | None = None,
         renorm_gate: bool = False,
         track_phase: bool = True,
+        use_cuda_ext: bool = True,
     ):
         self.n = n
         self.dtype_name = dtype
@@ -89,13 +95,22 @@ class QuatSV:
         self.gate_bits = gate_bits
         self.renorm_gate = renorm_gate
         self.track_phase = track_phase
+        self.use_cuda_ext = use_cuda_ext
+        self._ext = (
+            _qcuda.load()
+            if (use_cuda_ext and _qcuda is not None and self.device.type == "cuda"
+                and self.dtype in (torch.float64, torch.float32) and _qcuda.available())
+            else None
+        )
         self.gate_count = 0
-        self.state = torch.zeros((2,) * n + (2,), dtype=self.dtype, device=self.device)
-        self.state[(0,) * n + (0,)] = 1.0
+        shape = (2,) * n + (2,) if n <= 26 else (1 << n, 2)
+        self.state = torch.zeros(shape, dtype=self.dtype, device=self.device)
+        self.state.reshape(-1)[0] = 1.0
 
     # ------------------------------------------------------------------ utilities
     def clone(self) -> "QuatSV":
-        out = QuatSV(self.n, self.dtype_name, str(self.device), self.gate_bits, self.renorm_gate, self.track_phase)
+        out = QuatSV(self.n, self.dtype_name, str(self.device), self.gate_bits,
+                     self.renorm_gate, self.track_phase, self.use_cuda_ext)
         out.state = self.state.clone()
         return out
 
@@ -114,7 +129,27 @@ class QuatSV:
         return (s[..., 0] + 1j * s[..., 1]).reshape(-1)
 
     def norm2(self) -> float:
-        return float(torch.sum(self.state.to(torch.float64) ** 2).item())
+        flat = self.state.reshape(-1)
+        chunk = 1 << 25
+        if flat.numel() <= chunk:
+            s = flat.to(torch.float64)
+            return float(torch.dot(s, s).item())
+        acc = 0.0
+        for start in range(0, flat.numel(), chunk):
+            s = flat[start:start + chunk].to(torch.float64)
+            acc += float(torch.dot(s, s).item())
+        return acc
+
+    def collision_prob(self) -> float:
+        """Exact sum_x |psi_x|^4 accumulated in fp64 chunks (zero OOM up to n = 30)."""
+        pairs = self.state.reshape(-1, 2)
+        chunk = 1 << 24
+        acc = 0.0
+        for start in range(0, pairs.shape[0], chunk):
+            blk = pairs[start:start + chunk].to(torch.float64)
+            p = blk[:, 0] * blk[:, 0] + blk[:, 1] * blk[:, 1]
+            acc += float(torch.dot(p, p).item())
+        return acc
 
     def renormalize(self) -> float:
         nrm = math.sqrt(self.norm2())
@@ -139,6 +174,9 @@ class QuatSV:
     @staticmethod
     def _hamilton_apply(V: torch.Tensor, p: int, u: Tuple[float, float, float, float], phase: float | None) -> None:
         """In place: for every amplitude pair along axis p do  s <- u * s * e^{i phase}."""
+        if V.ndim == 2:
+            V = V.view(1 << p, 2, -1, 2)
+            p = 1
         a = V.select(p, 0)
         b = V.select(p, 1)
         dt = V.dtype
@@ -171,7 +209,13 @@ class QuatSV:
     def apply(self, q: int, u: Sequence[float], phase: float = 0.0, ctrls: Sequence[int] = ()) -> None:
         """Apply e^{i phase} U(u) to qubit q, optionally controlled on all ``ctrls`` being 1."""
         ut = self._prep_gate(u)
-        if ctrls:
+        if self._ext is not None and self.state.is_contiguous():
+            cmask = 0
+            for c in ctrls:
+                cmask |= 1 << (self.n - 1 - c)
+            eff_ph = float(phase) if (ctrls or self.track_phase) else 0.0
+            self._ext.quat_1q(self.state, self.n, q, cmask, ut[0], ut[1], ut[2], ut[3], eff_ph)
+        elif ctrls:
             V, p = self._controlled_view(ctrls, q)
             self._hamilton_apply(V, p, ut, phase)
         else:
@@ -191,7 +235,41 @@ class QuatSV:
     def t(self, q): self.named("T", q)
     def tdg(self, q): self.named("Tdg", q)
     def cx(self, c, t): self.named("X", t, (c,))
-    def cz(self, a, b): self.named("Z", b, (a,))
+    def cz(self, a: int, b: int) -> None:
+        if self._ext is not None and self.n >= 2 and a != b and self.state.is_contiguous():
+            self._ext.quat_cphase(self.state, self.n, a, b, math.pi, True)
+            self.gate_count += 1
+        else:
+            self.named("Z", b, (a,))
+
+    def apply_2q_cz_fused(
+        self,
+        qa: int,
+        qb: int,
+        ua: Sequence[float] | None = None,
+        ub: Sequence[float] | None = None,
+        apply_cz: bool = True,
+    ) -> None:
+        """Apply U(ua) on qa, U(ub) on qb, then CZ(qa, qb) in one fused memory pass on CUDA."""
+        has_a = ua is not None
+        has_b = ub is not None
+        uta = self._prep_gate(ua) if has_a else (1.0, 0.0, 0.0, 0.0)  # type: ignore[arg-type]
+        utb = self._prep_gate(ub) if has_b else (1.0, 0.0, 0.0, 0.0)  # type: ignore[arg-type]
+        if self._ext is not None and self.n >= 2 and qa != qb and self.state.is_contiguous():
+            self._ext.quat_2q_cz_fused(
+                self.state, self.n, qa, qb,
+                uta[0], uta[1], uta[2], uta[3],
+                utb[0], utb[1], utb[2], utb[3],
+                has_a, has_b, apply_cz,
+            )
+            self.gate_count += int(has_a) + int(has_b) + int(apply_cz)
+        else:
+            if has_a:
+                self.apply(qa, uta)
+            if has_b:
+                self.apply(qb, utb)
+            if apply_cz:
+                self.cz(qa, qb)
     def ccx(self, c1, c2, t): self.named("X", t, (c1, c2))
 
     def rot(self, q: int, axis: Sequence[float], theta: float, ctrls: Sequence[int] = ()) -> None:
@@ -203,6 +281,10 @@ class QuatSV:
 
     def cphase(self, a: int, b: int, phi: float) -> None:
         """Controlled phase diag(1,1,1,e^{i phi}) = right multiplication by e^{i phi} on |11>."""
+        if self._ext is not None and self.n >= 2 and a != b and self.state.is_contiguous():
+            self._ext.quat_cphase(self.state, self.n, a, b, float(phi), False)
+            self.gate_count += 1
+            return
         V, p = self._controlled_view((a,), b)
         one = V.select(p, 1)
         s0 = one[..., 0].to(torch.float64)
@@ -234,13 +316,21 @@ class QuatSV:
 
     # ------------------------------------------------------------------ measurement (deterministic)
     def prob1(self, q: int) -> float:
-        s = self.state.to(torch.float64)
-        sel = s.select(q, 1)
-        return float(torch.sum(sel * sel).item())
+        v = self.state.view(1 << q, 2, -1, 2) if self.state.ndim == 2 else self.state
+        ax = 1 if self.state.ndim == 2 else q
+        sel = v.select(ax, 1).reshape(-1)
+        chunk = 1 << 24
+        acc = 0.0
+        for start in range(0, sel.numel(), chunk):
+            s = sel[start:start + chunk].to(torch.float64)
+            acc += float(torch.dot(s, s).item())
+        return acc
 
     def project(self, q: int, outcome: int, renorm: bool = True) -> float:
         """Project qubit q onto |outcome>; returns the branch probability (before renormalisation)."""
-        other = self.state.select(q, 1 - outcome)
+        v = self.state.view(1 << q, 2, -1, 2) if self.state.ndim == 2 else self.state
+        ax = 1 if self.state.ndim == 2 else q
+        other = v.select(ax, 1 - outcome)
         other.zero_()
         p = self.norm2()
         if renorm and p > 0:

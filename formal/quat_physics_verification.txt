@@ -1,0 +1,16 @@
+﻿'QuatPhysics.Quat.mul_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatPhysics.Quat.conj_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatPhysics.Quat.normSq_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatPhysics.Quat.pure_commutator_eq_two_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatPhysics.Quat.sandwich_preserves_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatPhysics.Quat.unit_rotor_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatPhysics.Quat.hopf_is_pure_and_on_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatPhysics.Quat.hopf_right_U1_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatPhysics.QMat2.left_right_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatPhysics.QMat2.dirac_clifford_relations' does not depend on any axioms
+'QuatPhysics.QMat2.chirality_involution' depends on axioms: [propext]
+'QuatPhysics.QMat2.chirality_commutes_right_U1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatPhysics.QMat2.chiral_weyl_obstruction_j' depends on axioms: [propext]
+'QuatPhysics.q8_braiding_obstruction' depends on axioms: [propext]
+'QuatPhysics.q8_derived_and_nilpotency_collapse' does not depend on any axioms
+'QuatPhysics.dicke_discarded_dim_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

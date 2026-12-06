@@ -2,7 +2,7 @@
 
 **四元数矩阵量子场论：对应、折叠与经典涌现**（单机确定性浮点仿真，无外部噪声）
 
-📄 **Report (Chinese):** [`report/report.pdf`](report/report.pdf) · TeX sources in [`report/`](report/)
+📄 **Report (Chinese):** [`report/report.pdf`](report/report.pdf) · **Phase-II Monograph:** [`report/phase2_report.pdf`](report/phase2_report.pdf) · **Interactive 3D Topological Explorer:** [`results/topo3d_viewer.html`](results/topo3d_viewer.html) · TeX sources in [`report/`](report/)
 
 This repository contains the code, raw data, figures and report for a reproducible numerical
 study of one idea: *rewrite standard quantum field theory in quaternion-matrix form
@@ -61,7 +61,71 @@ python -m unittest discover -s tests -v
 
 These new experiments are CPU-only and use the existing dependencies. Then, in
 `formal`, run `lean -DwarningAsError=true Fold.lean` (Lean 4.36.0); in `report`, run
-`tectonic -X compile froberg.tex`. The full suite now has 20 tests.
+`tectonic -X compile froberg.tex`.
+
+## Phase-II: Formal Verification, 3D/4D Topological Obstructions, Roofline CUDA & 127-Qubit Utility Dynamics
+
+📄 **Phase-II standalone report (Chinese):** [`report/phase2_report.pdf`](report/phase2_report.pdf) ·
+[Unified report §12](report/sec12_phase2.tex) ·
+[Interactive 3D HTML viewer](results/topo3d_viewer.html) ·
+[Lean 4 quaternion physics proofs](formal/QuatPhysics.lean)
+
+Phase-II resolves the open problems from Volume I, hardens edge cases, formalizes the core
+algebraic/topological identities in Lean 4, builds a 3D/4D spatial topological obstruction suite,
+and scales local verification to hardware-roofline `n = 30` exact state vectors and `n = 127`
+Heavy-Hex Pauli backpropagation:
+
+1. **Lean 4.36.0 Formal Verification (`formal/QuatPhysics.lean`, 0 `sorry`, 0 `native_decide`)**:
+   16 kernel-checked theorems in pure Lean core (`import Init`), proving Euler's four-square norm
+   multiplicativity, Hamilton associativity, Lie–Poisson `[B, s] = 2(B × s)`, Hopf fibration
+   `S^3 -> S^2` norm and right-`U(1)_k` gauge invariance, `(M_2(H), H)` bimodule commutativity,
+   all 15 Dirac `Cl(1, 3)` / `I_5^2 = -I` relations, and the **Chiral Weyl `SU(2)_L` Obstruction
+   Theorem** (`chirality(X · j) = -chirality(X) · j`: right multiplication by `j, k` swaps chiral
+   sectors, requiring spinor column doubling for electroweak `SU(2)_L`).
+2. **Q2 FHK Table 8 Resolution & Gauge-Covariant Quaternion APE Smearing (`exp_q2_supplement.py`)**:
+   Asymmetric finite-temperature `N_τ × L_s³` (`L_s` up to 24) GPU heatbath+OR shows `N_τ = 3`
+   plaquettes converge back toward the zero-`T` value `0.56121` as `L_s -> 24` (`0.56204(25)`),
+   consistent with a continuous 3D-Ising deconfinement transition (`Δ<P> ∝ N_τ^-4`). Gauge-covariant
+   Quaternion APE smearing (`q / |q|` radial `S^3` projection) suppresses UV Coulomb contamination
+   to extract asymptotic string tension `√σ a` matching FHK Table 3, while hybrid Creutz+KP sampling
+   eliminates pure KP's `O(a^{3/2})` strong-coupling stall (`>350×` speedup at `β = 0.10`).
+3. **Q7: 3D/4D Quaternion Spatial Operators & Topological Obstructions (`exp_q7_topo3d.py`)**:
+   - **7A (`π_1(SO(3)) = Z_2` Dirac Belt)**: Concentric 3D shell relaxation locks `2π` and `6π`
+     rotations at the `2π² ≈ 19.74` topological barrier while `4π` and `8π` untwist smoothly over
+     `S^3` to `E -> 0`.
+   - **7B (3D Stereographic Hopf Fibration)**: Pairwise Gauss linking integral of distinct Bloch
+     phase fibers gives `|Link| = 1.0000` (`err <= 8.3e-5` vs `0.0` unlinked control) and FHS
+     lattice Berry Chern number `c_1 = +1.000000`.
+   - **7C (3D Biaxial Nematic `Q_8` Vortex Braiding)**: Reconstructs spinor frames purely from a
+     single-valued smooth 3D tensor field `Q(x)` around two disclination rings; orthogonal `π`-rings
+     yield Pochhammer commutator holonomy `q_w = -1.000000` (Poénaru–Toulouse topological rung
+     obstruction) vs `+1.000000` for coaxial abelian rings.
+   - **7D (4D BPST Instanton & Chiral Zero Mode)**: Luscher/Laursen gauge-patched quaternion
+     instantons (`Q_top = ±0.858`, pure-gauge control `-3.2e-34`) exhibit exact integer
+     Atiyah–Singer spectral index jumps `Δn_- = ∓1` in the `6^4` (`10,368 × 10,368`) Hermitian
+     Wilson–Dirac operator `H_W(m_0)`.
+4. **Q4 Roofline CUDA Kernel (`qcuda/`) & SIMD `FastTableau` (`exp_q4_accel.py`)**:
+   In-place register butterfly `quat_2q_cz_fused` achieves **`28×` speedup** (`521.5 GB/s` = `77.6%`
+   of RTX 4070 Ti SUPER's `672 GB/s` peak DRAM bandwidth), pushing single-GPU exact state-vector
+   simulation to **`n = 28, 29` (`fp64`, 8 GiB)** and **`n = 30` (`fp32`, `2^30 > 10^9` states,
+   8 GiB)**, certified by `n = 28` mirror-circuit inversion (`1 - p(0^28) = 1.55e-15`) and 2D `4×7`
+   Porter–Thomas convergence (`2.0011`). Word-packed `uint64` `FastTableau` computes the exact
+   `n = 4096` (`0.19 s`) and `n = 8192` (`0.91 s` rank) half-chain stabilizer entropies.
+5. **Q8 & Q9: 127-Qubit Heavy-Hex Pauli Propagation & Theoretical Extensions (`exp_q8_utility.py`, `exp_q9_extensions.py`)**:
+   - **127-Qubit IBM Eagle Heavy-Hex (`144` edges, girth `12`)**: 256-bit symplectic
+     `QuatPauliProp` certified to `5.44e-15` against `QuatSV(20)` and to `1.55e-13` against
+     `FastTableau(127)` on 60-layer scrambling Clifford circuits, mapping the 30-layer non-Clifford
+     Kicked-Ising phase diagram with explicit Parseval `kept_L2` and `discarded_L2` budgets.
+   - **4th-Order Yoshida Lie–Poisson + Quaternionic dTWA**: Cuts `Δt = 0.01` splitting error by
+     `3,925×` and reduces post-quench `m_z` and connected `C_zz` errors by `2.7×–5.3×` across
+     coordinations `z ∈ {2, 4, 6, 8, 15}`.
+   - **`O(n^3)` Schur–Weyl Open Lindblad Solver**: Certified to `4.4e-16` vs exact `4^6` density
+     matrix under `J^2`-breaking local dissipation, scaling `n = 48` (`4^48 ≈ 7.9e28 -> 20,825`)
+     to `0.83 s`.
+   - **Finite Quaternion Subgroup `TC^0 -> NC^1` Transition**: Proves and demonstrates via GPU
+     `parallel_quat_scan` that solvable subgroups up to single-qubit Clifford `2O` collapse at
+     derived depth `<= 4`, whereas perfect `2I ≅ SL(2, 5)` evaluates 32-input Barrington Boolean
+     AND trees cleanly.
 
 ---
 
@@ -128,6 +192,17 @@ evolution inside the symmetric subspace.
 | `exp_q6_emerge.py` | Q6: kicked top Ehrenfest time, closed-system decoherence & quantum Darwinism, `M_2(H)` Dirac packets. |
 | `make_figs.py` | Builds all figures from `results/*.json` into `results/fig/` and `report/fig/`. |
 | `tests/test_qft.py` | 13 regression tests, including Dicke composition, information loss and invariant-sector evolution. |
+| `qcuda/` | Fused in-place CUDA C++ extension (`quat_1q`, `quat_cphase`, `quat_2q_cz_fused`) reaching `77.6%` peak GPU DRAM bandwidth. |
+| `fast_tableau.py` | Column-packed `uint64` SIMD CHP stabilizer tableau + packed GF(2) rank & destabilizer Pauli expectation up to `n = 8192`. |
+| `quat_pauli_prop.py` | 256-bit symplectic Quaternion-Rotor Sparse Pauli Backpropagation engine (`n <= 128`) with exact Parseval truncation accounting. |
+| `exp_q2_supplement.py` | Q2 supplement: asymmetric `N_τ × L_s³` FHK scan, Quaternion APE smearing string tension, hybrid Creutz+KP hardening. |
+| `exp_q4_accel.py` | Q4 roofline benchmark (`28×` speedup), exact `n = 28..30` state-vector RCS + mirror check, `n = 8192` stabilizer entropy. |
+| `exp_q7_topo3d.py` | Q7 3D/4D topological obstruction suite + standalone interactive 3D viewer `results/topo3d_viewer.html`. |
+| `exp_q8_utility.py` | Q8 127-qubit Heavy-Hex Kicked-Ising & 60-layer Clifford multi-anchor verification. |
+| `exp_q9_extensions.py` | Q9 Yoshida-4 Lie–Poisson, Quaternionic dTWA, `O(n^3)` Schur–Weyl open Lindblad, `2O` vs `2I` Barrington scan. |
+| `make_phase2_figs.py` | Generates Phase-II publication PDF figures (`fig_q2_supp.pdf`, `fig_q4_accel.pdf`, `fig_q7_topo3d.pdf`, `fig_q8_q9.pdf`). |
+| `formal/QuatPhysics.lean` | 16 pure-Lean-4.36.0 formal theorems (Euler 4-square, Hopf `U(1)`, Dirac `M_2(H)`, chiral Weyl obstruction, `Q_8`). |
+| `tests/test_phase2.py` | 13 Phase-II verification and static Lean audit tests (full suite: 33 tests across `tests/`). |
 | `results/` | All JSON data and logs used by the report (Q2 has per-shard logs `q2_log_s0..s3.txt`). |
 | `report/` | LaTeX sources, figures and the compiled `report.pdf`. |
 
@@ -139,8 +214,16 @@ and otherwise on CPU (slower); Q1 and `exp_q2_indep.py` are CPU-only.
 
 | Command | Time on the reference machine (RTX 4070 Ti SUPER) |
 |---|---|
-| `python -m unittest discover -s tests -v` | 21 s |
-| `python exp_q1_dict.py` | 23 s |
+| `python -m unittest discover -s tests -v` | ~25 s (33 tests across Q1–Q9, Fröberg, CUDA, 3D topology & Lean static audit) |
+| `python exp_q1_dict.py` | 38 s (includes signed sourced Maxwell & chiral Weyl `SU(2)_L` checks) |
+| `python exp_q2_supplement.py` | ~380 s GPU (`N_τ × 24³` FHK scan + Quaternion APE string tension) |
+| `python exp_q4_accel.py` | 96 s GPU (`n = 28..30` exact RCS + `n = 8192` `FastTableau`) |
+| `python exp_q7_topo3d.py` | 77 s GPU (writes `results/q7_topo3d.json` + `results/topo3d_viewer.html`) |
+| `python exp_q8_utility.py` | 32 s (`n = 127` Heavy-Hex Kicked-Ising + multi-anchor checks) |
+| `python exp_q9_extensions.py` | 80 s GPU (Yoshida-4, Quaternionic dTWA, `n = 48` Schur–Weyl, `2I/2O` scan) |
+| `python make_phase2_figs.py` | ~4 s |
+| `cd formal && lean -DwarningAsError=true QuatPhysics.lean` | ~18 s |
+| `cd report && tectonic -X compile phase2_report.tex` | ~15 s |
 | `python exp_q2_lgt.py` | 8201 s GPU in total; or run `--shard 0/4` … `--shard 3/4` in parallel (~50 min wall) and then `--merge` |
 | `python exp_q2_indep.py ...` (5 commands listed in its docstring) | 603 s CPU in total |
 | `python exp_q3_ising.py` | 60 s |

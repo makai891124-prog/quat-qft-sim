@@ -333,7 +333,50 @@ def sec_d_maxwell():
             dF = sum(e[k] * dcos[mu] * sig[k] + bvec[k] * dcos[mu] * I5 @ sig[k] for k in range(3))
             nF += Gr[mu] @ dF
         pw = max(pw, float(np.max(np.abs(nF))))
+    # Strict signed, component-wise & grade-wise verification of sourced Maxwell equation nabla F = J
+    # Using a dedicated RNG so downstream sections E..K keep bit-identical random streams.
+    rng_m = np.random.default_rng(20261207)
+    worst_signed_sourced = 0.0
+    worst_sign_flip_ctrl = 0.0
+    worst_perm_ctrl = 0.0
+    for _ in range(30):
+        ce = (rng_m.standard_normal(3), rng_m.standard_normal((3, 4)), rng_m.standard_normal((3, 4, 4)))
+        cb = (rng_m.standard_normal(3), rng_m.standard_normal((3, 4)), rng_m.standard_normal((3, 4, 4)))
+        x4 = rng_m.uniform(-2, 2, 4)
+        dE, dB = grad(ce, x4), grad(cb, x4)
+        nF = np.zeros((8, 8))
+        for mu in range(4):
+            dF = sum(dE[k, mu] * sig[k] + dB[k, mu] * I5 @ sig[k] for k in range(3))
+            nF += Gr[mu] @ dF
+        divE = float(np.trace(dE[:, 1:]))
+        divB = float(np.trace(dB[:, 1:]))
+        ampere = curl(dB) - dE[:, 0]
+        faraday = curl(dE) + dB[:, 0]
+        expected_c = np.zeros(16)
+        expected_c[1] = divE
+        expected_c[2:5] = -ampere
+        expected_c[11] = -faraday[2]
+        expected_c[12] = faraday[1]
+        expected_c[13] = -faraday[0]
+        expected_c[14] = -divB
+        c_vec, *_ = np.linalg.lstsq(Amon, nF.reshape(-1), rcond=None)
+        J_mat = divE * Gr[0] - sum(ampere[k] * Gr[k + 1] for k in range(3))
+        bianchi_mat = -I5 @ (divB * Gr[0] + sum(faraday[k] * Gr[k + 1] for k in range(3)))
+        worst_signed_sourced = max(
+            worst_signed_sourced,
+            float(np.max(np.abs(c_vec - expected_c))),
+            float(np.max(np.abs(nF - J_mat - bianchi_mat))),
+        )
+        flipped = expected_c.copy()
+        flipped[1] = -flipped[1]
+        permuted = expected_c.copy()
+        permuted[2], permuted[3] = permuted[3], permuted[2]
+        worst_sign_flip_ctrl = max(worst_sign_flip_ctrl, float(np.max(np.abs(c_vec - flipped))))
+        worst_perm_ctrl = max(worst_perm_ctrl, float(np.max(np.abs(c_vec - permuted))))
     return {"nablaF_coeffs_vs_maxwell_max_abs_diff": worst_match, "nablaF_extra_coeffs_max": worst_zero,
+            "signed_grade_sourced_max_diff": worst_signed_sourced,
+            "control_sign_flip_max_diff": worst_sign_flip_ctrl,
+            "control_xy_perm_max_diff": worst_perm_ctrl,
             "control_time_reversed_set_max_abs_diff": worst_alt, "vacuum_plane_wave_nablaF_max": pw}
 
 
@@ -651,6 +694,47 @@ def sec_k_dicke_composition():
     }
 
 
+# =============================================================================================== L
+def sec_l_chiral_weyl():
+    """Verify chiral projectors P_+- = (I -+ L(I5) R(i))/2 in M_2(H) and the SU(2)_L right-action obstruction."""
+    from scipy.linalg import expm
+    rng_l = np.random.default_rng(20261208)
+    G = dirac_gammas()
+    I5 = qmatmul(qmatmul(G[0], G[1]), qmatmul(G[2], G[3]))
+    L_I5 = real_rep(I5)
+    J_i = complex_structure(2)
+    R_j = np.kron(np.eye(2), right_matrix(QJ))
+    R_k = np.kron(np.eye(2), right_matrix(QK))
+    chirality_op = L_I5 @ J_i
+    Pp = 0.5 * (np.eye(8) - chirality_op)
+    Pm = 0.5 * (np.eye(8) + chirality_op)
+    lorentz_comm = 0.0
+    u1_comm = 0.0
+    for _ in range(25):
+        B = sum(rng_l.standard_normal() * 0.5 * real_rep(qmatmul(G[a], G[b]))
+                for a, b in itertools.combinations(range(4), 2))
+        R_lor = expm(B)
+        lorentz_comm = max(lorentz_comm, float(np.max(np.abs(R_lor @ Pp - Pp @ R_lor))))
+        th = float(rng_l.uniform(-math.pi, math.pi))
+        U1 = math.cos(th) * np.eye(8) + math.sin(th) * J_i
+        u1_comm = max(u1_comm, float(np.max(np.abs(U1 @ Pp - Pp @ U1))))
+    swap_j = float(np.max(np.abs(R_j @ Pp - Pm @ R_j)))
+    swap_k = float(np.max(np.abs(R_k @ Pp - Pm @ R_k)))
+    leak_j = float(np.linalg.norm(Pm @ R_j @ Pp, 2))
+    return {
+        "chirality_op_sq_minus_I": float(np.max(np.abs(chirality_op @ chirality_op - np.eye(8)))),
+        "P_plus_idempotent_residual": float(np.max(np.abs(Pp @ Pp - Pp))),
+        "P_orthogonality_residual": float(np.max(np.abs(Pp @ Pm))),
+        "P_plus_real_rank": int(np.linalg.matrix_rank(Pp)),
+        "P_minus_real_rank": int(np.linalg.matrix_rank(Pm)),
+        "lorentz_rotor_commutator_max": lorentz_comm,
+        "right_U1_commutator_max": u1_comm,
+        "right_j_swaps_chirality_residual": swap_j,
+        "right_k_swaps_chirality_residual": swap_k,
+        "right_SU2_j_chirality_leak_norm": leak_j,
+    }
+
+
 def main():
     t0 = time.time()
     out = {}
@@ -658,7 +742,8 @@ def main():
                     ("D_maxwell", sec_d_maxwell), ("E_wilson_dirac", sec_e_wilson), ("F_spin4", sec_f_spin4),
                     ("G_frobenius_schur", sec_g_frobenius_schur), ("H_random_matrix", sec_h_rmt),
                     ("I_category", sec_i_category), ("J_zx", sec_j_zx),
-                    ("K_dicke_composition", sec_k_dicke_composition)):
+                    ("K_dicke_composition", sec_k_dicke_composition),
+                    ("L_chiral_weyl", sec_l_chiral_weyl)):
         t = time.time()
         out[key] = fn()
         print(f"[{key}] {time.time() - t:.2f}s")

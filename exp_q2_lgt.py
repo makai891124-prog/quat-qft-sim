@@ -115,23 +115,52 @@ class SU2Lattice:
         return W / cnt
 
     # -------------------------------------------------------------------------- updates
-    def _kp_sample_x0(self, a: torch.Tensor) -> torch.Tensor:
-        """Kennedy-Pendleton: x0 with density ~ sqrt(1-x0^2) exp(a x0)."""
-        x0 = torch.empty_like(a)
-        todo = torch.ones_like(a, dtype=torch.bool)
+    def _kp_sample_x0(self, a: torch.Tensor, use_hybrid: bool = False) -> torch.Tensor:
+        """Kennedy-Pendleton: x0 with density ~ sqrt(1-x0^2) exp(a x0) (zero-staple safe; optional Creutz hybrid)."""
+        x0 = torch.zeros_like(a)
+        zero_mask = a <= 1e-12
+        if zero_mask.any():
+            nz = int(zero_mask.sum())
+            g4 = torch.randn((nz, 4), generator=self.g, dtype=a.dtype, device=a.device)
+            x0[zero_mask] = g4[:, 0] / g4.norm(dim=-1)
+        todo = ~zero_mask
         for _ in range(10000):
             n = int(todo.sum())
             if n == 0:
                 break
             aa = a[todo]
-            r1 = 1.0 - torch.rand(n, generator=self.g, dtype=a.dtype, device=a.device)
-            r2 = torch.rand(n, generator=self.g, dtype=a.dtype, device=a.device)
-            r3 = 1.0 - torch.rand(n, generator=self.g, dtype=a.dtype, device=a.device)
-            r4 = torch.rand(n, generator=self.g, dtype=a.dtype, device=a.device)
-            lam2 = -(torch.log(r1) + torch.cos(2 * math.pi * r2) ** 2 * torch.log(r3)) / (2.0 * aa)
-            acc = r4 * r4 <= 1.0 - lam2
-            vals = 1.0 - 2.0 * lam2
-            idx = torch.nonzero(todo, as_tuple=False).squeeze(-1)
+            idx = torch.nonzero(todo, as_tuple=False).reshape(-1)
+            if use_hybrid:
+                small = aa <= 1.5
+                vals = torch.empty_like(aa)
+                acc = torch.zeros_like(aa, dtype=torch.bool)
+                if small.any():
+                    aas = aa[small]
+                    ns = int(small.sum())
+                    u1 = torch.rand(ns, generator=self.g, dtype=a.dtype, device=a.device)
+                    z = 1.0 + torch.log1p(u1 * torch.expm1(-2.0 * aas)) / aas
+                    u2 = torch.rand(ns, generator=self.g, dtype=a.dtype, device=a.device)
+                    vals[small] = z
+                    acc[small] = u2 * u2 <= torch.clamp(1.0 - z * z, min=0.0)
+                big = ~small
+                if big.any():
+                    aab = aa[big]
+                    nb = int(big.sum())
+                    r1 = 1.0 - torch.rand(nb, generator=self.g, dtype=a.dtype, device=a.device)
+                    r2 = torch.rand(nb, generator=self.g, dtype=a.dtype, device=a.device)
+                    r3 = 1.0 - torch.rand(nb, generator=self.g, dtype=a.dtype, device=a.device)
+                    r4 = torch.rand(nb, generator=self.g, dtype=a.dtype, device=a.device)
+                    lam2 = -(torch.log(r1) + torch.cos(2 * math.pi * r2) ** 2 * torch.log(r3)) / (2.0 * aab)
+                    vals[big] = 1.0 - 2.0 * lam2
+                    acc[big] = r4 * r4 <= 1.0 - lam2
+            else:
+                r1 = 1.0 - torch.rand(n, generator=self.g, dtype=a.dtype, device=a.device)
+                r2 = torch.rand(n, generator=self.g, dtype=a.dtype, device=a.device)
+                r3 = 1.0 - torch.rand(n, generator=self.g, dtype=a.dtype, device=a.device)
+                r4 = torch.rand(n, generator=self.g, dtype=a.dtype, device=a.device)
+                lam2 = -(torch.log(r1) + torch.cos(2 * math.pi * r2) ** 2 * torch.log(r3)) / (2.0 * aa)
+                acc = r4 * r4 <= 1.0 - lam2
+                vals = 1.0 - 2.0 * lam2
             sel = idx[acc]
             x0[sel] = vals[acc]
             todo[sel] = False
@@ -139,15 +168,16 @@ class SU2Lattice:
             raise RuntimeError("Kennedy-Pendleton did not converge")
         return x0
 
-    def heatbath(self, mu: int, par: int) -> None:
+    def heatbath(self, mu: int, par: int, use_hybrid: bool = False) -> None:
         S = self.staple(mu)
         mask = self.parity == bool(par)
         Sm = S[mask]
         k = Sm.norm(dim=-1)
-        V = Sm / k.unsqueeze(-1)
-        x0 = self._kp_sample_x0(self.beta * k)
+        id_q = torch.tensor([1.0, 0.0, 0.0, 0.0], dtype=Sm.dtype, device=Sm.device)
+        V = torch.where((k > 1e-12).unsqueeze(-1), Sm / torch.clamp(k, min=1e-30).unsqueeze(-1), id_q)
+        x0 = self._kp_sample_x0(self.beta * k, use_hybrid=use_hybrid)
         v = torch.randn(Sm.shape[:-1] + (3,), generator=self.g, dtype=Sm.dtype, device=Sm.device)
-        v = v / v.norm(dim=-1, keepdim=True) * torch.sqrt(torch.clamp(1 - x0 * x0, min=0.0)).unsqueeze(-1)
+        v = v / torch.clamp(v.norm(dim=-1, keepdim=True), min=1e-30) * torch.sqrt(torch.clamp(1 - x0 * x0, min=0.0)).unsqueeze(-1)
         X = torch.cat([x0.unsqueeze(-1), v], dim=-1)
         Unew = quat_mul(X, qc(V))
         Unew = Unew / Unew.norm(dim=-1, keepdim=True)
@@ -158,17 +188,17 @@ class SU2Lattice:
         S = self.staple(mu)
         mask = self.parity == bool(par)
         Sm = S[mask]
-        V = Sm / Sm.norm(dim=-1, keepdim=True)
-        Vc = qc(V)
+        k = Sm.norm(dim=-1, keepdim=True)
+        Vc = qc(Sm / torch.clamp(k, min=1e-30))
         Unew = quat_mul(quat_mul(Vc, qc(self.U[mu][mask])), Vc)
-        Unew = Unew / Unew.norm(dim=-1, keepdim=True)
+        Unew = torch.where(k > 1e-12, Unew / Unew.norm(dim=-1, keepdim=True), self.U[mu][mask])
         Umu = self.U[mu]
         Umu[mask] = Unew
 
-    def sweep(self, n_or: int = 3) -> None:
+    def sweep(self, n_or: int = 3, use_hybrid: bool = False) -> None:
         for mu in range(4):
             for par in (0, 1):
-                self.heatbath(mu, par)
+                self.heatbath(mu, par, use_hybrid=use_hybrid)
         for _ in range(n_or):
             for mu in range(4):
                 for par in (0, 1):

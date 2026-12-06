@@ -1,0 +1,486 @@
+{
+  "A_dirac_belt_spinor_obstruction": {
+    "radial_shells": 65,
+    "z2_homotopy_table": [
+      {
+        "core_rotation_rad": 0.0,
+        "core_rotation_label": "0pi",
+        "spinor_endpoint_q1_w": 1.0,
+        "SO3_boundary_is_identity": true,
+        "initial_twist_energy": 0.0,
+        "relaxed_twist_energy": 7.517811094433018e-08,
+        "continuum_topological_bound": 0.0,
+        "discrete_geodesic_bound": 0.0,
+        "max_S3_hemisphere_excursion": 8.728496349545006e-05,
+        "untwisted_to_vacuum": false
+      },
+      {
+        "core_rotation_rad": 6.283185307179586,
+        "core_rotation_label": "2pi",
+        "spinor_endpoint_q1_w": -1.0,
+        "SO3_boundary_is_identity": true,
+        "initial_twist_energy": 19.735245534455515,
+        "relaxed_twist_energy": 19.735245534455522,
+        "continuum_topological_bound": 19.739208802178716,
+        "discrete_geodesic_bound": 19.73524553445552,
+        "max_S3_hemisphere_excursion": 0.07974522228289443,
+        "untwisted_to_vacuum": false
+      },
+      {
+        "core_rotation_rad": 12.566370614359172,
+        "core_rotation_label": "4pi",
+        "spinor_endpoint_q1_w": 1.0,
+        "SO3_boundary_is_identity": true,
+        "initial_twist_energy": 78.89343820272622,
+        "relaxed_twist_energy": 0.00032105777108852693,
+        "continuum_topological_bound": 0.0,
+        "discrete_geodesic_bound": 0.0,
+        "max_S3_hemisphere_excursion": 0.005704045344269568,
+        "untwisted_to_vacuum": false
+      },
+      {
+        "core_rotation_rad": 18.84955592153876,
+        "core_rotation_label": "6pi",
+        "spinor_endpoint_q1_w": -1.0,
+        "SO3_boundary_is_identity": true,
+        "initial_twist_energy": 177.33206073702854,
+        "relaxed_twist_energy": 19.735245534455515,
+        "continuum_topological_bound": 19.739208802178716,
+        "discrete_geodesic_bound": 19.73524553445552,
+        "max_S3_hemisphere_excursion": 0.9620373794642378,
+        "untwisted_to_vacuum": false
+      },
+      {
+        "core_rotation_rad": 25.132741228718345,
+        "core_rotation_label": "8pi",
+        "spinor_endpoint_q1_w": 1.0,
+        "SO3_boundary_is_identity": true,
+        "initial_twist_energy": 314.8139658734723,
+        "relaxed_twist_energy": 7.787182251292535e-05,
+        "continuum_topological_bound": 0.0,
+        "discrete_geodesic_bound": 0.0,
+        "max_S3_hemisphere_excursion": 0.002809204330480017,
+        "untwisted_to_vacuum": false
+      }
+    ],
+    "energy_barrier_2pi": 19.735245534455522,
+    "energy_4pi_after_belt_trick": 0.00032105777108852693,
+    "energy_6pi_collapses_to_2pi": 7.105427357601002e-15
+  },
+  "B_hopf_fibration_linking_and_monopole": {
+    "distinct_fiber_pairs_tested": 10,
+    "pair_linking_results": [
+      {
+        "fiber_A": "north_tilt",
+        "fiber_B": "equator_x",
+        "gauss_linking_number": -0.9999637134321774,
+        "abs_err_from_unity": 3.628656782261874e-05
+      },
+      {
+        "fiber_A": "north_tilt",
+        "fiber_B": "equator_y",
+        "gauss_linking_number": -0.9999494074972336,
+        "abs_err_from_unity": 5.059250276640004e-05
+      },
+      {
+        "fiber_A": "north_tilt",
+        "fiber_B": "octant",
+        "gauss_linking_number": -0.9999172841003172,
+        "abs_err_from_unity": 8.27158996827837e-05
+      },
+      {
+        "fiber_A": "north_tilt",
+        "fiber_B": "south_hemisphere",
+        "gauss_linking_number": -0.9999693284579227,
+        "abs_err_from_unity": 3.067154207725409e-05
+      },
+      {
+        "fiber_A": "equator_x",
+        "fiber_B": "equator_y",
+        "gauss_linking_number": -1.0000280052981023,
+        "abs_err_from_unity": 2.800529810231822e-05
+      },
+      {
+        "fiber_A": "equator_x",
+        "fiber_B": "octant",
+        "gauss_linking_number": -1.00002158120787,
+        "abs_err_from_unity": 2.158120787010276e-05
+      },
+      {
+        "fiber_A": "equator_x",
+        "fiber_B": "south_hemisphere",
+        "gauss_linking_number": -1.0000373346222857,
+        "abs_err_from_unity": 3.733462228572293e-05
+      },
+      {
+        "fiber_A": "equator_y",
+        "fiber_B": "octant",
+        "gauss_linking_number": -1.0000215812078699,
+        "abs_err_from_unity": 2.1581207869880714e-05
+      },
+      {
+        "fiber_A": "equator_y",
+        "fiber_B": "south_hemisphere",
+        "gauss_linking_number": -1.0000502381316358,
+        "abs_err_from_unity": 5.0238131635849115e-05
+      },
+      {
+        "fiber_A": "octant",
+        "fiber_B": "south_hemisphere",
+        "gauss_linking_number": -1.0000216786884113,
+        "abs_err_from_unity": 2.1678688411297387e-05
+      }
+    ],
+    "max_abs_linking_err": 8.27158996827837e-05,
+    "unlinked_circles_control": 2.760898160992636e-19,
+    "berry_monopole_chern_number_c1": 0.9999999999500053,
+    "chern_number_abs_err": 4.999467506650035e-11
+  },
+  "C_nonabelian_q8_vortex_braiding": {
+    "pochhammer_segments": 480,
+    "nonabelian_orthogonal_i_j": {
+      "axes": [
+        0,
+        1
+      ],
+      "max_order_tensor_step_jump": 0.6790692277291449,
+      "order_tensor_loop_closure_err": 0.0,
+      "SO3_holonomy_dist_to_I": 2.220446049250313e-16,
+      "spinor_holonomy_quat": [
+        -1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "spinor_holonomy_w": -1.0,
+      "topological_obstruction_nontrivial": true
+    },
+    "abelian_coaxial_i_i_control": {
+      "axes": [
+        0,
+        0
+      ],
+      "max_order_tensor_step_jump": 0.08385466378421923,
+      "order_tensor_loop_closure_err": 0.0,
+      "SO3_holonomy_dist_to_I": 1.1102230246251565e-16,
+      "spinor_holonomy_quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "spinor_holonomy_w": 1.0,
+      "topological_obstruction_nontrivial": false
+    }
+  },
+  "D_bpst_instanton_and_chiral_zeromode": {
+    "lattice_10x4_topological_charge": {
+      "instanton_Q_plus1": {
+        "Q_top_raw": 0.8576922794202775,
+        "Q_top_cooled": 0.858100907476998,
+        "S_over_2pi2_raw": 1.218394055798553,
+        "S_over_2pi2_cooled": 1.0401770161381163,
+        "bogomolnyi_excess_S_minus_absQ": 0.18207610866111834
+      },
+      "anti_instanton_Q_minus1": {
+        "Q_top_raw": -0.8576922794202775,
+        "Q_top_cooled": -0.8581009074769981,
+        "S_over_2pi2_raw": 1.218394055798553,
+        "S_over_2pi2_cooled": 1.0401770161381165,
+        "bogomolnyi_excess_S_minus_absQ": 0.18207610866111845
+      },
+      "random_pure_gauge_Q0": {
+        "Q_top_raw": -2.5680585771879657e-32,
+        "Q_top_cooled": -3.1972868201002832e-34,
+        "S_over_2pi2_raw": 3.678393928457308e-15,
+        "S_over_2pi2_cooled": -7.082708138055709e-13,
+        "bogomolnyi_excess_S_minus_absQ": -7.082708138055709e-13
+      }
+    },
+    "wilson_dirac_6x4_Q_cooled": {
+      "plus1": 0.5971603041091309,
+      "minus1": -0.5971603041091309,
+      "zero": 2.732814013340373e-33
+    },
+    "atiyah_singer_spectral_flow_Q_plus1": [
+      {
+        "m0": -1.1,
+        "lowest_abs_eig": 0.19756126403808594,
+        "signed_lowest_eig": 0.19756126403808594,
+        "lowest_mode_chirality": -0.3691914677619934,
+        "n_negative_eigs": 5183,
+        "half_spectral_asymmetry_index": -1,
+        "low_modes": [
+          {
+            "eig": 0.19756126403808594,
+            "chirality": -0.3691914677619934
+          },
+          {
+            "eig": 0.8441757559776306,
+            "chirality": 0.05703567713499069
+          },
+          {
+            "eig": 0.8441762328147888,
+            "chirality": 0.057054612785577774
+          },
+          {
+            "eig": 0.8441762924194336,
+            "chirality": 0.057052962481975555
+          }
+        ]
+      },
+      {
+        "m0": -0.8,
+        "lowest_abs_eig": 0.07527638226747513,
+        "signed_lowest_eig": 0.07527638226747513,
+        "lowest_mode_chirality": -0.4246373772621155,
+        "n_negative_eigs": 5183,
+        "half_spectral_asymmetry_index": -1,
+        "low_modes": [
+          {
+            "eig": 0.07527638226747513,
+            "chirality": -0.4246373772621155
+          },
+          {
+            "eig": 0.7173794507980347,
+            "chirality": -0.6964536905288696
+          },
+          {
+            "eig": 0.7173806428909302,
+            "chirality": -0.696453869342804
+          },
+          {
+            "eig": 0.717380940914154,
+            "chirality": -0.6964542865753174
+          }
+        ]
+      },
+      {
+        "m0": -0.5,
+        "lowest_abs_eig": 0.03357315436005592,
+        "signed_lowest_eig": -0.03357315436005592,
+        "lowest_mode_chirality": -0.22477510571479797,
+        "n_negative_eigs": 5184,
+        "half_spectral_asymmetry_index": 0,
+        "low_modes": [
+          {
+            "eig": -0.03357315436005592,
+            "chirality": -0.22477510571479797
+          },
+          {
+            "eig": 0.4611603915691376,
+            "chirality": -0.9400485754013062
+          },
+          {
+            "eig": 0.46116137504577637,
+            "chirality": -0.940048098564148
+          },
+          {
+            "eig": 0.46116161346435547,
+            "chirality": -0.9400491714477539
+          }
+        ]
+      },
+      {
+        "m0": 0.2,
+        "lowest_abs_eig": 0.2126738280057907,
+        "signed_lowest_eig": 0.2126738280057907,
+        "lowest_mode_chirality": 0.9999083280563354,
+        "n_negative_eigs": 5184,
+        "half_spectral_asymmetry_index": 0,
+        "low_modes": [
+          {
+            "eig": 0.2126738280057907,
+            "chirality": 0.9999083280563354
+          },
+          {
+            "eig": 0.21267414093017578,
+            "chirality": 0.9999079704284668
+          },
+          {
+            "eig": 0.2126752883195877,
+            "chirality": 0.9999082684516907
+          },
+          {
+            "eig": -0.22260767221450806,
+            "chirality": -0.9911431670188904
+          }
+        ]
+      }
+    ],
+    "atiyah_singer_spectral_flow_Q_minus1": [
+      {
+        "m0": -1.1,
+        "lowest_abs_eig": 0.19756194949150085,
+        "signed_lowest_eig": -0.19756194949150085,
+        "lowest_mode_chirality": 0.3691916763782501,
+        "n_negative_eigs": 5185,
+        "half_spectral_asymmetry_index": 1,
+        "low_modes": [
+          {
+            "eig": -0.19756194949150085,
+            "chirality": 0.3691916763782501
+          },
+          {
+            "eig": -0.844176173210144,
+            "chirality": -0.057055145502090454
+          },
+          {
+            "eig": -0.8441762328147888,
+            "chirality": -0.05705384165048599
+          },
+          {
+            "eig": -0.8441762924194336,
+            "chirality": -0.05705379694700241
+          }
+        ]
+      },
+      {
+        "m0": -0.8,
+        "lowest_abs_eig": 0.07527578622102737,
+        "signed_lowest_eig": -0.07527578622102737,
+        "lowest_mode_chirality": 0.42463746666908264,
+        "n_negative_eigs": 5185,
+        "half_spectral_asymmetry_index": 1,
+        "low_modes": [
+          {
+            "eig": -0.07527578622102737,
+            "chirality": 0.42463746666908264
+          },
+          {
+            "eig": -0.7173795104026794,
+            "chirality": 0.6964539289474487
+          },
+          {
+            "eig": -0.7173795104026794,
+            "chirality": 0.6964542269706726
+          },
+          {
+            "eig": -0.7173798680305481,
+            "chirality": 0.6964544057846069
+          }
+        ]
+      },
+      {
+        "m0": -0.5,
+        "lowest_abs_eig": 0.033573832362890244,
+        "signed_lowest_eig": 0.033573832362890244,
+        "lowest_mode_chirality": 0.22477559745311737,
+        "n_negative_eigs": 5184,
+        "half_spectral_asymmetry_index": 0,
+        "low_modes": [
+          {
+            "eig": 0.033573832362890244,
+            "chirality": 0.22477559745311737
+          },
+          {
+            "eig": -0.46116119623184204,
+            "chirality": 0.9400486946105957
+          },
+          {
+            "eig": -0.46116140484809875,
+            "chirality": 0.9400486350059509
+          },
+          {
+            "eig": -0.46116167306900024,
+            "chirality": 0.9400489330291748
+          }
+        ]
+      },
+      {
+        "m0": 0.2,
+        "lowest_abs_eig": 0.21267344057559967,
+        "signed_lowest_eig": -0.21267344057559967,
+        "lowest_mode_chirality": -0.9999085068702698,
+        "n_negative_eigs": 5184,
+        "half_spectral_asymmetry_index": 0,
+        "low_modes": [
+          {
+            "eig": -0.21267344057559967,
+            "chirality": -0.9999085068702698
+          },
+          {
+            "eig": -0.21267348527908325,
+            "chirality": -0.9999080896377563
+          },
+          {
+            "eig": -0.21267564594745636,
+            "chirality": -0.9999085664749146
+          },
+          {
+            "eig": 0.2226083129644394,
+            "chirality": 0.9911422729492188
+          }
+        ]
+      }
+    ],
+    "atiyah_singer_vacuum_control_Q0": [
+      {
+        "m0": -0.8,
+        "lowest_abs_eig": 0.799998939037323,
+        "signed_lowest_eig": 0.799998939037323,
+        "lowest_mode_chirality": -0.9999997615814209,
+        "n_negative_eigs": 5184,
+        "half_spectral_asymmetry_index": 0,
+        "low_modes": [
+          {
+            "eig": 0.799998939037323,
+            "chirality": -0.9999997615814209
+          },
+          {
+            "eig": 0.7999991178512573,
+            "chirality": -0.9999998807907104
+          },
+          {
+            "eig": -0.7999998331069946,
+            "chirality": 1.000000238418579
+          },
+          {
+            "eig": -0.7999999523162842,
+            "chirality": 1.0
+          }
+        ]
+      },
+      {
+        "m0": 0.2,
+        "lowest_abs_eig": 0.19999755918979645,
+        "signed_lowest_eig": 0.19999755918979645,
+        "lowest_mode_chirality": 0.9999997615814209,
+        "n_negative_eigs": 5184,
+        "half_spectral_asymmetry_index": 0,
+        "low_modes": [
+          {
+            "eig": 0.19999755918979645,
+            "chirality": 0.9999997615814209
+          },
+          {
+            "eig": -0.1999986320734024,
+            "chirality": -0.9999998807907104
+          },
+          {
+            "eig": -0.19999873638153076,
+            "chirality": -1.000000238418579
+          },
+          {
+            "eig": -0.19999903440475464,
+            "chirality": -1.000000238418579
+          }
+        ]
+      }
+    ],
+    "spectral_index_shift_vs_m0_plus1": {
+      "-1.1": -1,
+      "-0.8": -1,
+      "-0.5": 0,
+      "0.2": 0
+    },
+    "spectral_index_shift_vs_m0_minus1": {
+      "-1.1": 1,
+      "-0.8": 1,
+      "-0.5": 0,
+      "0.2": 0
+    }
+  },
+  "interactive_viewer_html": "results/topo3d_viewer.html",
+  "runtime_s": 77.39955258369446
+}

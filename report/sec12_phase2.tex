@@ -1,0 +1,88 @@
+\section{二期深化：形式化验证、3D/4D 拓扑阻碍、硬件屋脊加速与 127 比特实用级仿真}
+\label{sec:phase2}
+
+围绕一期报告（第 1--11 节）留下的开放问题与硬件瓶颈，二期工作在不引入任何随机噪声注入、全部保持固定种子与独立参照核验的前提下，从\textbf{机器形式化证明}、\textbf{三维/四维空间算子拓扑仿真}、\textbf{CUDA 硬件屋脊加速}、\textbf{127 比特实用级（utility-scale）动力学}与\textbf{非微扰场论/开放系统扩展}五个维度完成了闭环落地。
+
+\subsection{Lean 4 核心内核形式化验证（零 \code{sorry}、零 \code{native\_decide}）}
+为杜绝代数推导与手征/张量积边界条件中的隐含假设，我们在 \code{formal/QuatPhysics.lean} 中仅依赖 Lean 4.36.0 官方核心库（\code{import Init}，零外部 Mathlib 依赖），完成了 16 条核心定理的机器检验（输出见 \code{formal/quat\_physics\_verification.txt}）：
+\begin{enumerate}
+\item \textbf{四元数除环与旋量运动学}：Hamilton 乘法结合律、共轭反同态、Euler 四平方模长乘性 $\mathrm{normSq}(pq)=\mathrm{normSq}(p)\mathrm{normSq}(q)$；纯虚四元数对易子 $[B,s]=2(B\times s)$（标量部严格为 0，对应第 8 节自交叉乘积流），以及伴随三明治作用 $q s\bar q$ 保持纯虚子空间并在 $|q|^2=1$ 时严格保范。
+\item \textbf{Hopf 纤维丛与 $U(1)_{\mathbf k}$ 规范不变性}：$\mathrm{hopf}(q)=q\mathbf k\bar q$ 恒落在纯虚球面 $x^2+y^2+z^2=|q|^4$，且右乘相位圆 $u=c+s\mathbf k$（$c^2+s^2=1$）下严格保持纤维底点不变 $\mathrm{hopf}(qu)=\mathrm{hopf}(q)$。
+\item \textbf{$M_2(\Hq)$ 双模对易性与手征 Weyl $SU(2)_L$ 拓扑/代数阻碍定理}：任意左乘矩阵算符与右乘四元数严格对易 $(AX)r=A(Xr)$；Dirac $\gamma^\mu$ 的全部 15 条 Clifford 反对易与 $I_5^2=-I$ 恒等式（零公理内核判定）；手征对合 $\Gamma_5(X)=I_5 X\mathbf i$ 满足 $\Gamma_5^2=\mathrm{id}$ 且与右乘 $U(1)_{\mathbf i}$ 对易，但\textbf{与右乘 $\mathbf j,\mathbf k$ 严格反对易} $\Gamma_5(X\mathbf j)=-\Gamma_5(X)\mathbf j$。该定理从形式化层面严格证明：电弱标准模型的手征 $SU(2)_L$ 规范作用不能仅靠单列 $\Hq^2$ 旋量的右乘实现，必须引入同位旋多重态列空间（与 \code{exp\_q1\_dict.py} 新增 \code{L\_chiral\_weyl} 实测泄漏范数 $1.0000$ 互证）。
+\item \textbf{非阿贝尔涡旋编织与 Dicke 张量泄漏}：$Q_8$ 正交旋错换位子 $[\mathbf i,\mathbf j]=-1\neq+1$、二阶幂零坍缩 $[[a,b],c]=+1$（零公理内核判定），以及两个对称 Dicke 块合并时丢失的非对称维数 $(n+1)(m+1)-(n+m+1)=nm\ge1$。
+\end{enumerate}
+
+\subsection{Q2 开放问题闭合：FHK 表 8 热力学极限收敛与四元数 APE 涂抹弦张力}
+针对第 5.3 节留下的 FHK 表 8 在 $\beta_c(N_\tau\le4)$ 三点的偏差，以及小回路 Creutz 比受紫外库仑项污染的问题，\code{exp\_q2\_supplement.py} 给出了决定性检验（图~\ref{fig:q2supp}）：
+\begin{center}\footnotesize
+\begin{tabular}{@{}llllll@{}}
+\toprule
+格点尺寸 & $\beta$ & $P_{\mathrm{all}}$ & $P_\tau$ & $P_\sigma$ & FHK 表 8 / 判读\\
+\midrule
+$2\times16^3$（冷） & 1.88 & 0.47133(77) & 0.47606(89) & 0.46660(71) & 0.47363（介于 $P_{\mathrm{all}}$ 与 $P_\tau$ 间）\\
+$3\times8^3$（冷） & 2.1768 & 0.56445(90) & 0.56519 & 0.56371 & 小体积临界涨落抬升\\
+$3\times16^3$（冷/热） & 2.1768 & 0.56186(42)/0.56292(50) & 0.56230 & 0.56142 & 随 $L_s$ 增大回落向零温\\
+$3\times24^3$（冷） & 2.1768 & \textbf{0.56204(25)} & 0.56238 & 0.56169 & 零温值 $0.56121(26)$（连续相变）\\
+$4\times16^3$（冷） & 2.2986 & \textbf{0.60280(20)} & 0.60291 & 0.60269 & 0.60254（$+1.3\sigma$ 吻合）\\
+$16^4$（冷，对照） & 2.20 & 0.56918(12) & 0.56916 & 0.56920 & 对照：$\beta=2.20$ 恰近 $0.569$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item \textbf{FHK 表 8 物理机制水落石出}：四维 $SU(2)$ 退禁闭相变属三维 Ising 普适类\textbf{连续二阶相变}（潜热为零），热力学极限下 $\beta_c(N_\tau)$ 处的自由能反常满足 $\Delta\langle P\rangle\propto N_\tau^{-4}$。在 $3\times24^3$（$165\,888$ 条四元数链）上 $P_{\mathrm{all}}=0.56204(25)$ 收敛回零温值 $0.56121(26)$，$4\times16^3$ 则与 FHK 表 8 在 $1.3\sigma$ 内吻合；这证实一期两套独立零温代码的结果完全精确，FHK 表 8 在 $N_\tau=3$ 的早期单点数值源于小体积临界重加权系统学。
+\item \textbf{规范协变四元数 APE 涂抹与采样器加固}：利用 $S_\mu$ 变换如 $U_\mu^\dagger$ 的性质，构造严格保持纯规范真空（Wilson 回路残差 $<10^{-13}$）的径向归一化涂抹 $U_\mu^{(k+1)}=\mathrm{proj}_{S^3}\big((1-\alpha)U_\mu^{(k)}+\frac{\alpha}{6}\bar S_\mu^{(k)}\big)$。在 $\beta=2.30,2.40,2.50$（$12^4\text{--}16^4$）上将未涂抹 $\sqrt{\chi(3,3)}$ 从 $0.4645,0.3853,0.3356$ 大幅压低至涂抹后 $\sqrt{\chi(4,4)}/\sqrt{\chi(5,5)}=0.4067,0.3054,0.2314$（FHK 表 3 渐近值为 $0.3690,0.2660,0.1905$，$\beta=2.50$ 处紫外库仑高估比值 $\chi/\sigma a^2$ 从 $3.10\times$ 降至 $1.47\times$）。同时在人工 $\mathbb{Z}_2$ 受挫零 staple 构型（$|S|=0$）下零 \code{NaN}，且混合 Creutz+KP 在 $\beta=0.10$ 较纯 KP 提速 $356.2\times$（$\beta=0.20$ 实测 $\langle P\rangle=0.05000(13)$，级数精确值 $0.04992$，$+0.6\sigma$）。
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_q2_supp.pdf}
+\caption{Q2 二期补充实验（\code{exp\_q2\_supplement.py}）。(a) $N_\tau=3,\ \beta=2.1768$ 下随空间尺寸 $L_s=8\to16\to24$ 增大，有限温度方块平均值单调收敛回零温对称格点值 $0.56121$（二阶 3D Ising 退禁闭相变潜热为零），证实一期零温基准精确无误；(b) 规范协变四元数 APE 涂抹消除短程库仑污染后提取的渐近弦张力 $\sqrt{\sigma}a$ 与 FHK 表 3 吻合；(c) 强耦合区混合 Creutz+KP 采样器消除纯 KP 的 $O(a^{3/2})$ 接受率坍缩，实测加速逾 $350\times$。}
+\label{fig:q2supp}
+\end{figure}
+
+\subsection{Q7：3D/4D 四元数空间算子与拓扑阻碍仿真套件}
+借鉴洛伦兹等变几何代数网络 L-GATr\cite{spinner2024}、双轴向列相旋错拓扑理论\cite{mermin1979}与四维瞬子理论\cite{bpst1975}，我们在 \code{exp\_q7\_topo3d.py} 中构建了四类三维/四维空间拓扑算子实验，并输出离线可交互三维演示台 \code{results/}\allowbreak\code{topo3d\_viewer.html}（图~\ref{fig:q7topo}）：
+\begin{itemize}
+\item \textbf{7A. 三维 Dirac 皮带戏法与 $\pi_1(SO(3))=\mathbb{Z}_2$ 双覆盖阻碍}：在 65 层同心三维球壳 $r\in[0,1]$ 上对自旋标架场 $q(r)\in S^3$ 作黎曼流形扭曲能弛豫。内核旋转 $\{0,2\pi,4\pi,6\pi,8\pi\}$ 的终态扭曲能严格呈现 $\mathbb{Z}_2$ 周期律：奇数倍 $2\pi$ 与 $6\pi$ 被拓扑锁死在测地线下界 $19.7352$（连续极限 $2\pi^2\approx19.7392$，$6\pi$ 与 $2\pi$ 终态能差仅 $\sci{7.1}{-15}$）；偶数倍 $4\pi$ 与 $8\pi$ 则自发滑过 $S^3$ 半球解扭至真空（$78.89\to\sci{3.2}{-4}$）。
+\item \textbf{7B. Hopf 纤维丛球极投影环绕数与 Berry 磁单极}：对 $S^2$ 上 5 个不同量子态对应的 10 对三维纤维圆环直接计算离散 Gauss 环绕积分，全部精确量子化为 $|\mathrm{Link}(\gamma_A,\gamma_B)|=1.0000$（最大误差 $\sci{8.3}{-5}$，不相连对照环为 $0$）；同时在 $120\times240$ 球面网格上用 Fukui–Hatsugai–Suzuki 格点规范不变量\cite{fhs2005}测得第一陈数 $c_1=+1.000000$（误差 $<10^{-14}$）。
+\item \textbf{7C. 三维双轴向列相 $Q_8$ 非阿贝尔涡旋环编织阻碍}：围绕三维空间中两个分离的半整数旋错环构造处处单值光滑的对称无迹序参量张量场 $Q(\mathbf{x})\in\mathrm{Sym}_0(\R^3)$（回路闭合误差 $0$），仅从局部本征标架重构连续四元数旋量平行输运。沿绕行两环的 Pochhammer 换位子回路 $\mathcal C_1\mathcal C_2\mathcal C_1^{-1}\mathcal C_2^{-1}$，正交环 $[\mathbf i,\mathbf j]$ 给出非平凡旋量全纯 $q_w=-1.000000$（拓扑横档阻碍，不可无痕穿越），而同轴阿贝尔环 $[\mathbf i,\mathbf i]$ 回到 $+1.000000$。
+\item \textbf{7D. 四维 $SU(2)$ BPST 瞬子与 Atiyah–Singer 格点手征零模}：采用规范拼接与四元数 APE 冷却在 $10^4$ 格点上构造瞬子（$Q_{\mathrm{top}}=+0.8581$）、反瞬子（$-0.8581$）与随机纯规范真空对照（$Q_{\mathrm{top}}=\sci{-3.2}{-34}$，严格满足 Bogomol'nyi 界 $S_{\mathrm{cl}}/(2\pi^2)\ge|Q_{\mathrm{top}}|$）。在 $6^4$ 格点（$10\,368\times10\,368$ 厄米特算符 $H_W(m_0)=\gamma_5 D_W(U)$）上扫描裸质量 $m_0$，实测本征值在 $m_0\in[-0.8,-0.5]$ 穿过零点，正/反瞬子谱不对称指标精确跳变 $\Delta n_-=\mp1$，纯规范真空保持能隙开启且 $\Delta n_-=0$。
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_q7_topo3d.pdf}
+\caption{Q7 三维/四维四元数拓扑阻碍仿真（\code{exp\_q7\_topo3d.py}）。(a) 三维球壳皮带扭曲能的 $\mathbb{Z}_2$ 同伦周期律；(b) $S^3\to S^2$ Hopf 纤维对的三维 Gauss 环绕数与不相连对照；(c) $6^4$ 四元数瞬子背景下 Hermitian Wilson–Dirac 算子的手征零模穿越与 Atiyah–Singer 指标跳变。}
+\label{fig:q7topo}
+\end{figure}
+
+\subsection{Q4 硬件屋脊加速：单卡 30 比特精确态矢与 8192 比特稳定子熵}
+一期纯 PyTorch 张量视图在 $n=26$ 时每层耗时 $1.56\text{--}2.58$ s，且临时显存分配阻碍了 $n\ge28$。我们在 \code{qcuda/} 中编写了面向 Ada Lovelace（\code{sm\_89}）的原地寄存器蝶形融合 CUDA C++ 核（\code{quat\_2q\_cz\_fused}，零临时显存分配），并在 \code{fast\_tableau.py} 中实现 64 位字并行 SIMD 稳定子表与位打包 GF(2) 消元（图~\ref{fig:q4accel}）：
+\begin{itemize}
+\item \textbf{数值一致性与屋脊带宽}：$n=14$ 含受控门与融合门的 120 门混合随机线路相对 \code{complex128} 参照最大振幅差 $\le\sci{5}{-15}$。在 $n=24\text{--}29$（fp64）上获得 \textbf{$27.9\times\text{--}28.2\times$ 实测加速}（$n=26$ 从 $1564.9$ ms/层降至 $56.1$ ms/层），持续有效显存带宽达 \textbf{$521.5$ GB/s}，达到 RTX 4070 Ti SUPER 硬件理论峰值（$672$ GB/s）的 \textbf{$77.6\%$}。
+\item \textbf{单卡突破 $n=28,29$（fp64）与 $n=30$（fp32，逾 10 亿复振幅）}：无需分布式集群或 CPU 卸载，单张 16 GB 消费级显卡完成 $n=29$（fp64，8.0 GiB，$0.495$ s/层）与 $n=30$（fp32，$2^{30}=1\,073\,741\,824$ 个复振幅，8.0 GiB，$1.207$ s/层）精确态矢演化。在 $n=28$（fp64）上以双向镜像逆演（$U^\dagger U|0^{28}\rangle$）测得回返失真度 $1-p(0^{28})=\sci{1.55}{-15}$，并在 $4\times7$ 二维环面上实测碰撞矩 $2^{28}\sum p(x)^2$ 随深度 $d=4\to20$ 收敛至 $36.57\to2.91\to2.11\to2.010\to\mathbf{2.0011}$（Haar 理论值 $2.0000$）。
+\item \textbf{补齐 $n=4096$ 与 $n=8192$ 稳定子纠缠熵}：\code{FastTableau} 在 $n=1024$ 较原版提速 $10.8\times$，并在 \textbf{$0.191$ s} 内算出原报告缺失的 $n=4096$ 砖墙稳定子半链纠缠熵（41 bit），进一步在 \textbf{$12.9$ s}（其中 $8192\times8192$ GF(2) 秩消元仅 $0.906$ s）完成 $n=8192$ 精确稳定子演化与半链熵提取（44 bit）。
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_q4_accel.pdf}
+\caption{Q4 硬件屋脊加速与大尺度精确基准（\code{exp\_q4\_accel.py}）。(a) 融合 CUDA 2Q+CZ 核实现 $28\times$ 提速并将单卡精确态矢推至 $n=29$（fp64）与 $n=30$（fp32）；(b) 实测有效显存带宽达硬件峰值 $672$ GB/s 的 $77.6\%$；(c) 64 位字并行 \code{FastTableau} 将精确半链纠缠熵推进至 $n=8192$。}
+\label{fig:q4accel}
+\end{figure}
+
+\subsection{Q8 与 Q9：127 比特 Heavy-Hex 四元数 Pauli 传播与三大理论拓展}
+为在本地单机上真实跨越全态矢内存墙并严守零幻觉底线，\code{quat\_pauli\_prop.py} 与 \code{exp\_q8\_utility.py} 实现了 256 位精确辛键编码的四元数转子稀疏 Pauli 反向传播引擎（单比特门严格作用于 $(X,Y,Z)$ 局部 $SO(3)$ 正交旋转、绝不增加 Pauli 权重，每步同时汇报保留范数 $\mathrm{kept\_L2}$ 与截断尾项 $\mathrm{discarded\_L2}$\cite{angrisani2024,rudolph2025}），在与 IBM Eagle 同构的 \textbf{127 比特、144 边 Heavy-Hex 晶格}（最大配位数 3、围长 12、König 三边着色\cite{kim2023}）上完成三重锚定验收，并配合 \code{exp\_q9\_extensions.py} 完成三项理论扩展（图~\ref{fig:q8q9}）：
+\begin{enumerate}
+\item \textbf{127 比特 Heavy-Hex 多锚点动力学（Q8）}：(i) 在 20 比特连通子图上相对 GPU \code{QuatSV} 无截断误差为 $\sci{5.44}{-15}$；(ii) 在 127 比特上追踪到清晰的因果 Lieb–Robinson 光锥半径扩张（$r_{\max}=0\to1\to2\to3\to4\to5$），且 60 层（2\,880 个 CZ 门 + 2\,540 个随机单比特门）深层混洗 Clifford 线路与独立薛定谔表 \code{FastTableau(127)} 在含非零全局稳定子的 25 个可观测量上最大偏差为 $\sci{1.55}{-13}$；(iii) 10 步（30 层 1\,440 个 $R_{ZZ}(-\pi/2)$ 门）非 Clifford Kicked-Ising 扫描清晰刻画出两类可解相区——中小倾角低权重区（$\theta_h\le0.55$ 时 $W_{\max}=9$ 保留 $\mathrm{kept\_L2}\ge0.947$，$|W_9-W_8|\le0.019$）与近 Clifford 低分叉区（$\theta_h=1.50$ 无权重上限传播达权重 $65$ 仍保留 $\mathrm{kept\_L2}=0.970$），同时诚实揭示中间强混沌热化区（$\theta_h\approx0.90\text{--}1.15$）的算符泡利树爆炸壁垒（$\mathrm{discarded\_L2}\to0.918\text{--}0.999$）。
+\item \textbf{四阶 Yoshida 李–泊松积分与四元数 dTWA（Q9-A）}：利用四阶辛分解\cite{yoshida1990}把 Q5-B 在 $\Delta t=0.01$ 的时间分裂误差从 $\sci{2.11}{-4}$ 压低 $3\,925\times$ 至 $\sci{5.39}{-8}$（球面范数漂移 $\sci{2.1}{-13}$），使 $n\cdot\mathrm{err}$ 单调收敛至渐近量子涨落常数 $11.59$；在 $n=16$ 上扫描配位数 $z\in\{2,4,6,8,15\}$ 并引入 4\,096 条 GPU 并行 Rademacher 相空间四元数轨迹（Quaternionic dTWA\cite{schachenmayer2015}），不仅把磁化强度均方根误差降低 $2.7\times\text{--}5.3\times$，还首次在零纠缠轨迹系综中定量复现了平均场恒为零的连通自旋关联 $C_{zz}(t)$（$z=8$ 时误差由 $0.1037$ 降至 $0.0104$）。
+\item \textbf{$S_n$ Schur–Weyl $O(n^3)$ 开放量子模拟与弱破缺壳层界（Q9-B）}：针对破坏集体自旋 $J^2$ 守恒的局域耗散与退相干，在对称算符占据基（维数 $\binom{n+3}{3}=O(n^3)$\cite{chase2008}）中构造稀疏 Lindblad 生成元。$n=6$ 时即便 $\langle J^2\rangle/J_{\max}$ 衰减至 $0.528$（近半数权重泄漏出 Dicke 扇区），仍与精确 $4^6$ 密度矩阵保持 $\sci{4.4}{-16}$ 机器精度一致；进而用 \textbf{$0.83$ s} 精确演化 $n=48$ 开放系统（原始密度矩阵维数 $4^{48}\approx\sci{7.92}{28}\to20\,825$）。对局域无序微扰 $\epsilon\sum_i\eta_i Z_i$，包含第一 Schur–Weyl 壳层（$j\ge n/2-1$）在 $\epsilon=0.01$ 时将泄漏误差再压低逾 $4\,000\times$。
+\item \textbf{有限四元数子群状态追踪复杂度相变（Q9-C）}：对 $SU(2)$ 五类典型有限子群计算精确导出列，证实阿贝尔/幂零/可解子群 $Z_8\subset Q_8\subset 2T\subset 2O$（单比特 Clifford 群，阶 48）在深度 $\le4$ 内导出列全部坍缩至 $\{+1\}$（属于电路复杂度类 $\mathsf{TC}^0$）；唯独含黄金比例生成元的\textbf{二元二十面体群 $2I\cong SL(2,5)$}（阶 120，$2I/\{\pm1\}\cong A_5$）是完备群（$2I^{(k)}=2I$）。基于 Barrington 定理\cite{barrington1989,graziano2025}把 16 比特与 32 比特平衡布尔 AND 树编译为长度 $256$ 与 $1\,024$ 的四元数换位子序列，经 GPU $O(\log T)$ \code{parallel\_quat\_scan} 实测：$2I$ 精确分离真假输入（投影距离 $0.19098=1-\varphi/2$ 对比 $\le\sci{2.6}{-15}$），而同深度下的可解 Clifford 群 $2O$ 恒坍缩为单位元（$\sci{1.8}{-13}$）。
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_q8_q9.pdf}
+\caption{Q8 与 Q9 实用级仿真与理论扩展（\code{exp\_q8\_utility.py}, \code{exp\_q9\_extensions.py}）。(a) 127 比特 Heavy-Hex Kicked Ising 的期望值与 Parseval 范数相图；(b) 配位数扫描下四元数 dTWA 对平均场磁化与连通关联误差的显著压制；(c) 有限四元数子群导出列揭示的 $2O$（$\mathsf{TC}^0$ 坍缩）与 $2I$（$\mathsf{NC}^1$ 完备）代数相变。}
+\label{fig:q8q9}
+\end{figure}

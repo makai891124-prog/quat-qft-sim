@@ -233,6 +233,9 @@
  "D_maxwell": {
   "nablaF_coeffs_vs_maxwell_max_abs_diff": 5.329070518200751e-15,
   "nablaF_extra_coeffs_max": 5.329070518200751e-15,
+  "signed_grade_sourced_max_diff": 1.0658141036401503e-14,
+  "control_sign_flip_max_diff": 27.1339789228141,
+  "control_xy_perm_max_diff": 12.91774969810448,
   "control_time_reversed_set_max_abs_diff": 8.460982631838231,
   "vacuum_plane_wave_nablaF_max": 2.220446049250313e-16
  },
@@ -541,5 +544,17 @@
   "product_01_projection_probability": 0.5000000000000001,
   "local_Z_on_D21_leakage_probability": 1.0
  },
- "runtime_s": 29.617383241653442
+ "L_chiral_weyl": {
+  "chirality_op_sq_minus_I": 0.0,
+  "P_plus_idempotent_residual": 0.0,
+  "P_orthogonality_residual": 0.0,
+  "P_plus_real_rank": 4,
+  "P_minus_real_rank": 4,
+  "lorentz_rotor_commutator_max": 4.440892098500626e-16,
+  "right_U1_commutator_max": 0.0,
+  "right_j_swaps_chirality_residual": 0.0,
+  "right_k_swaps_chirality_residual": 0.0,
+  "right_SU2_j_chirality_leak_norm": 1.0
+ },
+ "runtime_s": 38.17610144615173
 }

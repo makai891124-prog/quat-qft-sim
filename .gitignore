@@ -10,3 +10,4 @@ report/*.xdv
 report/*.synctex.gz
 formal/*.olean
 formal/*.ilean
+qcuda/_build/

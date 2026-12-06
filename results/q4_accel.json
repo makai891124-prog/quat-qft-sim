@@ -1,0 +1,246 @@
+{
+  "device": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "theoretical_dram_bw_gbs": 672.0,
+  "A_cuda_kernel_certification": {
+    "n_qubits": 14,
+    "gates_tested": 120,
+    "max_abs_diff_qcuda_vs_ref_complex128": 7.312636228620077e-17,
+    "max_abs_diff_qcuda_vs_pytorch_fp64": 5.485677294651096e-17,
+    "fidelity_qcuda_fp64_vs_ref": 1.0000000000000053,
+    "fidelity_qcuda_fp32_vs_ref": 1.0000000687622783,
+    "norm_drift_qcuda_fp64": 2.220446049250313e-15
+  },
+  "B_quatsv_speedup_and_utility_rcs": {
+    "speedup_comparison_n20_to_26": [
+      {
+        "n": 20,
+        "depth": 10,
+        "pytorch_sec_per_layer": 0.016289689997211098,
+        "qcuda_1q_sec_per_layer": 0.001129699987359345,
+        "qcuda_fused2q_sec_per_layer": 0.0007474299985915422,
+        "speedup_1q_vs_pytorch": 14.419483207473498,
+        "speedup_fused2q_vs_pytorch": 21.794268396916642,
+        "fused2q_dram_bw_gbs": 471.37730177262756,
+        "fused2q_roofline_fraction": 0.7014543181140291,
+        "max_diff_check_collision": 0.0
+      },
+      {
+        "n": 22,
+        "depth": 10,
+        "pytorch_sec_per_layer": 0.06451492998749017,
+        "qcuda_1q_sec_per_layer": 0.005272370018064976,
+        "qcuda_fused2q_sec_per_layer": 0.0029950900003314017,
+        "speedup_1q_vs_pytorch": 12.236419251008474,
+        "speedup_fused2q_vs_pytorch": 21.540230837921968,
+        "fused2q_dram_bw_gbs": 515.344738164534,
+        "fused2q_roofline_fraction": 0.7668820508400803,
+        "max_diff_check_collision": 1.7763568394002505e-15
+      },
+      {
+        "n": 24,
+        "depth": 10,
+        "pytorch_sec_per_layer": 0.36087515999097375,
+        "qcuda_1q_sec_per_layer": 0.024564739991910757,
+        "qcuda_fused2q_sec_per_layer": 0.013090560003183782,
+        "speedup_1q_vs_pytorch": 14.690778738541951,
+        "speedup_fused2q_vs_pytorch": 27.56758762827599,
+        "fused2q_dram_bw_gbs": 512.6508261195725,
+        "fused2q_roofline_fraction": 0.7628732531541257,
+        "max_diff_check_collision": 1.7763568394002505e-15
+      },
+      {
+        "n": 26,
+        "depth": 8,
+        "pytorch_sec_per_layer": 1.5648940874962136,
+        "qcuda_1q_sec_per_layer": 0.10712676247931086,
+        "qcuda_fused2q_sec_per_layer": 0.0560684000083711,
+        "speedup_1q_vs_pytorch": 14.607872498699267,
+        "speedup_fused2q_vs_pytorch": 27.910446655559504,
+        "fused2q_dram_bw_gbs": 517.0653923363533,
+        "fused2q_roofline_fraction": 0.7694425481195734,
+        "max_diff_check_collision": 5.329070518200751e-15
+      }
+    ],
+    "frontier_n27_to_30": [
+      {
+        "n": 27,
+        "depth": 12,
+        "dtype": "fp64",
+        "mode": "qcuda_fused2q",
+        "state_gib": 2.0,
+        "total_sec": 1.3842593999579549,
+        "sec_per_layer": 0.11535494999649624,
+        "effective_dram_bw_gbs": 521.2567136982536,
+        "roofline_fraction": 0.775679633479544,
+        "norm_drift": 2.6645352591003757e-15,
+        "scaled_collision_2n_sum_p2": 5.629461900221081,
+        "porter_thomas_expected": 1.9999999850988388
+      },
+      {
+        "n": 28,
+        "depth": 12,
+        "dtype": "fp64",
+        "mode": "qcuda_fused2q",
+        "state_gib": 4.0,
+        "total_sec": 2.866147299995646,
+        "sec_per_layer": 0.2388456083329705,
+        "effective_dram_bw_gbs": 521.4835326189518,
+        "roofline_fraction": 0.776017161635345,
+        "norm_drift": 1.4432899320127035e-15,
+        "scaled_collision_2n_sum_p2": 7.017127891766503,
+        "porter_thomas_expected": 1.9999999925494194
+      },
+      {
+        "n": 29,
+        "depth": 10,
+        "dtype": "fp64",
+        "mode": "qcuda_fused2q",
+        "state_gib": 8.0,
+        "total_sec": 4.95492080016993,
+        "sec_per_layer": 0.49549208001699296,
+        "effective_dram_bw_gbs": 520.0850793642599,
+        "roofline_fraction": 0.7739361300063391,
+        "norm_drift": 1.5543122344752192e-15,
+        "scaled_collision_2n_sum_p2": 7.36474915841381,
+        "porter_thomas_expected": 1.9999999962747097
+      },
+      {
+        "n": 30,
+        "depth": 10,
+        "dtype": "fp32",
+        "mode": "qcuda_fused2q",
+        "state_gib": 8.0,
+        "total_sec": 12.066829999908805,
+        "sec_per_layer": 1.2066829999908806,
+        "effective_dram_bw_gbs": 220.67765299918244,
+        "roofline_fraction": 0.3283893645821167,
+        "norm_drift": 2.7950847414359714e-08,
+        "scaled_collision_2n_sum_p2": 8.833861414599566,
+        "porter_thomas_expected": 1.9999999981373549
+      }
+    ],
+    "mirror_inversion_n28_fp64": {
+      "n": 28,
+      "half_depth": 6,
+      "total_layers": 12,
+      "mid_circuit_p0": 8.980746857783163e-11,
+      "mid_circuit_scaled_collision": 15.968038848327941,
+      "return_prob_p0": 0.9999999999999984,
+      "return_infidelity_1_minus_p0": 1.5543122344752192e-15,
+      "norm_drift": 1.5543122344752192e-15,
+      "seconds": 4.250091300113127
+    },
+    "porter_thomas_2d_4x7_n28_fp64": {
+      "seconds": 5.111055599991232,
+      "trace": [
+        {
+          "depth": 4,
+          "scaled_collision": 36.56789834956966
+        },
+        {
+          "depth": 8,
+          "scaled_collision": 2.9085378788214284
+        },
+        {
+          "depth": 12,
+          "scaled_collision": 2.1141002466324257
+        },
+        {
+          "depth": 16,
+          "scaled_collision": 2.0101393623147183
+        },
+        {
+          "depth": 20,
+          "scaled_collision": 2.0010602493279066
+        }
+      ]
+    }
+  },
+  "C_fast_tableau_8192_certification": {
+    "n12_certification_vs_quatsv": {
+      "circuits_tested": 15,
+      "max_stabilizer_expectation_err": 6.217248937900877e-15,
+      "max_entropy_bits_err": 8.969594210681797e-15
+    },
+    "scaling_up_to_8192": [
+      {
+        "n": 128,
+        "depth": 128,
+        "entropy_half_bits": 23,
+        "fast_sim_sec": 0.058684700168669224,
+        "fast_entropy_sec": 0.001870499923825264,
+        "fast_total_sec": 0.06055520009249449,
+        "legacy_sim_sec": 0.13255070010200143,
+        "legacy_entropy_sec": 0.0020311002153903246,
+        "total_speedup_vs_legacy": 2.2224647943005063
+      },
+      {
+        "n": 256,
+        "depth": 256,
+        "entropy_half_bits": 44,
+        "fast_sim_sec": 0.36385209998115897,
+        "fast_entropy_sec": 0.0038363998755812645,
+        "fast_total_sec": 0.36768849985674024,
+        "legacy_sim_sec": 0.7974351001903415,
+        "legacy_entropy_sec": 0.0023992001079022884,
+        "total_speedup_vs_legacy": 2.1753040973810096
+      },
+      {
+        "n": 512,
+        "depth": 256,
+        "entropy_half_bits": 41,
+        "fast_sim_sec": 0.5636263999622315,
+        "fast_entropy_sec": 0.017961100209504366,
+        "fast_total_sec": 0.5815875001717359,
+        "legacy_sim_sec": 2.1884906000923365,
+        "legacy_entropy_sec": 0.014026100048795342,
+        "total_speedup_vs_legacy": 3.787077094144484
+      },
+      {
+        "n": 1024,
+        "depth": 256,
+        "entropy_half_bits": 41,
+        "fast_sim_sec": 1.238736999919638,
+        "fast_entropy_sec": 0.020174800185486674,
+        "fast_total_sec": 1.2589118001051247,
+        "legacy_sim_sec": 13.629625499946997,
+        "legacy_entropy_sec": 0.01650510006584227,
+        "total_speedup_vs_legacy": 10.839624029954543
+      },
+      {
+        "n": 2048,
+        "depth": 256,
+        "entropy_half_bits": 42,
+        "fast_sim_sec": 2.777631999924779,
+        "fast_entropy_sec": 0.06190089997835457,
+        "fast_total_sec": 2.8395328999031335,
+        "legacy_sim_sec": null,
+        "legacy_entropy_sec": null,
+        "total_speedup_vs_legacy": null
+      },
+      {
+        "n": 4096,
+        "depth": 256,
+        "entropy_half_bits": 41,
+        "fast_sim_sec": 5.272154100006446,
+        "fast_entropy_sec": 0.1911561000160873,
+        "fast_total_sec": 5.4633102000225335,
+        "legacy_sim_sec": null,
+        "legacy_entropy_sec": null,
+        "total_speedup_vs_legacy": null
+      },
+      {
+        "n": 8192,
+        "depth": 256,
+        "entropy_half_bits": 44,
+        "fast_sim_sec": 11.973018900025636,
+        "fast_entropy_sec": 0.9061922000255436,
+        "fast_total_sec": 12.87921110005118,
+        "legacy_sim_sec": null,
+        "legacy_entropy_sec": null,
+        "total_speedup_vs_legacy": null
+      }
+    ]
+  },
+  "runtime_s": 96.11915850639343
+}
