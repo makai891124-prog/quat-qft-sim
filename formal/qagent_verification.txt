@@ -1,0 +1,15 @@
+﻿'QAgentVerify.so4_act_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAgentVerify.so4_scan_unit_norm_inductive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAgentVerify.so4_action_homomorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAgentVerify.so4_affine_apply_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAgentVerify.so4_affine_compose_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAgentVerify.so4_adjoint_inner_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAgentVerify.so4_grad_qL_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAgentVerify.so4_grad_qR_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAgentVerify.so4_sandwich_preserves_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAgentVerify.so4_dirac_double_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAgentVerify.matchgate_givens_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAgentVerify.abelian_u1_order_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAgentVerify.so4_nonabelian_order_witness' does not depend on any axioms
+'QAgentVerify.verified_archive_all_valid' does not depend on any axioms
+'QAgentVerify.verified_archive_monotonic' depends on axioms: [propext, Quot.sound]

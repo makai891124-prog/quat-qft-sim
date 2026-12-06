@@ -2,7 +2,7 @@
 
 **四元数矩阵量子场论：对应、折叠与经典涌现**（单机确定性浮点仿真，无外部噪声）
 
-📄 **Report (Chinese):** [`report/report.pdf`](report/report.pdf) · **Phase-II Monograph:** [`report/phase2_report.pdf`](report/phase2_report.pdf) · **Interactive 3D Topological Explorer:** [`results/topo3d_viewer.html`](results/topo3d_viewer.html) · TeX sources in [`report/`](report/)
+📄 **Report (Chinese):** [`report/report.pdf`](report/report.pdf) · **Phase-II Monograph:** [`report/phase2_report.pdf`](report/phase2_report.pdf) · **Phase-III Quantum-Coupled AI & Evolution Monograph:** [`report/phase3_report.pdf`](report/phase3_report.pdf) · **Interactive 3D Topological Explorer:** [`results/topo3d_viewer.html`](results/topo3d_viewer.html) · TeX sources in [`report/`](report/)
 
 This repository contains the code, raw data, figures and report for a reproducible numerical
 study of one idea: *rewrite standard quantum field theory in quaternion-matrix form
@@ -62,6 +62,39 @@ python -m unittest discover -s tests -v
 These new experiments are CPU-only and use the existing dependencies. Then, in
 `formal`, run `lean -DwarningAsError=true Fold.lean` (Lean 4.36.0); in `report`, run
 `tectonic -X compile froberg.tex`.
+
+## Phase-III: Local Quantum-Advantage Certification & Quantum-Coupled Strong AI Self-Evolution Engine (`v3.0.0`)
+
+📄 **Phase-III Monograph (Chinese):** [`report/phase3_report.pdf`](report/phase3_report.pdf) ·
+[TeX](report/phase3_report.tex) ·
+[Lean 4.36.0 Phase-III Proofs](formal/QAgentVerify.lean) ·
+[Axiom Audit Log](formal/qagent_verification.txt) ·
+[Core AI & Quantum Engine `qagent/`](qagent/)
+
+Phase-III bridges local quantum-advantage/utility verification directly into a **Quantum-Coupled Strong AI & Verifier-Gated Real-Time Self-Evolution Engine (`Q-EvoEngine`)**, fusing 2025–2026 frontier research (`Icosian SO(4)`, `CPTP-SSM`, `DeltaProduct`, `Doped Clifford Sampling`, `PADO-Pauli`, `Darwin Gödel Machine` / `AlphaEvolve` / `TTT-Discover`) with the author's full ecosystem (`quat-qec-sim`, `DAS-AGI`, `H2Q-Transformer`, `HyperSSM`) while eliminating all historical prototype pitfalls via zero-trust automated integrity audits:
+
+1. **Lean 4.36.0 Formal Certification (`formal/QAgentVerify.lean`, 0 `sorry`, 0 `native_decide`, `-DwarningAsError=true`)**:
+   15 pure-core kernel-checked theorems certifying exact $SO(4) \cong (S^3 \times S^3)/\mathbb{Z}_2$ unit-norm preservation across arbitrary horizon $T$, segmented parallel-scan associativity (`qcuda/qscan_kernels.cu`), exact analytical reverse-mode adjoint gradient identities ($\partial \mathcal{L}/\partial q_L, \partial \mathcal{L}/\partial q_R$), $SO(3)$ sandwich Bloch-scalar invariance, $4\pi$ Dirac spinor double cover, $Cl(2d)$ Matchgate Givens orthogonality, abelian $U(1)$ order-blindness vs non-abelian $SO(4)$ order separation, and inductive **zero-hallucination** + **monotonicity** theorems for `Q-EvoEngine`.
+2. **Upgraded Fused `sm_89` CUDA v2 Extension (`qcuda/qscan_kernels.cu`, `qcuda/qsv_kernels.cu`)**:
+   - Adds `quat_2q_rzz_fused`, `batched_quat_1q`, `batched_quat_rzz` (verified to `<= 1.1e-16` vs `QuatSV`) and 3-phase segmented parallel `so4_scan` (forward + exact analytical backward) + Taylor-stabilized `qexp` (passing `fp64` finite-difference `torch.autograd.gradcheck`, including `w=(0,0,0)`).
+   - **Q11A Speedup**: Fused `sm_89` `so4_scan` executes `B=32, K=16, T=4096` fwd+bwd in **`2.377 ms`** (**`882.1 M-quat/s`**, **`170.5×`** faster than PyTorch parallel scan; **`2,935.2×`** vs sequential at `T=256`).
+3. **Q10 Local Quantum-Advantage & Complexity Boundary Suite (`exp_q10_advantage.py`)**:
+   - **10A 2D Grid RCS**: Single-GPU `n=28 fp64` in `4.831 s` at **`526.4 GB/s`** (`78.3%` peak DRAM BW, `PT=2.0219`, `XEB=1.0219`, `norm_err=1.89e-15`); `n=30 fp32` (`2^30` states) in `17.618 s` (`XEB=1.1123`).
+   - **10B 2026 Doped Clifford Sampling (DCS)**: `n=16` exact matches `QuatSV` to `10^-18..10^-17` as $T$-doping ($N_T=0\to 24$) explodes Pauli terms `1 -> 612` and operator magic $M_2: 0.00 \to 7.18$ bits; `n=64` truncated (`w<=6`) exhibits sharp transition from `0.00%` ($N_T=0$) to `74.2%` relative discarded weight.
+   - **10C `[[5,1,3]]` QEC CPTP Channel**: Cross-checked vs `quat-qec-sim` (`Tr(PTM)` max diff `8.882e-16`, `TP_err <= 1.1e-15`), achieving **`16,523.58×`** coherent error suppression at $\epsilon=0.005$ rad.
+   - **10D 1,024-Qubit `SO(2048)` Isotropic Matchgate Lightcone**: Verified to `1.654e-14` vs `QuatSV` at `n=12`; 1,024Q quench `T=50` runs in **`74.2 ms`** (`orth_err=9.33e-15`) with linear Lieb–Robinson causal cone `{0:0, 5:6, 15:16, 30:30, 50:48}`.
+   - **10E MPS Wall & 10F `DiffPauliPropLayer`**: Maps `n=14` depth-12 entanglement wall ($S_{\text{mid}}=4.398$b, `6,800×` slowdown to reach $\chi=64$) and achieves **`4,269`** (`n=8`) to **`2,282`** (`n=16`) batched GPU fwd+bwd circuits/s (`kept_L2=1.0000`).
+4. **Q11 Parameter-Matched 6-Architecture $\mathsf{NC}^1$ / $SO(3)$ / Clifford+T Ablations (`exp_q11_ablation_nc1.py`, 3 seeds)**:
+   - Baselines are given **25%–80% more parameters** and all models pass full causal receptive-field & zero-dead-branch audits.
+   - **$A_5 \cong 2I/\{\pm 1\}$ (`T_train=32 -> 32× OOD T=1024`)**: `QuatSO4-QuantumAgent` (`53.2k` params) achieves **`100.0% ± 0.0%`** (and `QuatSU2-SSM` `41.7k` gets `99.05%`), whereas `RoPE-Transformer` (`1.71%`), `Diag-SSM` (`1.54%`), `Complex-U1-SSM` (`1.77%`), and `DeltaProduct-SSM` (`2.66%`) all collapse to chance (`1.67%`).
+   - **Continuous $SO(3) + 4\pi$ Dirac Spinor & Clifford+T (`T=512`, `16×` OOD)**: `QuatSU2`/`QuatSO4` hold **`100.0%`** $4\pi$ spinor sign accuracy (`29.5°–29.9°` vs `89°` random baselines) and **`0.9943–1.0000`** quantum state fidelity (vs `0.50–0.56` baselines).
+5. **Q12 Verifier-Gated Real-Time Self-Evolution (`exp_q12_evolution.py`)**:
+   - **12A Real-Time `[[5,1,3]]` QEC Coherent Drift**: Under identical interference loss across 4 non-stationary drift regimes, `Q-EvoEngine` suppresses logical infidelity **`41.7×`** (`2.22e-2 -> 5.32e-4`), preserves anchor retention **`+0.9829`** and $S^3$ norm (`6.92e-8`) with **`0.0%` violation rate** (`259.5 ms`), whereas unverified `Naive SGD` and `Unverified Lie-TTT` both suffer **`100.0%` violation rates**.
+   - **12B Autonomous 4-Qubit Magic W-State Circuit Discovery**: Exposes genuine **reward hacking** in unverified evolution (`57.1%` illegal archive commits, `all_best_verified=False`), while `Q-EvoEngine` maintains **`0.0%` illegal commits**, `100%` monotonicity, and breaks the 4-qubit separable-state ceiling (`27/64 = 0.4219`) to **`0.6347 ± 0.1029`** (vs matched Random Search `0.4498 ± 0.0093`).
+6. **Q13 Real 538 MB WikiText-103 Lossless UTF-8 Byte-Level LM Ablation (`exp_q13_wikitext_lm.py`)**:
+   - With the **fewest parameters (`846k`, `-15.1%` vs baselines)**, `QuatSO4-QuantumAgent` achieves the **#1 valid/test BPB (`2.1347 / 2.1749`)** vs `RoPE-Transformer` (`2.3247`), `DeltaProduct-SSM` (`2.2165`, `12.3×` slower & `3.55×` more VRAM), and `Diag-SSM` (`2.1874`), while keeping its active CPTP quantum channel strictly physical (`max_bloch_norm = 0.9984 <= 1.0`). `Hybrid-QuatSO4+Attn` (`861k` params) leads `T=512` inference throughput at **`1,222,643 tok/s`** (`test_BPB = 2.1847`).
+
+---
 
 ## Phase-II: Formal Verification, 3D/4D Topological Obstructions, Roofline CUDA & 127-Qubit Utility Dynamics
 
@@ -203,6 +236,15 @@ evolution inside the symmetric subspace.
 | `make_phase2_figs.py` | Generates Phase-II publication PDF figures (`fig_q2_supp.pdf`, `fig_q4_accel.pdf`, `fig_q7_topo3d.pdf`, `fig_q8_q9.pdf`). |
 | `formal/QuatPhysics.lean` | 16 pure-Lean-4.36.0 formal theorems (Euler 4-square, Hopf `U(1)`, Dirac `M_2(H)`, chiral Weyl obstruction, `Q_8`). |
 | `tests/test_phase2.py` | 13 Phase-II verification and static Lean audit tests (full suite: 33 tests across `tests/`). |
+| `qagent/` | Phase-III Quantum-Coupled Strong AI & Real-Time Self-Evolution package (`operators.py`, `models.py`, `quantum_advantage.py`, `evo_engine.py`). |
+| `qcuda/qscan_kernels.cu` | Fused `sm_89` segmented parallel `so4_scan` (forward + exact analytical backward) and Taylor-stabilized `qexp` CUDA kernels (`170.5×` speedup at `T=4096`). |
+| `formal/QAgentVerify.lean` | 15 pure-core Lean 4.36.0 formal theorems certifying `SO(4)` scan norm conservation, associativity, CUDA adjoints, `4π` double cover, Matchgate Givens, non-abelian separation, and verified archive evolution. |
+| `exp_q10_advantage.py` | Q10: 2D Grid RCS (`n=28..30`), 2026 Doped Clifford Sampling, `[[5,1,3]]` QEC CPTP, 1,024Q isotropic `SO(2048)` lightcone, Adaptive MPS wall, GPU `DiffPauliProp`. |
+| `exp_q11_ablation_nc1.py` | Q11: CUDA `so4_scan` speedup + 6-model parameter-matched 3-seed ablations on $A_5$ ($\mathsf{NC}^1$, `T=1024`), $SO(3)+4\pi$ spinor (`T=512`), and Clifford+T (`T=512`). |
+| `exp_q12_evolution.py` | Q12: 4-way real-time `[[5,1,3]]` QEC drift control + autonomous 4-qubit Magic W-state circuit discovery (verified vs unverified reward-hacking ablation). |
+| `exp_q13_wikitext_lm.py` | Q13: Real 538 MB WikiText-103 lossless UTF-8 byte-level LM ablation across 5 parameter-matched architectures (with automatic local fallback corpus). |
+| `make_phase3_figs.py` | Generates Phase-III publication PDF figures (`fig_p3_1..4.pdf`) into `results/fig/` and `report/fig/`. |
+| `tests/test_qagent.py` | 16 Phase-III verification, gradcheck, zero-trust audit, and Lean static check tests (full suite: **49 tests** across `tests/`). |
 | `results/` | All JSON data and logs used by the report (Q2 has per-shard logs `q2_log_s0..s3.txt`). |
 | `report/` | LaTeX sources, figures and the compiled `report.pdf`. |
 
@@ -214,7 +256,14 @@ and otherwise on CPU (slower); Q1 and `exp_q2_indep.py` are CPU-only.
 
 | Command | Time on the reference machine (RTX 4070 Ti SUPER) |
 |---|---|
-| `python -m unittest discover -s tests -v` | ~25 s (33 tests across Q1–Q9, Fröberg, CUDA, 3D topology & Lean static audit) |
+| `python -m unittest discover -s tests -v` | ~77 s (**49 tests** across Q1–Q13, Fröberg, CUDA v2, 3D topology, `qagent`, & Lean static audits) |
+| `cd formal && lean -DwarningAsError=true QAgentVerify.lean` | ~22 s (15 Phase-III formal theorems, 0 `sorry`, 0 `native_decide`) |
+| `python exp_q10_advantage.py` | 47 s GPU (2D RCS `n=28..30`, DCS, `[[5,1,3]]` QEC, 1024Q lightcone, MPS wall, `DiffPauliProp`) |
+| `python exp_q11_ablation_nc1.py` | ~680 s GPU (CUDA `so4_scan` bench + 6-model × 3-seed $A_5$ / $SO(3)+4\pi$ / Clifford+T ablations) |
+| `python exp_q12_evolution.py` | 28 s GPU (4-way real-time `[[5,1,3]]` QEC drift + 200-gen 4Q Magic W-state circuit discovery) |
+| `python exp_q13_wikitext_lm.py` | ~292 s GPU (5-model parameter-matched real WikiText-103 lossless UTF-8 byte-LM ablation) |
+| `python make_phase3_figs.py` | ~3 s (writes `results/fig/fig_p3_*.pdf` & copies to `report/fig/`) |
+| `cd report && tectonic -X compile phase3_report.tex` | ~10 s (builds `report/phase3_report.pdf`) |
 | `python exp_q1_dict.py` | 38 s (includes signed sourced Maxwell & chiral Weyl `SU(2)_L` checks) |
 | `python exp_q2_supplement.py` | ~380 s GPU (`N_τ × 24³` FHK scan + Quaternion APE string tension) |
 | `python exp_q4_accel.py` | 96 s GPU (`n = 28..30` exact RCS + `n = 8192` `FastTableau`) |

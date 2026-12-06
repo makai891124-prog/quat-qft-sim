@@ -1,0 +1,239 @@
+{
+  "hardware": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "corpus": "WikiText-103 (d:\\manhua\\data_wikitext103_full)",
+  "utf8_cjk_roundtrip_pass": true,
+  "T_train": 256,
+  "steps": 500,
+  "batch_size": 32,
+  "models": {
+    "RoPE-Transformer": {
+      "arch": "rope_transformer",
+      "d_model": 168,
+      "n_layers": 4,
+      "params": 997168,
+      "train_tokens": 4096000,
+      "train_s": 9.144507199991494,
+      "train_tok_per_s": 447919.1617896927,
+      "infer_T512_tok_per_s": 1077550.9128756975,
+      "peak_vram_mb": 483.48681640625,
+      "valid_bpb": 2.285090030597398,
+      "test_bpb": 2.324698903463153,
+      "train_curve": [
+        {
+          "step": 1,
+          "train_bpb": 8.276801970962753
+        },
+        {
+          "step": 100,
+          "train_bpb": 3.0295779285041937
+        },
+        {
+          "step": 250,
+          "train_bpb": 2.503302761696758
+        },
+        {
+          "step": 400,
+          "train_bpb": 2.3314399827416006
+        },
+        {
+          "step": 500,
+          "train_bpb": 2.294064541073444
+        }
+      ],
+      "audit": {
+        "receptive_field_t0_to_end_delta": 0.01980908215045929,
+        "full_receptive_field_pass": true,
+        "causal_leak_max": 0.0,
+        "strict_causality_pass": true,
+        "total_param_tensors": 53,
+        "dead_param_tensors": [],
+        "zero_dead_branches_pass": true
+      },
+      "cptp_stats": {}
+    },
+    "Diag-SSM": {
+      "arch": "diag_ssm",
+      "d_model": 168,
+      "n_layers": 4,
+      "params": 997168,
+      "train_tokens": 4096000,
+      "train_s": 17.217719400068745,
+      "train_tok_per_s": 237894.45656685787,
+      "infer_T512_tok_per_s": 1204348.119982782,
+      "peak_vram_mb": 673.068359375,
+      "valid_bpb": 2.148467726479984,
+      "test_bpb": 2.187385108701415,
+      "train_curve": [
+        {
+          "step": 1,
+          "train_bpb": 8.159412116928626
+        },
+        {
+          "step": 100,
+          "train_bpb": 2.8407402899262264
+        },
+        {
+          "step": 250,
+          "train_bpb": 2.321445898917312
+        },
+        {
+          "step": 400,
+          "train_bpb": 2.184210622834825
+        },
+        {
+          "step": 500,
+          "train_bpb": 2.1705170202078263
+        }
+      ],
+      "audit": {
+        "receptive_field_t0_to_end_delta": 4.76837158203125e-07,
+        "full_receptive_field_pass": true,
+        "causal_leak_max": 0.0,
+        "strict_causality_pass": true,
+        "total_param_tensors": 69,
+        "dead_param_tensors": [],
+        "zero_dead_branches_pass": true
+      },
+      "cptp_stats": {}
+    },
+    "DeltaProduct-SSM": {
+      "arch": "deltaproduct_ssm",
+      "d_model": 168,
+      "n_layers": 4,
+      "params": 912328,
+      "train_tokens": 4096000,
+      "train_s": 223.08533299993724,
+      "train_tok_per_s": 18360.68711877689,
+      "infer_T512_tok_per_s": 227162.09194346156,
+      "peak_vram_mb": 1924.3662109375,
+      "valid_bpb": 2.176602531718149,
+      "test_bpb": 2.2164968742865048,
+      "train_curve": [
+        {
+          "step": 1,
+          "train_bpb": 8.189181625862375
+        },
+        {
+          "step": 100,
+          "train_bpb": 2.844866153720425
+        },
+        {
+          "step": 250,
+          "train_bpb": 2.344665964540903
+        },
+        {
+          "step": 400,
+          "train_bpb": 2.223085925201156
+        },
+        {
+          "step": 500,
+          "train_bpb": 2.2002385459819847
+        }
+      ],
+      "audit": {
+        "receptive_field_t0_to_end_delta": 3.5762786865234375e-07,
+        "full_receptive_field_pass": true,
+        "causal_leak_max": 0.0,
+        "strict_causality_pass": true,
+        "total_param_tensors": 77,
+        "dead_param_tensors": [],
+        "zero_dead_branches_pass": true
+      },
+      "cptp_stats": {}
+    },
+    "QuatSO4-QuantumAgent": {
+      "arch": "quat_so4_agent",
+      "d_model": 144,
+      "n_layers": 4,
+      "params": 846294,
+      "train_tokens": 4096000,
+      "train_s": 18.08867849991657,
+      "train_tok_per_s": 226439.9801245233,
+      "infer_T512_tok_per_s": 995402.7018218602,
+      "peak_vram_mb": 542.18310546875,
+      "valid_bpb": 2.1347197945335776,
+      "test_bpb": 2.1748919879731012,
+      "train_curve": [
+        {
+          "step": 1,
+          "train_bpb": 8.2598486091713
+        },
+        {
+          "step": 100,
+          "train_bpb": 2.6657904223880817
+        },
+        {
+          "step": 250,
+          "train_bpb": 2.2841896412262033
+        },
+        {
+          "step": 400,
+          "train_bpb": 2.1893922881226704
+        },
+        {
+          "step": 500,
+          "train_bpb": 2.177998781468311
+        }
+      ],
+      "audit": {
+        "receptive_field_t0_to_end_delta": 0.07796311378479004,
+        "full_receptive_field_pass": true,
+        "causal_leak_max": 0.0,
+        "strict_causality_pass": true,
+        "total_param_tensors": 131,
+        "dead_param_tensors": [],
+        "zero_dead_branches_pass": true
+      },
+      "cptp_stats": {
+        "max_bloch_norm": 0.9984378814697266,
+        "max_scalar_leak": 8.003890172858519e-08
+      }
+    },
+    "Hybrid-QuatSO4+Attn": {
+      "arch": "hybrid_so4_attn",
+      "d_model": 152,
+      "n_layers": 4,
+      "params": 860796,
+      "train_tokens": 4096000,
+      "train_s": 12.342458399944007,
+      "train_tok_per_s": 331862.5728581416,
+      "infer_T512_tok_per_s": 1222642.7720822908,
+      "peak_vram_mb": 524.55810546875,
+      "valid_bpb": 2.1478220348155843,
+      "test_bpb": 2.1847341853192805,
+      "train_curve": [
+        {
+          "step": 1,
+          "train_bpb": 8.292003173507215
+        },
+        {
+          "step": 100,
+          "train_bpb": 2.6792202036286565
+        },
+        {
+          "step": 250,
+          "train_bpb": 2.298311996601803
+        },
+        {
+          "step": 400,
+          "train_bpb": 2.1993471599025627
+        },
+        {
+          "step": 500,
+          "train_bpb": 2.1750979500962084
+        }
+      ],
+      "audit": {
+        "receptive_field_t0_to_end_delta": 0.018790431320667267,
+        "full_receptive_field_pass": true,
+        "causal_leak_max": 0.0,
+        "strict_causality_pass": true,
+        "total_param_tensors": 87,
+        "dead_param_tensors": [],
+        "zero_dead_branches_pass": true
+      },
+      "cptp_stats": {}
+    }
+  },
+  "total_wall_s": 292.08417099993676
+}
