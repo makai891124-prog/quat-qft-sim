@@ -1,0 +1,32 @@
+{
+  "hf_user": "makai891124",
+  "timestamp_utc": "2026-12-07T04:32:49Z",
+  "repos": {
+    "makai891124/QuatSO4-General-125M": {
+      "url": "https://huggingface.co/makai891124/QuatSO4-General-125M",
+      "commit_url": "https://huggingface.co/makai891124/QuatSO4-General-125M/commit/33624604aa7bdfbec8bd28a7f8374fc3d45093a9",
+      "oid": "33624604aa7bdfbec8bd28a7f8374fc3d45093a9",
+      "roundtrip_verified": true,
+      "roundtrip_n_params": 124350588,
+      "roundtrip_cptp": {
+        "n_cptp_layers": 3,
+        "max_bloch_norm": 0.9446064829826355,
+        "max_scalar_leak": 2.539879950802515e-08
+      },
+      "roundtrip_sample": "A qubit is a small, isolated volume of light that is scattered throughout the universe. The qubits are composed mainly of stars, gas, and other particles, but they can also be composed of different types of atoms, molecules, and subatomic objects.\n\nA qubit has the properties of some kinds"
+    },
+    "makai891124/QuatSO4-QuantumAgent-125M": {
+      "url": "https://huggingface.co/makai891124/QuatSO4-QuantumAgent-125M",
+      "commit_url": "https://huggingface.co/makai891124/QuatSO4-QuantumAgent-125M/commit/6e22ddfa9456138c4a6394ecbc281765ad494b30",
+      "oid": "6e22ddfa9456138c4a6394ecbc281765ad494b30",
+      "roundtrip_verified": true,
+      "roundtrip_n_params": 124350588,
+      "roundtrip_cptp": {
+        "n_cptp_layers": 3,
+        "max_bloch_norm": 0.8129283785820007,
+        "max_scalar_leak": 1.9926005734305363e-08
+      },
+      "roundtrip_sample": "<|thought|>Use qsv_simulate with preset=ghz and n_qubits=4.\n<|tool_call|>{\"tool\":\"qsv_simulate\",\"args\":{\"n_qubits\":4,\"preset\":\"ghz\"}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"qsv_simulate\",\"n_qubits\":4,\"n_gates\":4,\"norm_err\":0.0,\"z_expectations\":[-0.0,-0.0,-0.0,-0.0],\"entanglement_entropy_bits\":1.0,\"top_probabilities\":{\"0000\":0.5,\"1111\":0.5},\"verified\":true}<|/tool_result|>\nExact simulation verified (norm_err=0.0): Z expectations = [-0.0, -0.0, -0.0, -0.0], entanglement entropy = 1.0 bits, top probabilities = {'0000': 0.5, '1111': 0.5}. <|verified|>"
+    }
+  }
+}

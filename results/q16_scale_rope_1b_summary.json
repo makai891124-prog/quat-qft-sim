@@ -1,0 +1,125 @@
+{
+  "run_name": "RoPE-Transformer-125M-1B",
+  "arch": "rope_baseline",
+  "n_params": 124275456,
+  "world_size": 2,
+  "seq_len": 1024,
+  "tokens_per_step": 262144,
+  "total_steps": 3815,
+  "tokens_trained": 1000079360,
+  "train_time_sec": 6838.1,
+  "avg_tok_per_sec": 146251.5,
+  "peak_vram_gb_rank0": 18.52,
+  "curve": [
+    {
+      "step": 400,
+      "tokens_seen": 104857600,
+      "elapsed_s": 582.3,
+      "wt103_valid_ppl": 102.751,
+      "wt103_valid_bpb": 1.53834,
+      "fineweb_valid_ppl": 89.589,
+      "zh_valid_ppl": 692.629,
+      "cptp_max_bloch_norm": 0.0,
+      "cptp_max_scalar_leak": 0.0
+    },
+    {
+      "step": 800,
+      "tokens_seen": 209715200,
+      "elapsed_s": 1336.5,
+      "wt103_valid_ppl": 49.874,
+      "wt103_valid_bpb": 1.2983,
+      "fineweb_valid_ppl": 48.704,
+      "zh_valid_ppl": 243.182,
+      "cptp_max_bloch_norm": 0.0,
+      "cptp_max_scalar_leak": 0.0
+    },
+    {
+      "step": 1200,
+      "tokens_seen": 314572800,
+      "elapsed_s": 1918.6,
+      "wt103_valid_ppl": 39.975,
+      "wt103_valid_bpb": 1.22483,
+      "fineweb_valid_ppl": 39.22,
+      "zh_valid_ppl": 152.095,
+      "cptp_max_bloch_norm": 0.0,
+      "cptp_max_scalar_leak": 0.0
+    },
+    {
+      "step": 1600,
+      "tokens_seen": 419430400,
+      "elapsed_s": 2683.0,
+      "wt103_valid_ppl": 34.52,
+      "wt103_valid_bpb": 1.17611,
+      "fineweb_valid_ppl": 34.873,
+      "zh_valid_ppl": 122.173,
+      "cptp_max_bloch_norm": 0.0,
+      "cptp_max_scalar_leak": 0.0
+    },
+    {
+      "step": 2000,
+      "tokens_seen": 524288000,
+      "elapsed_s": 3438.1,
+      "wt103_valid_ppl": 31.557,
+      "wt103_valid_bpb": 1.1463,
+      "fineweb_valid_ppl": 31.733,
+      "zh_valid_ppl": 104.72,
+      "cptp_max_bloch_norm": 0.0,
+      "cptp_max_scalar_leak": 0.0
+    },
+    {
+      "step": 2400,
+      "tokens_seen": 629145600,
+      "elapsed_s": 4020.0,
+      "wt103_valid_ppl": 29.087,
+      "wt103_valid_bpb": 1.11924,
+      "fineweb_valid_ppl": 29.738,
+      "zh_valid_ppl": 93.42,
+      "cptp_max_bloch_norm": 0.0,
+      "cptp_max_scalar_leak": 0.0
+    },
+    {
+      "step": 2800,
+      "tokens_seen": 734003200,
+      "elapsed_s": 4779.0,
+      "wt103_valid_ppl": 27.735,
+      "wt103_valid_bpb": 1.10343,
+      "fineweb_valid_ppl": 28.256,
+      "zh_valid_ppl": 86.927,
+      "cptp_max_bloch_norm": 0.0,
+      "cptp_max_scalar_leak": 0.0
+    },
+    {
+      "step": 3200,
+      "tokens_seen": 838860800,
+      "elapsed_s": 5534.9,
+      "wt103_valid_ppl": 26.537,
+      "wt103_valid_bpb": 1.08877,
+      "fineweb_valid_ppl": 27.238,
+      "zh_valid_ppl": 81.747,
+      "cptp_max_bloch_norm": 0.0,
+      "cptp_max_scalar_leak": 0.0
+    },
+    {
+      "step": 3600,
+      "tokens_seen": 943718400,
+      "elapsed_s": 6117.0,
+      "wt103_valid_ppl": 25.928,
+      "wt103_valid_bpb": 1.08105,
+      "fineweb_valid_ppl": 26.612,
+      "zh_valid_ppl": 79.01,
+      "cptp_max_bloch_norm": 0.0,
+      "cptp_max_scalar_leak": 0.0
+    },
+    {
+      "step": 3815,
+      "tokens_seen": 1000079360,
+      "elapsed_s": 6609.2,
+      "wt103_valid_ppl": 25.66,
+      "wt103_valid_bpb": 1.07761,
+      "fineweb_valid_ppl": 26.383,
+      "zh_valid_ppl": 78.152,
+      "cptp_max_bloch_norm": 0.0,
+      "cptp_max_scalar_leak": 0.0
+    }
+  ]
+}

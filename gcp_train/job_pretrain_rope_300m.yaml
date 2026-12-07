@@ -1,0 +1,20 @@
+scheduling:
+  timeout: 7200s
+  strategy: SPOT
+  restartJobOnWorkerRestart: true
+workerPoolSpecs:
+  - machineSpec:
+      machineType: a2-highgpu-2g
+      acceleratorType: NVIDIA_TESLA_A100
+      acceleratorCount: 2
+    replicaCount: 1
+    diskSpec:
+      bootDiskType: pd-ssd
+      bootDiskSizeGb: 150
+    containerSpec:
+      imageUri: asia-docker.pkg.dev/vertex-ai/training/pytorch-gpu.2-4.py310:latest
+      command:
+        - bash
+        - -c
+      args:
+        - "set -e; mkdir -p /tmp/work; cp /gcs/ai-studio-bucket-708017421858-us-west1/quat_so4_phase5/code/phase5_code.tar.gz /tmp/work/; tar -xzf /tmp/work/phase5_code.tar.gz -C /tmp/work; python3 /tmp/work/run_phase5_job.py --mode pretrain --arch rope_baseline --run-name RoPE-Transformer-125M-300M --target-tokens 300000000 --seq-len 1024 --micro-batch-size 16 --grad-accum 8 --peak-lr 6e-4 --min-lr 6e-5 --warmup-steps 100 --eval-every 200 --save-every 300"

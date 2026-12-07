@@ -1,0 +1,99 @@
+{
+  "finding": "Un-normalized SO(4) associative scan exhibits O(1/(1-lambda)) gradient amplification and O(1/sqrt(1-lambda^2)) state variance inflation at T=1024, L=12.",
+  "observed_on_vertex_a100_unnormalized": {
+    "QuatSO4-Hybrid-125M-300M_job_8424809738172104704": {
+      "step50_loss": 9.5576,
+      "step50_gnorm": 5.41,
+      "step100_loss": 7.885,
+      "step100_gnorm": 10.03,
+      "tok_per_sec_2xA100": 104200
+    },
+    "QuatSO4-Pure-125M-300M_job_5339843993423314944": {
+      "step50_loss": 9.9636,
+      "step50_gnorm": 44.61,
+      "tok_per_sec_1xA100": 45900
+    },
+    "RoPE-Transformer-125M-300M_job_5188280636271493120": {
+      "step50_loss": 8.3863,
+      "step50_gnorm": 0.79,
+      "step100_loss": 6.6309,
+      "step100_gnorm": 0.97,
+      "step150_loss": 5.9943,
+      "step150_gnorm": 0.46,
+      "tok_per_sec_2xA100": 177200
+    }
+  },
+  "local_rtx4070tisuper_micro_ablation_B4_T1024": {
+    "unnormalized_baseline": {
+      "dt_12steps_s": 1.96,
+      "gnorm_step0": 3035.96,
+      "gnorm_step5": 3532.82,
+      "gnorm_step11": 934.98,
+      "loss_step11": 9.767
+    },
+    "sqrt_1_minus_lam2_only": {
+      "dt_12steps_s": 1.61,
+      "gnorm_step0": 76.95,
+      "gnorm_step5": 65.22,
+      "gnorm_step11": 32.36,
+      "loss_step11": 7.172
+    },
+    "sqrt_1_minus_lam2_plus_fast_mg": {
+      "dt_12steps_s": 1.55,
+      "gnorm_step0": 76.87,
+      "gnorm_step5": 69.27,
+      "gnorm_step11": 32.86,
+      "loss_step11": 7.117
+    },
+    "zoh_lie_discretization_25steps_periodic_induction": {
+      "RoPE-125M": {
+        "dt_25steps_s": 2.72,
+        "gnorm_0_10_24": [
+          13.55,
+          0.57,
+          2.11
+        ],
+        "loss_0_10_24": [
+          10.364,
+          5.748,
+          5.204
+        ]
+      },
+      "Hybrid-125M-ZOH": {
+        "dt_25steps_s": 3.35,
+        "gnorm_0_10_24": [
+          10.01,
+          2.42,
+          0.81
+        ],
+        "loss_0_10_24": [
+          10.311,
+          0.999,
+          0.055
+        ]
+      },
+      "Pure-125M-ZOH": {
+        "dt_25steps_s": 3.52,
+        "gnorm_0_10_24": [
+          10.33,
+          1.71,
+          0.92
+        ],
+        "loss_0_10_24": [
+          10.317,
+          0.187,
+          0.053
+        ]
+      }
+    }
+  },
+  "verification": {
+    "matchgate_fast_vs_direct_max_abs_err": 1.431e-06,
+    "hybrid_cache_parity_max_abs_err": 4.5e-06,
+    "pure_cache_parity_max_abs_err": 5e-06,
+    "causal_leak_max_abs": 0.0,
+    "hybrid_cptp_max_bloch_norm": 0.816356,
+    "pure_cptp_max_bloch_norm": 0.816932,
+    "matchgate_isometry_max_err": 3.81e-06
+  }
+}

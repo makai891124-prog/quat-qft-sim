@@ -1,0 +1,41 @@
+{
+  "vocab_size": 32768,
+  "eos_token_id": 0,
+  "pad_token_id": 1,
+  "block_size": 8192,
+  "train_tokens": 1000005632,
+  "train_file": "train_tokens.u16",
+  "source_counts": {
+    "fineweb_edu": 579993600,
+    "cosmopedia": 179994624,
+    "chinese": 139993088,
+    "wikitext103_train": 59998208,
+    "python_code": 0,
+    "fineweb_edu_topup": 40026112
+  },
+  "wikitext103": {
+    "validation": {
+      "file": "wt103_valid.u16",
+      "tokens": 264257,
+      "bytes": 1148007
+    },
+    "test": {
+      "file": "wt103_test.u16",
+      "tokens": 302142,
+      "bytes": 1292013
+    }
+  },
+  "fineweb_valid_tokens": 1000000,
+  "zh_valid_tokens": 1000000,
+  "build_time_sec": 788.7,
+  "benchmarks": {
+    "hellaswag": 2000,
+    "arc_easy": 2376,
+    "arc_challenge": 1172,
+    "sciq": 1000,
+    "piqa": 1838,
+    "winogrande": 1267,
+    "mmlu_stem": 800,
+    "gsm8k_test": 1319
+  }
+}

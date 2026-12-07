@@ -1,0 +1,16 @@
+scheduling:
+  timeout: 3600s
+workerPoolSpecs:
+  - machineSpec:
+      machineType: n1-standard-16
+    replicaCount: 1
+    diskSpec:
+      bootDiskType: pd-ssd
+      bootDiskSizeGb: 150
+    containerSpec:
+      imageUri: us-docker.pkg.dev/vertex-ai/training/tf-cpu.2-17.py310:latest
+      command:
+        - bash
+        - -c
+      args:
+        - "set -e; mkdir -p /tmp/work; cp /gcs/ai-studio-bucket-708017421858-us-west1/quat_so4_phase5/code/phase5_code.tar.gz /tmp/work/; tar -xzf /tmp/work/phase5_code.tar.gz -C /tmp/work; python3 /tmp/work/run_phase5_job.py --mode prepare_data --target-tokens 1000000000"

@@ -1,0 +1,19 @@
+scheduling:
+  timeout: 600s
+  strategy: SPOT
+workerPoolSpecs:
+  - machineSpec:
+      machineType: a2-highgpu-1g
+      acceleratorType: NVIDIA_TESLA_A100
+      acceleratorCount: 1
+    replicaCount: 1
+    diskSpec:
+      bootDiskType: pd-ssd
+      bootDiskSizeGb: 100
+    containerSpec:
+      imageUri: us-docker.pkg.dev/vertex-ai/training/pytorch-gpu.2-4.py310:latest
+      command:
+        - bash
+        - -c
+      args:
+        - "set -e; mkdir -p /tmp/work; cp /gcs/ai-studio-bucket-708017421858-us-west1/quat_so4_phase5/code/phase5_probe.tar.gz /tmp/work/; tar -xzf /tmp/work/phase5_probe.tar.gz -C /tmp/work; python3 /tmp/work/probe_a100.py"

@@ -1,0 +1,173 @@
+{
+  "model_name": "QuatSO4-QuantumAgent-125M",
+  "arch_mode": "hybrid",
+  "n_params": 124350588,
+  "config": {
+    "hidden_size": 768,
+    "intermediate_size": 2304,
+    "num_hidden_layers": 12,
+    "attn_layers": [
+      3,
+      7,
+      11
+    ],
+    "cptp_layers": [
+      2,
+      6,
+      10
+    ],
+    "n_quat_channels": 192,
+    "vocab_size": 32768
+  },
+  "lm_eval": {
+    "wt103_valid": {
+      "seq_len": 1024,
+      "loss": 3.51748,
+      "ppl": 33.699,
+      "tokens": 264192,
+      "bpb": 1.16812
+    },
+    "wt103_test": {
+      "seq_len": 1024,
+      "loss": 3.48027,
+      "ppl": 32.468,
+      "tokens": 302080,
+      "bpb": 1.17417
+    },
+    "fineweb_valid": {
+      "seq_len": 1024,
+      "loss": 3.53507,
+      "ppl": 34.297,
+      "tokens": 999424
+    },
+    "zh_valid": {
+      "seq_len": 1024,
+      "loss": 5.25509,
+      "ppl": 191.538,
+      "tokens": 999424
+    }
+  },
+  "length_extrapolation_wt103_test": {
+    "1024": {
+      "seq_len": 1024,
+      "loss": 3.48027,
+      "ppl": 32.468,
+      "tokens": 302080,
+      "bpb": 1.17417
+    },
+    "2048": {
+      "seq_len": 2048,
+      "loss": 3.44936,
+      "ppl": 31.48,
+      "tokens": 301056,
+      "bpb": 1.16374
+    },
+    "4096": {
+      "seq_len": 4096,
+      "loss": 3.47418,
+      "ppl": 32.271,
+      "tokens": 299008,
+      "bpb": 1.17211
+    },
+    "8192": {
+      "seq_len": 8192,
+      "loss": 3.58793,
+      "ppl": 36.159,
+      "tokens": 294912,
+      "bpb": 1.21049
+    }
+  },
+  "zero_shot_benchmarks": {
+    "hellaswag": {
+      "n": 2000,
+      "acc": 0.3045,
+      "acc_norm": 0.335
+    },
+    "piqa": {
+      "n": 1838,
+      "acc": 0.5914,
+      "acc_norm": 0.5751
+    },
+    "arc_easy": {
+      "n": 2376,
+      "acc": 0.3876,
+      "acc_norm": 0.3767
+    },
+    "arc_challenge": {
+      "n": 1172,
+      "acc": 0.1877,
+      "acc_norm": 0.2253
+    },
+    "sciq": {
+      "n": 1000,
+      "acc": 0.36,
+      "acc_norm": 0.362
+    },
+    "winogrande": {
+      "n": 1267,
+      "acc": 0.5138,
+      "acc_norm": 0.5091
+    },
+    "mmlu_stem": {
+      "n": 800,
+      "acc": 0.2587,
+      "acc_norm": 0.2263
+    }
+  },
+  "zero_shot_macro_acc_norm": 0.3728,
+  "integrity_and_physicality": {
+    "causal_leak_max_abs": 0.0,
+    "cache_parity_max_abs_err": 1.45e-05,
+    "cptp": {
+      "n_cptp_layers": 3,
+      "max_bloch_norm": 0.9868609309196472,
+      "max_scalar_leak": 4.54642794522897e-08
+    },
+    "n_matchgate_mixers": 18,
+    "matchgate_isometry_max_err": 3.81e-06,
+    "all_passed": true
+  },
+  "long_context_scaling": [
+    {
+      "seq_len": 1024,
+      "prefill_ms": 48.41,
+      "prefill_tok_s": 21152.5,
+      "decode_tok_s": 21.6,
+      "cache_mb": 9.593,
+      "peak_vram_mb": 970.0
+    },
+    {
+      "seq_len": 2048,
+      "prefill_ms": 41.4,
+      "prefill_tok_s": 49473.0,
+      "decode_tok_s": 21.8,
+      "cache_mb": 18.593,
+      "peak_vram_mb": 1212.7
+    },
+    {
+      "seq_len": 4096,
+      "prefill_ms": 42.13,
+      "prefill_tok_s": 97229.8,
+      "decode_tok_s": 22.0,
+      "cache_mb": 36.593,
+      "peak_vram_mb": 1680.8
+    },
+    {
+      "seq_len": 8192,
+      "prefill_ms": 50.36,
+      "prefill_tok_s": 162671.9,
+      "decode_tok_s": 22.2,
+      "cache_mb": 72.593,
+      "peak_vram_mb": 2627.0
+    },
+    {
+      "seq_len": 16384,
+      "prefill_ms": 75.86,
+      "prefill_tok_s": 215975.5,
+      "decode_tok_s": 22.0,
+      "cache_mb": 144.593,
+      "peak_vram_mb": 4512.0
+    }
+  ],
+  "eval_time_sec": 90.9
+}

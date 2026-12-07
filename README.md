@@ -2,7 +2,7 @@
 
 **四元数矩阵量子场论：对应、折叠与经典涌现**（单机确定性浮点仿真，无外部噪声）
 
-📄 **Phase-IV Open-Source Quantum Agent Report (Chinese):** [`report/phase4_agent_report.pdf`](report/phase4_agent_report.pdf) · 🤗 **Hugging Face Weights & Runtime:** [`makai891124/QuatSO4-QuantumAgent-25M`](https://huggingface.co/makai891124/QuatSO4-QuantumAgent-25M) · **Phase-III Monograph:** [`report/phase3_report.pdf`](report/phase3_report.pdf) · **Phase-II Monograph:** [`report/phase2_report.pdf`](report/phase2_report.pdf) · **Volume I:** [`report/report.pdf`](report/report.pdf) · **Interactive 3D Topological Explorer:** [`results/topo3d_viewer.html`](results/topo3d_viewer.html) · TeX sources in [`report/`](report/)
+📄 **Phase-V GCP A100 Scale Report (Chinese):** [`report/phase5_gcp_scale_report.pdf`](report/phase5_gcp_scale_report.pdf) · 🤗 **HF 125M General:** [`makai891124/QuatSO4-General-125M`](https://huggingface.co/makai891124/QuatSO4-General-125M) · 🤗 **HF 125M QuantumAgent:** [`makai891124/QuatSO4-QuantumAgent-125M`](https://huggingface.co/makai891124/QuatSO4-QuantumAgent-125M) · 🤗 **HF 25M Agent:** [`makai891124/QuatSO4-QuantumAgent-25M`](https://huggingface.co/makai891124/QuatSO4-QuantumAgent-25M) · **Phase-IV Report:** [`report/phase4_agent_report.pdf`](report/phase4_agent_report.pdf) · **Phase-III Monograph:** [`report/phase3_report.pdf`](report/phase3_report.pdf) · **Phase-II Monograph:** [`report/phase2_report.pdf`](report/phase2_report.pdf) · **Volume I:** [`report/report.pdf`](report/report.pdf) · **Interactive 3D Topological Explorer:** [`results/topo3d_viewer.html`](results/topo3d_viewer.html) · TeX sources in [`report/`](report/)
 
 This repository contains the code, raw data, figures and report for a reproducible numerical
 study of one idea: *rewrite standard quantum field theory in quaternion-matrix form
@@ -62,6 +62,42 @@ python -m unittest discover -s tests -v
 These new experiments are CPU-only and use the existing dependencies. Then, in
 `formal`, run `lean -DwarningAsError=true Fold.lean` (Lean 4.36.0); in `report`, run
 `tectonic -X compile froberg.tex`.
+
+## Phase-V: `QuatSO4-125M` — Google Cloud Vertex AI A100 Scaling, ZOH Lie-Algebra Discretization & Dual 125M Open-Source Release (`v5.0.0-gcp-a100-scale`)
+
+🤗 **Hugging Face General Model (125M):** [makai891124/QuatSO4-General-125M](https://huggingface.co/makai891124/QuatSO4-General-125M) ·
+🤗 **Hugging Face Strong AI Agent (125M):** [makai891124/QuatSO4-QuantumAgent-125M](https://huggingface.co/makai891124/QuatSO4-QuantumAgent-125M) ·
+📄 **Phase-V Report (Chinese):** [`report/phase5_gcp_scale_report.pdf`](report/phase5_gcp_scale_report.pdf) ·
+[TeX](report/phase5_gcp_scale_report.tex) ·
+[DDP / SFT / Eval Suite `gcp_train/`](gcp_train/) ·
+[Master Pretrain JSON](results/q16_gcp_scale_pretrain.json) ·
+[Master SFT / Agent / Q-EvoEngine JSON](results/q17_general_and_agent_eval.json)
+
+Scaling **5× in parameters (`124.35M`)** and **10× in corpus (`1.00B` EN+ZH tokens)** on Google Cloud Vertex AI `NVIDIA A100-SXM4-40GB` clusters (zero preemptions across all 8 formal jobs), Phase V establishes strictly parameter-matched (`<0.08%` delta) architectural superiority over a modern `RoPE-Transformer-125M` baseline and releases **two** standalone open-source 125M models:
+
+```python
+from transformers import AutoModelForCausalLM, AutoTokenizer
+tok = AutoTokenizer.from_pretrained("makai891124/QuatSO4-General-125M", trust_remote_code=True)
+model = AutoModelForCausalLM.from_pretrained("makai891124/QuatSO4-General-125M", trust_remote_code=True)
+# Or launch the 7-tool verified QuantumAgent-125M CLI:
+# python hf_release/QuatSO4-QuantumAgent-125M/agent_cli_v5.py --model makai891124/QuatSO4-QuantumAgent-125M
+```
+
+1. **A100 `sm_80` Fused CUDA Kernel & Continuous-Time Lie-Algebra ZOH Breakthrough (`results/probe_a100_sm80.json`, `results/phase5_zoh_diagnosis.json`)**:
+   - Compiled `qcuda` natively for `sm_80`: at `[B=16, T=1024, K=192]`, fwd+bwd runs in **`0.838 ms`** (**`236.99×` faster** than PyTorch parallel scan `198.595 ms`, `fwd err 5.96e-7`, `bwd err 4.29e-6`).
+   - Diagnosed $O(1/(1-\lambda))$ gradient amplification at 12-layer $T=1024$ scale and introduced **Continuous-Time ZOH Lie-Algebra Discretization** ($\Delta_t=1-\lambda_t$, $q_{L/R,t}=\exp(\Delta_t \omega_{L/R,t})$, $\tilde{b}_t=\sqrt{1-\lambda_t^2}\,b_t$, multi-timescale bias `linspace(0.0, 3.8)`) + **Exact Tensor-Core Matchgate GEMM** (`F.linear(x, M^T)` when $B\cdot T>d$, `err=1.431e-6`), slashing grad norm by 1–2 orders of magnitude and accelerating A100 training throughput `+37%` to `+49%`.
+2. **Strictly Parameter-Matched 300.2M 3-Way Ablation & 1.00B 2-Way Flagship Pretraining (`results/q16_gcp_scale_pretrain.json`)**:
+   - Corpus transparency (`results/phase5_corpus_meta.json`, `1,000,005,632` tokens, `32,768` ByteLevel BPE): `62.00%` FineWeb-Edu (including `40.03M` top-up replacing gated Python code repos, `python_code: 0`), `18.00%` Cosmopedia, `14.00%` Chinese Wikipedia, `6.00%` WikiText-103 train.
+   - **1.00B Flagship (`QuatSO4-Hybrid-125M-1B`, `124.35M` vs `RoPE-Transformer-125M-1B`, `124.28M`, identical `1,000,079,360` tokens)**: sweeps **all 4 held-out LM splits** (`WT103_val 24.44 (1.0615 BPB)` vs `25.66`, `WT103_test 23.54` vs `24.72`, `FineWeb 25.39` vs `26.64`, `ZH 64.58` vs `66.14`), hits **`~1.19×` sample efficiency** (beats RoPE's 1.0B WT103 valid PPL at `838.9M` tokens — `161M` fewer tokens), achieves **`8.09×` better zero-shot 8× length extrapolation** at `T=8192` (**`27.96`** vs `226.31`), leads 7-task zero-shot macro `acc_norm` (**`38.69%`** vs `38.31%`, MMLU-STEM `+3.00 pp`), and cuts `16K` cache memory **`4.00×`** (`144.59 MB` vs `578.25 MB`).
+   - **Attention-Free Control (`QuatSO4-Pure-125M-300M`, `0` attention layers)**: monotonically *improves* from `1K -> 8K` (`51.34 -> 50.86 -> 50.49 -> 50.28`), holds **`0.04 MB` constant cache (`14,456×` smaller than RoPE)**, and scores the highest 300M 7-task macro `acc_norm` (`36.33%`).
+3. **Dual Stage-2 125M Models & Sequential 2-Tool Continual `Q-EvoEngine` (`results/q17_general_and_agent_eval.json`)**:
+   - **`QuatSO4-General-125M`**: `38.21%` 7-task macro `acc_norm` (MMLU-STEM raw `25.12%` / norm `23.13%`), `34.37` PPL at `8K`, `CPTP max_bloch_norm = 0.9939 <= 1.0`. Honest note: tool-free GSM8K-100 is `1.0%` and sampling (`temperature=0.7, top_p=0.9, repetition_penalty=1.15`) is recommended for open-ended chat.
+   - **`QuatSO4-QuantumAgent-125M` vs matched `RoPE-Transformer-125M-Agent`**: **`100.0%`** valid JSON / routing / exact args / exec-verified and **`99.52%` (`209/210`) grounded answer** on the 210-prompt 7-tool benchmark (beating RoPE-Agent `99.05%`, `208/210`), plus higher post-SFT macro `acc_norm` (`37.28%` vs `36.69%`), **`6.53×` better `8K` extrapolation** (`36.16` vs `236.29`), and `4.00×` smaller cache.
+   - **4-Way Sequential 2-Tool Continual Online `Q-EvoEngine` (`pauli_commutator_eval` $\to$ `bell_chsh_verify`, `0.311%` Lie adapter params)**: **`0/64` safety violations** (`drift +0.0581`), retaining **`70.8%` Stage-1 Tool-1** & **`60.7%` Core-7** grounded accuracy while acquiring **`95.8%` routing / `58.3%` grounded** on Stage-2 CHSH (honest trade-off: `0.0%` strict angle-key `exact_args` under the tight `+0.05` anchor ceiling), whereas `Full-Weight Online FT` (`48/48` violations, `drift +3.6799`) and `Unverified Lie-Group Online` (`40/48` violations) both collapse Tool-1 and Core-7 routing to **`0.0%`**.
+4. **Full Local Verification & Public HF Round-Trip**:
+   - `66/66` unit tests pass (`tests/test_phase5_scale.py` adds 9 Phase-V tests); both 125M packages independently verified on local RTX 4070 Ti SUPER (`results/q17_local_rtx4070_verify.json`) and via fresh public Hugging Face Hub downloads (`results/phase5_hf_publish_verify.json`).
+
+---
 
 ## Phase-IV: `QuatSO4-QuantumAgent-25M` — Standalone From-Scratch Quantum-Coupled AI Agent (`v4.0.0`, Hugging Face + GitHub)
 

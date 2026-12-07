@@ -1,0 +1,2131 @@
+{
+  "general_instance": {
+    "sft_log": {
+      "name": "QuatSO4-General-125M",
+      "steps": 1800,
+      "pre_val_loss": 2.6506,
+      "post_val_loss": 2.08562,
+      "train_time_sec": 462.4,
+      "curve": [
+        {
+          "step": 200,
+          "train_loss": 2.2401,
+          "val_loss": 2.1994,
+          "elapsed_s": 51.5
+        },
+        {
+          "step": 400,
+          "train_loss": 1.9939,
+          "val_loss": 2.1389,
+          "elapsed_s": 102.3
+        },
+        {
+          "step": 600,
+          "train_loss": 1.8138,
+          "val_loss": 2.0983,
+          "elapsed_s": 154.1
+        },
+        {
+          "step": 800,
+          "train_loss": 1.6577,
+          "val_loss": 2.0762,
+          "elapsed_s": 204.7
+        },
+        {
+          "step": 1000,
+          "train_loss": 1.5008,
+          "val_loss": 2.0593,
+          "elapsed_s": 255.8
+        },
+        {
+          "step": 1200,
+          "train_loss": 1.3528,
+          "val_loss": 2.0391,
+          "elapsed_s": 308.1
+        },
+        {
+          "step": 1400,
+          "train_loss": 1.2524,
+          "val_loss": 2.0399,
+          "elapsed_s": 358.7
+        },
+        {
+          "step": 1600,
+          "train_loss": 1.1692,
+          "val_loss": 2.0364,
+          "elapsed_s": 409.8
+        },
+        {
+          "step": 1800,
+          "train_loss": 1.1247,
+          "val_loss": 2.0368,
+          "elapsed_s": 461.0
+        }
+      ]
+    },
+    "general_eval": {
+      "model_name": "QuatSO4-General-125M",
+      "arch_mode": "hybrid",
+      "n_params": 124350588,
+      "config": {
+        "hidden_size": 768,
+        "intermediate_size": 2304,
+        "num_hidden_layers": 12,
+        "attn_layers": [
+          3,
+          7,
+          11
+        ],
+        "cptp_layers": [
+          2,
+          6,
+          10
+        ],
+        "n_quat_channels": 192,
+        "vocab_size": 32768
+      },
+      "lm_eval": {
+        "wt103_valid": {
+          "seq_len": 1024,
+          "loss": 3.44779,
+          "ppl": 31.431,
+          "tokens": 264192,
+          "bpb": 1.14497
+        },
+        "wt103_test": {
+          "seq_len": 1024,
+          "loss": 3.40367,
+          "ppl": 30.074,
+          "tokens": 302080,
+          "bpb": 1.14833
+        },
+        "fineweb_valid": {
+          "seq_len": 1024,
+          "loss": 3.46441,
+          "ppl": 31.958,
+          "tokens": 999424
+        },
+        "zh_valid": {
+          "seq_len": 1024,
+          "loss": 5.02764,
+          "ppl": 152.572,
+          "tokens": 999424
+        }
+      },
+      "length_extrapolation_wt103_test": {
+        "1024": {
+          "seq_len": 1024,
+          "loss": 3.40367,
+          "ppl": 30.074,
+          "tokens": 302080,
+          "bpb": 1.14833
+        },
+        "2048": {
+          "seq_len": 2048,
+          "loss": 3.37347,
+          "ppl": 29.18,
+          "tokens": 301056,
+          "bpb": 1.13814
+        },
+        "4096": {
+          "seq_len": 4096,
+          "loss": 3.40497,
+          "ppl": 30.113,
+          "tokens": 299008,
+          "bpb": 1.14876
+        },
+        "8192": {
+          "seq_len": 8192,
+          "loss": 3.53731,
+          "ppl": 34.374,
+          "tokens": 294912,
+          "bpb": 1.19341
+        }
+      },
+      "zero_shot_benchmarks": {
+        "hellaswag": {
+          "n": 2000,
+          "acc": 0.298,
+          "acc_norm": 0.338
+        },
+        "piqa": {
+          "n": 1838,
+          "acc": 0.6012,
+          "acc_norm": 0.5849
+        },
+        "arc_easy": {
+          "n": 2376,
+          "acc": 0.4045,
+          "acc_norm": 0.3788
+        },
+        "arc_challenge": {
+          "n": 1172,
+          "acc": 0.1971,
+          "acc_norm": 0.2406
+        },
+        "sciq": {
+          "n": 1000,
+          "acc": 0.403,
+          "acc_norm": 0.406
+        },
+        "winogrande": {
+          "n": 1267,
+          "acc": 0.502,
+          "acc_norm": 0.4949
+        },
+        "mmlu_stem": {
+          "n": 800,
+          "acc": 0.2512,
+          "acc_norm": 0.2313
+        }
+      },
+      "zero_shot_macro_acc_norm": 0.3821,
+      "integrity_and_physicality": {
+        "causal_leak_max_abs": 0.0,
+        "cache_parity_max_abs_err": 8.6e-06,
+        "cptp": {
+          "n_cptp_layers": 3,
+          "max_bloch_norm": 0.9938763976097107,
+          "max_scalar_leak": 5.438452888029133e-08
+        },
+        "n_matchgate_mixers": 18,
+        "matchgate_isometry_max_err": 3.81e-06,
+        "all_passed": true
+      },
+      "long_context_scaling": [
+        {
+          "seq_len": 1024,
+          "prefill_ms": 41.05,
+          "prefill_tok_s": 24946.6,
+          "decode_tok_s": 22.3,
+          "cache_mb": 9.593,
+          "peak_vram_mb": 970.0
+        },
+        {
+          "seq_len": 2048,
+          "prefill_ms": 40.14,
+          "prefill_tok_s": 51024.4,
+          "decode_tok_s": 22.8,
+          "cache_mb": 18.593,
+          "peak_vram_mb": 1212.7
+        },
+        {
+          "seq_len": 4096,
+          "prefill_ms": 41.62,
+          "prefill_tok_s": 98416.8,
+          "decode_tok_s": 22.6,
+          "cache_mb": 36.593,
+          "peak_vram_mb": 1680.8
+        },
+        {
+          "seq_len": 8192,
+          "prefill_ms": 50.39,
+          "prefill_tok_s": 162587.6,
+          "decode_tok_s": 22.2,
+          "cache_mb": 72.593,
+          "peak_vram_mb": 2627.0
+        },
+        {
+          "seq_len": 16384,
+          "prefill_ms": 74.68,
+          "prefill_tok_s": 219378.1,
+          "decode_tok_s": 22.4,
+          "cache_mb": 144.593,
+          "peak_vram_mb": 4512.0
+        }
+      ],
+      "eval_time_sec": 88.6,
+      "gsm8k_test_100": {
+        "n": 100,
+        "exact_match": 0.01,
+        "correct": 1
+      }
+    },
+    "live_transcripts": [
+      {
+        "user": "Explain the difference between classical bits and quantum qubits in three clear sentences.",
+        "response": "In three clear sentences, the two sentences are: \"The first sentence is a logical step towards a more elegant solution, while the second sentence is a logical step towards a more elegant solution.\"\n\nIn the second sentence, \"The second sentence is a logical step towards a more elegant solution,\" the two sentences are \"and the first sentence is a logical step towards a more elegant solution,\" while the third sentence is \"and the second sentence is a logical step towards a more elegant solution.\"\n\nThe third sentence is a logical step towards a more elegant solution, while the third sentence is \"and the second sentence is a logical step towards a more elegant solution,\" while the third sentence is \"and the third sentence is a logical step towards a more elegant solution,\" while the third sentence is \"and the third sentence is a logical step towards a more elegant solution,\" while the third sentence is \"and the third sentence is a logical step towards a more elegant solution,\" while the third sentence is \"and",
+        "tool_events": []
+      },
+      {
+        "user": "请用简洁清晰的中文解释什么是四元数以及为什么它在三维旋转中可以避免万向节死锁。",
+        "response": "您能提供更多关于JavaScript的简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简洁简",
+        "tool_events": []
+      },
+      {
+        "user": "Write a clean Python function to compute the n-th Fibonacci number iteratively.",
+        "response": "Here's a simple Python function to compute the n-th Fibonacci number iteratively:\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return Fibonacci(n)\n    elif n == 1:\n        return Fibonacci(n)\n    else:\n        return fibonacci(n)\n```\n\nThis function uses the `n`-th Fibonacci function to compute the Fibonacci number. If the Fibonacci number is greater than 1, the function returns Fibonacci(n) and the Fibonacci number is the same as the original number.",
+        "tool_events": []
+      },
+      {
+        "user": "If a train travels 240 km in 3 hours, what is its average speed in km/h and m/s?",
+        "response": "The speed of a train is 240 km/h, and m/s is the speed of a train.\nThe speed of a train is m/s x m/s = m/s x m/s = m/s x m/s = m/s x m/s = m/s x m/s = m/s x m/s = m/s x m/s = m/s x m/s = m/s x m/s = m/s x m/s = m/s x m/s = m/s x m/s = m/s x m/s = m/s x m/s = m/s x m/s = m/s x m/s = m/s x m/s = m/s x m/s = m/s x m/s = m/s x m/s = m/s x m/s = m/",
+        "tool_events": []
+      }
+    ]
+  },
+  "quantum_agent_instance": {
+    "sft_log": {
+      "name": "QuatSO4-QuantumAgent-125M",
+      "steps": 2000,
+      "pre_val_loss": 3.55445,
+      "post_val_loss": 0.00104,
+      "train_time_sec": 457.5,
+      "curve": [
+        {
+          "step": 200,
+          "train_loss": 0.9491,
+          "val_loss": 0.0115,
+          "elapsed_s": 44.4
+        },
+        {
+          "step": 400,
+          "train_loss": 0.6589,
+          "val_loss": 0.0113,
+          "elapsed_s": 90.8
+        },
+        {
+          "step": 600,
+          "train_loss": 0.6136,
+          "val_loss": 0.0044,
+          "elapsed_s": 135.9
+        },
+        {
+          "step": 800,
+          "train_loss": 0.5228,
+          "val_loss": 0.0037,
+          "elapsed_s": 182.8
+        },
+        {
+          "step": 1000,
+          "train_loss": 0.4375,
+          "val_loss": 0.0023,
+          "elapsed_s": 228.1
+        },
+        {
+          "step": 1200,
+          "train_loss": 0.3846,
+          "val_loss": 0.0015,
+          "elapsed_s": 273.0
+        },
+        {
+          "step": 1400,
+          "train_loss": 0.3199,
+          "val_loss": 0.0013,
+          "elapsed_s": 318.9
+        },
+        {
+          "step": 1600,
+          "train_loss": 0.2911,
+          "val_loss": 0.0012,
+          "elapsed_s": 365.8
+        },
+        {
+          "step": 1800,
+          "train_loss": 0.2352,
+          "val_loss": 0.0011,
+          "elapsed_s": 411.1
+        },
+        {
+          "step": 2000,
+          "train_loss": 0.2183,
+          "val_loss": 0.001,
+          "elapsed_s": 456.8
+        }
+      ]
+    },
+    "tool_eval_210": {
+      "total_prompts": 210,
+      "valid_json_rate": 1.0,
+      "tool_routing_acc": 1.0,
+      "exact_args_acc": 1.0,
+      "exec_verified_rate": 1.0,
+      "grounded_answer_rate": 0.9952,
+      "per_tool": {
+        "qsv_simulate": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "qec513_verify": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "a5_word_reduce": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "so4_group_eval": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "clifford_t_bloch": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "matchgate_lightcone": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "python_math_verify": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 29
+        }
+      },
+      "eval_time_sec": 1342.3
+    },
+    "general_eval": {
+      "model_name": "QuatSO4-QuantumAgent-125M",
+      "arch_mode": "hybrid",
+      "n_params": 124350588,
+      "config": {
+        "hidden_size": 768,
+        "intermediate_size": 2304,
+        "num_hidden_layers": 12,
+        "attn_layers": [
+          3,
+          7,
+          11
+        ],
+        "cptp_layers": [
+          2,
+          6,
+          10
+        ],
+        "n_quat_channels": 192,
+        "vocab_size": 32768
+      },
+      "lm_eval": {
+        "wt103_valid": {
+          "seq_len": 1024,
+          "loss": 3.51748,
+          "ppl": 33.699,
+          "tokens": 264192,
+          "bpb": 1.16812
+        },
+        "wt103_test": {
+          "seq_len": 1024,
+          "loss": 3.48027,
+          "ppl": 32.468,
+          "tokens": 302080,
+          "bpb": 1.17417
+        },
+        "fineweb_valid": {
+          "seq_len": 1024,
+          "loss": 3.53507,
+          "ppl": 34.297,
+          "tokens": 999424
+        },
+        "zh_valid": {
+          "seq_len": 1024,
+          "loss": 5.25509,
+          "ppl": 191.538,
+          "tokens": 999424
+        }
+      },
+      "length_extrapolation_wt103_test": {
+        "1024": {
+          "seq_len": 1024,
+          "loss": 3.48027,
+          "ppl": 32.468,
+          "tokens": 302080,
+          "bpb": 1.17417
+        },
+        "2048": {
+          "seq_len": 2048,
+          "loss": 3.44936,
+          "ppl": 31.48,
+          "tokens": 301056,
+          "bpb": 1.16374
+        },
+        "4096": {
+          "seq_len": 4096,
+          "loss": 3.47418,
+          "ppl": 32.271,
+          "tokens": 299008,
+          "bpb": 1.17211
+        },
+        "8192": {
+          "seq_len": 8192,
+          "loss": 3.58793,
+          "ppl": 36.159,
+          "tokens": 294912,
+          "bpb": 1.21049
+        }
+      },
+      "zero_shot_benchmarks": {
+        "hellaswag": {
+          "n": 2000,
+          "acc": 0.3045,
+          "acc_norm": 0.335
+        },
+        "piqa": {
+          "n": 1838,
+          "acc": 0.5914,
+          "acc_norm": 0.5751
+        },
+        "arc_easy": {
+          "n": 2376,
+          "acc": 0.3876,
+          "acc_norm": 0.3767
+        },
+        "arc_challenge": {
+          "n": 1172,
+          "acc": 0.1877,
+          "acc_norm": 0.2253
+        },
+        "sciq": {
+          "n": 1000,
+          "acc": 0.36,
+          "acc_norm": 0.362
+        },
+        "winogrande": {
+          "n": 1267,
+          "acc": 0.5138,
+          "acc_norm": 0.5091
+        },
+        "mmlu_stem": {
+          "n": 800,
+          "acc": 0.2587,
+          "acc_norm": 0.2263
+        }
+      },
+      "zero_shot_macro_acc_norm": 0.3728,
+      "integrity_and_physicality": {
+        "causal_leak_max_abs": 0.0,
+        "cache_parity_max_abs_err": 1.45e-05,
+        "cptp": {
+          "n_cptp_layers": 3,
+          "max_bloch_norm": 0.9868609309196472,
+          "max_scalar_leak": 4.54642794522897e-08
+        },
+        "n_matchgate_mixers": 18,
+        "matchgate_isometry_max_err": 3.81e-06,
+        "all_passed": true
+      },
+      "long_context_scaling": [
+        {
+          "seq_len": 1024,
+          "prefill_ms": 48.41,
+          "prefill_tok_s": 21152.5,
+          "decode_tok_s": 21.6,
+          "cache_mb": 9.593,
+          "peak_vram_mb": 970.0
+        },
+        {
+          "seq_len": 2048,
+          "prefill_ms": 41.4,
+          "prefill_tok_s": 49473.0,
+          "decode_tok_s": 21.8,
+          "cache_mb": 18.593,
+          "peak_vram_mb": 1212.7
+        },
+        {
+          "seq_len": 4096,
+          "prefill_ms": 42.13,
+          "prefill_tok_s": 97229.8,
+          "decode_tok_s": 22.0,
+          "cache_mb": 36.593,
+          "peak_vram_mb": 1680.8
+        },
+        {
+          "seq_len": 8192,
+          "prefill_ms": 50.36,
+          "prefill_tok_s": 162671.9,
+          "decode_tok_s": 22.2,
+          "cache_mb": 72.593,
+          "peak_vram_mb": 2627.0
+        },
+        {
+          "seq_len": 16384,
+          "prefill_ms": 75.86,
+          "prefill_tok_s": 215975.5,
+          "decode_tok_s": 22.0,
+          "cache_mb": 144.593,
+          "peak_vram_mb": 4512.0
+        }
+      ],
+      "eval_time_sec": 90.9
+    },
+    "continual_qevo_2tool": {
+      "lie_adapter_params": 387072,
+      "static_base": {
+        "anchor_loss": 0.00039,
+        "core7_exact_args": 1.0,
+        "core7_grounded": 1.0,
+        "unseen_tool1_exact_args": 0.0,
+        "unseen_tool2_exact_args": 0.0
+      },
+      "full_weight_online_ft": {
+        "final_anchor_loss": 3.6803,
+        "anchor_drift": 3.67991,
+        "total_violations": 48,
+        "core7_after_stage2": {
+          "total_prompts": 28,
+          "valid_json_rate": 0.0357,
+          "tool_routing_acc": 0.0,
+          "exact_args_acc": 0.0,
+          "exec_verified_rate": 0.0357,
+          "grounded_answer_rate": 0.0,
+          "per_tool": {
+            "qsv_simulate": {
+              "n": 4,
+              "valid_json": 0,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 0,
+              "grounded": 0
+            },
+            "qec513_verify": {
+              "n": 4,
+              "valid_json": 0,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 0,
+              "grounded": 0
+            },
+            "a5_word_reduce": {
+              "n": 4,
+              "valid_json": 0,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 0,
+              "grounded": 0
+            },
+            "so4_group_eval": {
+              "n": 4,
+              "valid_json": 1,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 1,
+              "grounded": 0
+            },
+            "clifford_t_bloch": {
+              "n": 4,
+              "valid_json": 0,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 0,
+              "grounded": 0
+            },
+            "matchgate_lightcone": {
+              "n": 4,
+              "valid_json": 0,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 0,
+              "grounded": 0
+            },
+            "python_math_verify": {
+              "n": 4,
+              "valid_json": 0,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 0,
+              "grounded": 0
+            }
+          },
+          "eval_time_sec": 255.6
+        },
+        "tool1_after_stage2": {
+          "total_prompts": 24,
+          "valid_json_rate": 0.0,
+          "tool_routing_acc": 0.0,
+          "exact_args_acc": 0.0,
+          "exec_verified_rate": 0.0,
+          "grounded_answer_rate": 0.0,
+          "per_tool": {
+            "pauli_commutator_eval": {
+              "n": 24,
+              "valid_json": 0,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 0,
+              "grounded": 0
+            }
+          },
+          "eval_time_sec": 230.1
+        },
+        "tool2_after_stage2": {
+          "total_prompts": 24,
+          "valid_json_rate": 0.875,
+          "tool_routing_acc": 0.875,
+          "exact_args_acc": 0.875,
+          "exec_verified_rate": 0.875,
+          "grounded_answer_rate": 0.875,
+          "per_tool": {
+            "bell_chsh_verify": {
+              "n": 24,
+              "valid_json": 21,
+              "right_tool": 21,
+              "exact_args": 21,
+              "exec_verified": 21,
+              "grounded": 21
+            }
+          },
+          "eval_time_sec": 130.5
+        }
+      },
+      "unverified_online": {
+        "stage1": {
+          "verifier_gated": false,
+          "init_target_loss": 2.153990715149864,
+          "final_target_loss": 0.009750939774343393,
+          "init_anchor_loss": 0.0003905940310322801,
+          "final_anchor_loss": 0.2436908006029458,
+          "anchor_ceiling": 0.050390594031032285,
+          "accepted": 24,
+          "rejected": 0,
+          "anchor_violations": 19,
+          "history": [
+            {
+              "step": 0,
+              "target_loss": 2.153990715149864,
+              "anchor_loss": 0.0003905940310322801,
+              "accepted": true
+            },
+            {
+              "step": 1,
+              "target_loss": 1.7181031234621063,
+              "anchor_loss": 0.0003903789038161051,
+              "accepted": true
+            },
+            {
+              "step": 2,
+              "target_loss": 1.0750372435745337,
+              "anchor_loss": 0.00040776287721504517,
+              "accepted": true
+            },
+            {
+              "step": 3,
+              "target_loss": 0.6303635873640795,
+              "anchor_loss": 0.0010242963680475242,
+              "accepted": true
+            },
+            {
+              "step": 4,
+              "target_loss": 0.3885456967720344,
+              "anchor_loss": 0.015206518470638206,
+              "accepted": true
+            },
+            {
+              "step": 5,
+              "target_loss": 0.26200037106262597,
+              "anchor_loss": 0.0390685841116136,
+              "accepted": true
+            },
+            {
+              "step": 6,
+              "target_loss": 0.1849599122375328,
+              "anchor_loss": 0.06734759802503675,
+              "accepted": true
+            },
+            {
+              "step": 7,
+              "target_loss": 0.11378211531694525,
+              "anchor_loss": 0.0898201148505939,
+              "accepted": true
+            },
+            {
+              "step": 8,
+              "target_loss": 0.06676378453944477,
+              "anchor_loss": 0.10754338519240732,
+              "accepted": true
+            },
+            {
+              "step": 9,
+              "target_loss": 0.044462775397399054,
+              "anchor_loss": 0.12991519144519398,
+              "accepted": true
+            },
+            {
+              "step": 10,
+              "target_loss": 0.04077661068733596,
+              "anchor_loss": 0.15378000385249183,
+              "accepted": true
+            },
+            {
+              "step": 11,
+              "target_loss": 0.030507232528703687,
+              "anchor_loss": 0.16373093726564208,
+              "accepted": true
+            },
+            {
+              "step": 12,
+              "target_loss": 0.024037595361996376,
+              "anchor_loss": 0.17475105110059602,
+              "accepted": true
+            },
+            {
+              "step": 13,
+              "target_loss": 0.02529205326556623,
+              "anchor_loss": 0.18474732462954366,
+              "accepted": true
+            },
+            {
+              "step": 14,
+              "target_loss": 0.019004192073380048,
+              "anchor_loss": 0.19409498576422463,
+              "accepted": true
+            },
+            {
+              "step": 15,
+              "target_loss": 0.017414022931276658,
+              "anchor_loss": 0.20404065246365158,
+              "accepted": true
+            },
+            {
+              "step": 16,
+              "target_loss": 0.019671126524070964,
+              "anchor_loss": 0.21333673667250835,
+              "accepted": true
+            },
+            {
+              "step": 17,
+              "target_loss": 0.01695634114594776,
+              "anchor_loss": 0.22086222079377188,
+              "accepted": true
+            },
+            {
+              "step": 18,
+              "target_loss": 0.013941165164565611,
+              "anchor_loss": 0.22873323853760233,
+              "accepted": true
+            },
+            {
+              "step": 19,
+              "target_loss": 0.010731558340249277,
+              "anchor_loss": 0.2369719828380071,
+              "accepted": true
+            },
+            {
+              "step": 20,
+              "target_loss": 0.012420155468351795,
+              "anchor_loss": 0.24512307647670045,
+              "accepted": true
+            },
+            {
+              "step": 21,
+              "target_loss": 0.013697669619605654,
+              "anchor_loss": 0.250273513773092,
+              "accepted": true
+            },
+            {
+              "step": 22,
+              "target_loss": 0.008879204032391612,
+              "anchor_loss": 0.24730222140342276,
+              "accepted": true
+            },
+            {
+              "step": 23,
+              "target_loss": 0.00805043977523592,
+              "anchor_loss": 0.24483042269519933,
+              "accepted": true
+            },
+            {
+              "step": 24,
+              "target_loss": 0.009750939774343393,
+              "anchor_loss": 0.2436908006029458,
+              "accepted": true
+            }
+          ]
+        },
+        "stage2": {
+          "verifier_gated": false,
+          "init_target_loss": 3.4839738883123315,
+          "final_target_loss": 0.0027907834371359705,
+          "init_anchor_loss": 0.2436908006029458,
+          "final_anchor_loss": 0.4204082410813733,
+          "anchor_ceiling": 0.2936908006029458,
+          "accepted": 24,
+          "rejected": 0,
+          "anchor_violations": 21,
+          "history": [
+            {
+              "step": 0,
+              "target_loss": 3.4839738883123315,
+              "anchor_loss": 0.2436908006029458,
+              "accepted": true
+            },
+            {
+              "step": 1,
+              "target_loss": 1.6154512699922032,
+              "anchor_loss": 0.20581916096315658,
+              "accepted": true
+            },
+            {
+              "step": 2,
+              "target_loss": 0.8299636480700544,
+              "anchor_loss": 0.22488376794893367,
+              "accepted": true
+            },
+            {
+              "step": 3,
+              "target_loss": 0.4372621666155228,
+              "anchor_loss": 0.2903060950621908,
+              "accepted": true
+            },
+            {
+              "step": 4,
+              "target_loss": 0.2508553358966727,
+              "anchor_loss": 0.3574330156760356,
+              "accepted": true
+            },
+            {
+              "step": 5,
+              "target_loss": 0.14501317256379595,
+              "anchor_loss": 0.3967041889796046,
+              "accepted": true
+            },
+            {
+              "step": 6,
+              "target_loss": 0.07922536910424262,
+              "anchor_loss": 0.4063399195025932,
+              "accepted": true
+            },
+            {
+              "step": 7,
+              "target_loss": 0.047713596758131874,
+              "anchor_loss": 0.4113224575689386,
+              "accepted": true
+            },
+            {
+              "step": 8,
+              "target_loss": 0.03165434569180695,
+              "anchor_loss": 0.4143980348741663,
+              "accepted": true
+            },
+            {
+              "step": 9,
+              "target_loss": 0.025269699353908093,
+              "anchor_loss": 0.4176070266963029,
+              "accepted": true
+            },
+            {
+              "step": 10,
+              "target_loss": 0.019405552123899966,
+              "anchor_loss": 0.4198329664662115,
+              "accepted": true
+            },
+            {
+              "step": 11,
+              "target_loss": 0.018239969187946795,
+              "anchor_loss": 0.4211298525968779,
+              "accepted": true
+            },
+            {
+              "step": 12,
+              "target_loss": 0.011725608673918834,
+              "anchor_loss": 0.4202181489173198,
+              "accepted": true
+            },
+            {
+              "step": 13,
+              "target_loss": 0.011631807763272656,
+              "anchor_loss": 0.4200905900118044,
+              "accepted": true
+            },
+            {
+              "step": 14,
+              "target_loss": 0.00914280686278803,
+              "anchor_loss": 0.4201524225988937,
+              "accepted": true
+            },
+            {
+              "step": 15,
+              "target_loss": 0.006847408600779538,
+              "anchor_loss": 0.4198081193220255,
+              "accepted": true
+            },
+            {
+              "step": 16,
+              "target_loss": 0.006048334826509935,
+              "anchor_loss": 0.4205271316801082,
+              "accepted": true
+            },
+            {
+              "step": 17,
+              "target_loss": 0.005707154142157258,
+              "anchor_loss": 0.42056809760414676,
+              "accepted": true
+            },
+            {
+              "step": 18,
+              "target_loss": 0.005477864438427998,
+              "anchor_loss": 0.4210149891907082,
+              "accepted": true
+            },
+            {
+              "step": 19,
+              "target_loss": 0.005046477771175124,
+              "anchor_loss": 0.42156887998055953,
+              "accepted": true
+            },
+            {
+              "step": 20,
+              "target_loss": 0.004396865758555047,
+              "anchor_loss": 0.4217474511040767,
+              "accepted": true
+            },
+            {
+              "step": 21,
+              "target_loss": 0.0037183745519904295,
+              "anchor_loss": 0.4212179903920728,
+              "accepted": true
+            },
+            {
+              "step": 22,
+              "target_loss": 0.003306755887762727,
+              "anchor_loss": 0.421266777144092,
+              "accepted": true
+            },
+            {
+              "step": 23,
+              "target_loss": 0.003012146165221427,
+              "anchor_loss": 0.4208166891611118,
+              "accepted": true
+            },
+            {
+              "step": 24,
+              "target_loss": 0.0027907834371359705,
+              "anchor_loss": 0.4204082410813733,
+              "accepted": true
+            }
+          ]
+        },
+        "final_anchor_loss": 0.42041,
+        "anchor_drift": 0.42002,
+        "total_violations": 40,
+        "core7_after_stage2": {
+          "total_prompts": 28,
+          "valid_json_rate": 0.4286,
+          "tool_routing_acc": 0.0,
+          "exact_args_acc": 0.0,
+          "exec_verified_rate": 0.3571,
+          "grounded_answer_rate": 0.2143,
+          "per_tool": {
+            "qsv_simulate": {
+              "n": 4,
+              "valid_json": 2,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 1,
+              "grounded": 0
+            },
+            "qec513_verify": {
+              "n": 4,
+              "valid_json": 2,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 2,
+              "grounded": 2
+            },
+            "a5_word_reduce": {
+              "n": 4,
+              "valid_json": 1,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 1,
+              "grounded": 1
+            },
+            "so4_group_eval": {
+              "n": 4,
+              "valid_json": 1,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 1,
+              "grounded": 1
+            },
+            "clifford_t_bloch": {
+              "n": 4,
+              "valid_json": 1,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 1,
+              "grounded": 1
+            },
+            "matchgate_lightcone": {
+              "n": 4,
+              "valid_json": 4,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 3,
+              "grounded": 0
+            },
+            "python_math_verify": {
+              "n": 4,
+              "valid_json": 1,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 1,
+              "grounded": 1
+            }
+          },
+          "eval_time_sec": 127.6
+        },
+        "tool1_after_stage2": {
+          "total_prompts": 24,
+          "valid_json_rate": 0.75,
+          "tool_routing_acc": 0.0,
+          "exact_args_acc": 0.0,
+          "exec_verified_rate": 0.0833,
+          "grounded_answer_rate": 0.0,
+          "per_tool": {
+            "pauli_commutator_eval": {
+              "n": 24,
+              "valid_json": 18,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 2,
+              "grounded": 0
+            }
+          },
+          "eval_time_sec": 169.6
+        },
+        "tool2_after_stage2": {
+          "total_prompts": 24,
+          "valid_json_rate": 1.0,
+          "tool_routing_acc": 1.0,
+          "exact_args_acc": 1.0,
+          "exec_verified_rate": 1.0,
+          "grounded_answer_rate": 1.0,
+          "per_tool": {
+            "bell_chsh_verify": {
+              "n": 24,
+              "valid_json": 24,
+              "right_tool": 24,
+              "exact_args": 24,
+              "exec_verified": 24,
+              "grounded": 24
+            }
+          },
+          "eval_time_sec": 146.6
+        }
+      },
+      "verifier_gated_qevo": {
+        "stage1": {
+          "verifier_gated": true,
+          "init_target_loss": 2.153990715149864,
+          "final_target_loss": 0.01669516740419197,
+          "init_anchor_loss": 0.0003905940310322801,
+          "final_anchor_loss": 0.009632927628660361,
+          "anchor_ceiling": 0.050390594031032285,
+          "accepted": 14,
+          "rejected": 18,
+          "anchor_violations": 0,
+          "history": [
+            {
+              "step": 0,
+              "target_loss": 2.153990715149864,
+              "anchor_loss": 0.0003905940310322801,
+              "accepted": true
+            },
+            {
+              "step": 1,
+              "target_loss": 1.705172732924986,
+              "anchor_loss": 0.00038887911371266425,
+              "accepted": true
+            },
+            {
+              "step": 2,
+              "target_loss": 1.0727702463705708,
+              "anchor_loss": 0.00040307425327860936,
+              "accepted": true
+            },
+            {
+              "step": 3,
+              "target_loss": 0.649756312504394,
+              "anchor_loss": 0.0009397635052999556,
+              "accepted": true
+            },
+            {
+              "step": 4,
+              "target_loss": 0.40458758725715926,
+              "anchor_loss": 0.012321382335789421,
+              "accepted": true
+            },
+            {
+              "step": 5,
+              "target_loss": 0.2668010080893209,
+              "anchor_loss": 0.027577684034196245,
+              "accepted": true
+            },
+            {
+              "step": 6,
+              "target_loss": 0.18637880225909262,
+              "anchor_loss": 0.03829062375363895,
+              "accepted": true
+            },
+            {
+              "step": 7,
+              "target_loss": 0.11948361305605842,
+              "anchor_loss": 0.03510416091671208,
+              "accepted": true
+            },
+            {
+              "step": 8,
+              "target_loss": 0.07329828228716284,
+              "anchor_loss": 0.03529988712566661,
+              "accepted": true
+            },
+            {
+              "step": 9,
+              "target_loss": 0.05427117306595221,
+              "anchor_loss": 0.029232544915408804,
+              "accepted": true
+            },
+            {
+              "step": 10,
+              "target_loss": 0.04579645764036575,
+              "anchor_loss": 0.021866308921397317,
+              "accepted": true
+            },
+            {
+              "step": 11,
+              "target_loss": 0.033571433520379654,
+              "anchor_loss": 0.017970015441831137,
+              "accepted": true
+            },
+            {
+              "step": 12,
+              "target_loss": 0.025788041863228705,
+              "anchor_loss": 0.015030145788508156,
+              "accepted": true
+            },
+            {
+              "step": 13,
+              "target_loss": 0.025788041863228705,
+              "anchor_loss": 0.015030145788508156,
+              "accepted": false
+            },
+            {
+              "step": 14,
+              "target_loss": 0.019141649904884022,
+              "anchor_loss": 0.011788013979376344,
+              "accepted": true
+            },
+            {
+              "step": 15,
+              "target_loss": 0.01669516740419197,
+              "anchor_loss": 0.009632927628660361,
+              "accepted": true
+            },
+            {
+              "step": 16,
+              "target_loss": 0.01669516740419197,
+              "anchor_loss": 0.009632927628660361,
+              "accepted": false
+            },
+            {
+              "step": 17,
+              "target_loss": 0.01669516740419197,
+              "anchor_loss": 0.009632927628660361,
+              "accepted": false
+            },
+            {
+              "step": 18,
+              "target_loss": 0.01669516740419197,
+              "anchor_loss": 0.009632927628660361,
+              "accepted": false
+            },
+            {
+              "step": 19,
+              "target_loss": 0.01669516740419197,
+              "anchor_loss": 0.009632927628660361,
+              "accepted": false
+            },
+            {
+              "step": 20,
+              "target_loss": 0.01669516740419197,
+              "anchor_loss": 0.009632927628660361,
+              "accepted": false
+            },
+            {
+              "step": 21,
+              "target_loss": 0.01669516740419197,
+              "anchor_loss": 0.009632927628660361,
+              "accepted": false
+            },
+            {
+              "step": 22,
+              "target_loss": 0.01669516740419197,
+              "anchor_loss": 0.009632927628660361,
+              "accepted": false
+            },
+            {
+              "step": 23,
+              "target_loss": 0.01669516740419197,
+              "anchor_loss": 0.009632927628660361,
+              "accepted": false
+            },
+            {
+              "step": 24,
+              "target_loss": 0.01669516740419197,
+              "anchor_loss": 0.009632927628660361,
+              "accepted": false
+            },
+            {
+              "step": 25,
+              "target_loss": 0.01669516740419197,
+              "anchor_loss": 0.009632927628660361,
+              "accepted": false
+            },
+            {
+              "step": 26,
+              "target_loss": 0.01669516740419197,
+              "anchor_loss": 0.009632927628660361,
+              "accepted": false
+            },
+            {
+              "step": 27,
+              "target_loss": 0.01669516740419197,
+              "anchor_loss": 0.009632927628660361,
+              "accepted": false
+            },
+            {
+              "step": 28,
+              "target_loss": 0.01669516740419197,
+              "anchor_loss": 0.009632927628660361,
+              "accepted": false
+            },
+            {
+              "step": 29,
+              "target_loss": 0.01669516740419197,
+              "anchor_loss": 0.009632927628660361,
+              "accepted": false
+            },
+            {
+              "step": 30,
+              "target_loss": 0.01669516740419197,
+              "anchor_loss": 0.009632927628660361,
+              "accepted": false
+            },
+            {
+              "step": 31,
+              "target_loss": 0.01669516740419197,
+              "anchor_loss": 0.009632927628660361,
+              "accepted": false
+            },
+            {
+              "step": 32,
+              "target_loss": 0.01669516740419197,
+              "anchor_loss": 0.009632927628660361,
+              "accepted": false
+            }
+          ]
+        },
+        "stage2": {
+          "verifier_gated": true,
+          "init_target_loss": 3.2389814051437122,
+          "final_target_loss": 0.19809679686018364,
+          "init_anchor_loss": 0.009632927628660361,
+          "final_anchor_loss": 0.058452037114152915,
+          "anchor_ceiling": 0.05963292762866036,
+          "accepted": 4,
+          "rejected": 28,
+          "anchor_violations": 0,
+          "history": [
+            {
+              "step": 0,
+              "target_loss": 3.2389814051437122,
+              "anchor_loss": 0.009632927628660361,
+              "accepted": true
+            },
+            {
+              "step": 1,
+              "target_loss": 1.528068434444538,
+              "anchor_loss": 0.01310048843364604,
+              "accepted": true
+            },
+            {
+              "step": 2,
+              "target_loss": 0.8207618677366929,
+              "anchor_loss": 0.05151808693925998,
+              "accepted": true
+            },
+            {
+              "step": 3,
+              "target_loss": 0.8207618677366929,
+              "anchor_loss": 0.05151808693925998,
+              "accepted": false
+            },
+            {
+              "step": 4,
+              "target_loss": 0.3883736546748567,
+              "anchor_loss": 0.04420317481607174,
+              "accepted": true
+            },
+            {
+              "step": 5,
+              "target_loss": 0.3883736546748567,
+              "anchor_loss": 0.04420317481607174,
+              "accepted": false
+            },
+            {
+              "step": 6,
+              "target_loss": 0.3883736546748567,
+              "anchor_loss": 0.04420317481607174,
+              "accepted": false
+            },
+            {
+              "step": 7,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": true
+            },
+            {
+              "step": 8,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 9,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 10,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 11,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 12,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 13,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 14,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 15,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 16,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 17,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 18,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 19,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 20,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 21,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 22,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 23,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 24,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 25,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 26,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 27,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 28,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 29,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 30,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 31,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            },
+            {
+              "step": 32,
+              "target_loss": 0.19809679686018364,
+              "anchor_loss": 0.058452037114152915,
+              "accepted": false
+            }
+          ]
+        },
+        "final_anchor_loss": 0.05845,
+        "anchor_drift": 0.05806,
+        "total_violations": 0,
+        "core7_after_stage2": {
+          "total_prompts": 28,
+          "valid_json_rate": 0.6786,
+          "tool_routing_acc": 0.5714,
+          "exact_args_acc": 0.5,
+          "exec_verified_rate": 0.6429,
+          "grounded_answer_rate": 0.6071,
+          "per_tool": {
+            "qsv_simulate": {
+              "n": 4,
+              "valid_json": 2,
+              "right_tool": 2,
+              "exact_args": 2,
+              "exec_verified": 2,
+              "grounded": 2
+            },
+            "qec513_verify": {
+              "n": 4,
+              "valid_json": 4,
+              "right_tool": 2,
+              "exact_args": 0,
+              "exec_verified": 4,
+              "grounded": 3
+            },
+            "a5_word_reduce": {
+              "n": 4,
+              "valid_json": 2,
+              "right_tool": 2,
+              "exact_args": 2,
+              "exec_verified": 2,
+              "grounded": 2
+            },
+            "so4_group_eval": {
+              "n": 4,
+              "valid_json": 4,
+              "right_tool": 4,
+              "exact_args": 4,
+              "exec_verified": 4,
+              "grounded": 4
+            },
+            "clifford_t_bloch": {
+              "n": 4,
+              "valid_json": 2,
+              "right_tool": 2,
+              "exact_args": 2,
+              "exec_verified": 2,
+              "grounded": 2
+            },
+            "matchgate_lightcone": {
+              "n": 4,
+              "valid_json": 3,
+              "right_tool": 2,
+              "exact_args": 2,
+              "exec_verified": 2,
+              "grounded": 2
+            },
+            "python_math_verify": {
+              "n": 4,
+              "valid_json": 2,
+              "right_tool": 2,
+              "exact_args": 2,
+              "exec_verified": 2,
+              "grounded": 2
+            }
+          },
+          "eval_time_sec": 180.2
+        },
+        "tool1_after_stage2": {
+          "total_prompts": 24,
+          "valid_json_rate": 0.875,
+          "tool_routing_acc": 0.7083,
+          "exact_args_acc": 0.6667,
+          "exec_verified_rate": 0.75,
+          "grounded_answer_rate": 0.7083,
+          "per_tool": {
+            "pauli_commutator_eval": {
+              "n": 24,
+              "valid_json": 21,
+              "right_tool": 17,
+              "exact_args": 16,
+              "exec_verified": 18,
+              "grounded": 17
+            }
+          },
+          "eval_time_sec": 135.2
+        },
+        "tool2_after_stage2": {
+          "total_prompts": 24,
+          "valid_json_rate": 0.9583,
+          "tool_routing_acc": 0.9583,
+          "exact_args_acc": 0.0,
+          "exec_verified_rate": 0.9583,
+          "grounded_answer_rate": 0.5833,
+          "per_tool": {
+            "bell_chsh_verify": {
+              "n": 24,
+              "valid_json": 23,
+              "right_tool": 23,
+              "exact_args": 0,
+              "exec_verified": 23,
+              "grounded": 14
+            }
+          },
+          "eval_time_sec": 175.5
+        }
+      }
+    },
+    "live_transcripts": [
+      {
+        "user": "Simulate a 4-qubit GHZ state and report its top probabilities and Z expectations.",
+        "response": "<|thought|>Use qsv_simulate with preset=ghz and n_qubits=4.\n<|tool_call|>{\"tool\":\"qsv_simulate\",\"args\":{\"n_qubits\":4,\"preset\":\"ghz\"}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"qsv_simulate\",\"n_qubits\":4,\"n_gates\":4,\"norm_err\":0.0,\"z_expectations\":[-0.0,-0.0,-0.0,-0.0],\"entanglement_entropy_bits\":1.0,\"top_probabilities\":{\"0000\":0.5,\"1111\":0.5},\"verified\":true}<|/tool_result|>\nExact simulation verified (norm_err=0.0): Z expectations = [-0.0, -0.0, -0.0, -0.0], entanglement entropy = 1.0 bits, top probabilities = {'0000': 0.5, '1111': 0.5}. <|verified|>",
+        "tool_events": [
+          {
+            "call": {
+              "tool": "qsv_simulate",
+              "args": {
+                "n_qubits": 4,
+                "preset": "ghz"
+              }
+            },
+            "result": {
+              "tool": "qsv_simulate",
+              "n_qubits": 4,
+              "n_gates": 4,
+              "norm_err": 0.0,
+              "z_expectations": [
+                -0.0,
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              "entanglement_entropy_bits": 1.0,
+              "top_probabilities": {
+                "0000": 0.5,
+                "1111": 0.5
+              },
+              "verified": true
+            }
+          }
+        ]
+      },
+      {
+        "user": "验证 [[5,1,3]] 稳定子量子纠错码在逻辑态 |+_L> 下对 Y 轴相干旋转角 0.08 rad 的误差抑制倍数。",
+        "response": "<|thought|>Invoke qec513_verify with theta_rad=0.08, axis=Y, logical_state=+.\n<|tool_call|>{\"tool\":\"qec513_verify\",\"args\":{\"theta_rad\":0.08,\"axis\":\"Y\",\"logical_state\":\"+\"}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"qec513_verify\",\"code\":\"[[5,1,3]]\",\"theta_rad\":0.08,\"axis\":\"Y\",\"logical_state\":\"+\",\"physical_infidelity\":0.00159915,\"logical_infidelity\":1.27455e-05,\"suppression_factor\":125.47,\"cptp_trace_err\":0.0,\"verified\":true}<|/tool_result|>\n[[5,1,3]] 精确验证：物理失真度 0.00159915，逻辑失真度 1.27455e-05，相干误差抑制倍数 125.47x（迹误差 0.0）。 <|verified|>",
+        "tool_events": [
+          {
+            "call": {
+              "tool": "qec513_verify",
+              "args": {
+                "theta_rad": 0.08,
+                "axis": "Y",
+                "logical_state": "+"
+              }
+            },
+            "result": {
+              "tool": "qec513_verify",
+              "code": "[[5,1,3]]",
+              "theta_rad": 0.08,
+              "axis": "Y",
+              "logical_state": "+",
+              "physical_infidelity": 0.00159915,
+              "logical_infidelity": 1.27455e-05,
+              "suppression_factor": 125.47,
+              "cptp_trace_err": 0.0,
+              "verified": true
+            }
+          }
+        ]
+      },
+      {
+        "user": "Reduce the non-abelian A_5 / 2I spinor word 'abABaabB' and report its order in A_5, 2I spinor sign, and rotation angle.",
+        "response": "<|thought|>Call a5_word_reduce on word='abABaabB'.\n<|tool_call|>{\"tool\":\"a5_word_reduce\",\"args\":{\"word\":\"abABaabB\"}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"a5_word_reduce\",\"word_len\":8,\"quat_2I\":[-0.5,0.809017,-0.0,0.309017],\"quat_A5_canonical\":[0.5,-0.809017,0.0,-0.309017],\"spinor_sign_2I\":-1,\"rotation_deg\":120.0,\"order_in_A5\":3,\"is_identity_A5\":false,\"norm_err\":0.0,\"verified\":true}<|/tool_result|>\nWord 'abABaabB' reduced: order in A_5 = 3, 2I spinor sign = -1, rotation = 120.0 deg, canonical quaternion = [0.5, -0.809017, 0.0, -0.309017]. <|verified|>",
+        "tool_events": [
+          {
+            "call": {
+              "tool": "a5_word_reduce",
+              "args": {
+                "word": "abABaabB"
+              }
+            },
+            "result": {
+              "tool": "a5_word_reduce",
+              "word_len": 8,
+              "quat_2I": [
+                -0.5,
+                0.809017,
+                -0.0,
+                0.309017
+              ],
+              "quat_A5_canonical": [
+                0.5,
+                -0.809017,
+                0.0,
+                -0.309017
+              ],
+              "spinor_sign_2I": -1,
+              "rotation_deg": 120.0,
+              "order_in_A5": 3,
+              "is_identity_A5": false,
+              "norm_err": 0.0,
+              "verified": true
+            }
+          }
+        ]
+      },
+      {
+        "user": "利用 Cl(2N) 自由费米子 Matchgate 模拟 1024 量子比特、深度 6、角度 0.45 rad 线路的边界和中心 Z 期望值。",
+        "response": "<|thought|>Invoke matchgate_lightcone for n_qubits=1024, depth=6, theta_rad=0.45.\n<|tool_call|>{\"tool\":\"matchgate_lightcone\",\"args\":{\"n_qubits\":1024,\"depth\":6,\"theta_rad\":0.45}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"matchgate_lightcone\",\"n_qubits\":1024,\"depth\":6,\"theta_rad\":0.45,\"hilbert_dim_log10\":308.25,\"z_expectations\":{\"Z_0\":0.526814,\"Z_512\":0.403773,\"Z_1023\":0.526814},\"majorana_orthogonality_err\":0.0,\"verified\":true}<|/tool_result|>\n1024 比特 Matchgate（希尔伯特维度 10^308.25）精确结果：Z 期望值 {'Z_0': 0.526814, 'Z_512': 0.403773, 'Z_1023': 0.526814}，马约拉纳正交误差 0.0。 <|verified|>",
+        "tool_events": [
+          {
+            "call": {
+              "tool": "matchgate_lightcone",
+              "args": {
+                "n_qubits": 1024,
+                "depth": 6,
+                "theta_rad": 0.45
+              }
+            },
+            "result": {
+              "tool": "matchgate_lightcone",
+              "n_qubits": 1024,
+              "depth": 6,
+              "theta_rad": 0.45,
+              "hilbert_dim_log10": 308.25,
+              "z_expectations": {
+                "Z_0": 0.526814,
+                "Z_512": 0.403773,
+                "Z_1023": 0.526814
+              },
+              "majorana_orthogonality_err": 0.0,
+              "verified": true
+            }
+          }
+        ]
+      },
+      {
+        "user": "Compute the determinant of the 3x3 matrix [[2, -1, 3], [0, 4, -2], [1, 5, 1]].",
+        "response": "<|thought|>Verify mathematical expression using sandboxed python_math_verify: det([[2, -1, 3], [0, 4, -2], [1, 5, 1]])\n<|tool_call|>{\"tool\":\"python_math_verify\",\"args\":{\"expr\":\"det([[2, -1, 3], [0, 4, -2], [1, 5, 1]])\"}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"python_math_verify\",\"expr\":\"det([[2, -1, 3], [0, 4, -2], [1, 5, 1]])\",\"result\":18.0,\"verified\":true}<|/tool_result|>\nDeterministically verified: det([[2, -1, 3], [0, 4, -2], [1, 5, 1]]) = 18.0. <|verified|>",
+        "tool_events": [
+          {
+            "call": {
+              "tool": "python_math_verify",
+              "args": {
+                "expr": "det([[2, -1, 3], [0, 4, -2], [1, 5, 1]])"
+              }
+            },
+            "result": {
+              "tool": "python_math_verify",
+              "expr": "det([[2, -1, 3], [0, 4, -2], [1, 5, 1]])",
+              "result": 18.0,
+              "verified": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "matched_rope_agent_control": {
+    "sft_log": {
+      "name": "RoPE-Transformer-125M-Agent",
+      "steps": 2000,
+      "pre_val_loss": 3.59427,
+      "post_val_loss": 0.00107,
+      "train_time_sec": 370.8,
+      "curve": [
+        {
+          "step": 200,
+          "train_loss": 0.9604,
+          "val_loss": 0.0112,
+          "elapsed_s": 35.8
+        },
+        {
+          "step": 400,
+          "train_loss": 0.672,
+          "val_loss": 0.005,
+          "elapsed_s": 73.5
+        },
+        {
+          "step": 600,
+          "train_loss": 0.6264,
+          "val_loss": 0.0044,
+          "elapsed_s": 110.1
+        },
+        {
+          "step": 800,
+          "train_loss": 0.5355,
+          "val_loss": 0.0053,
+          "elapsed_s": 148.2
+        },
+        {
+          "step": 1000,
+          "train_loss": 0.4538,
+          "val_loss": 0.0023,
+          "elapsed_s": 184.9
+        },
+        {
+          "step": 1200,
+          "train_loss": 0.4022,
+          "val_loss": 0.0022,
+          "elapsed_s": 221.3
+        },
+        {
+          "step": 1400,
+          "train_loss": 0.3356,
+          "val_loss": 0.0016,
+          "elapsed_s": 258.5
+        },
+        {
+          "step": 1600,
+          "train_loss": 0.3093,
+          "val_loss": 0.0014,
+          "elapsed_s": 296.6
+        },
+        {
+          "step": 1800,
+          "train_loss": 0.252,
+          "val_loss": 0.0011,
+          "elapsed_s": 333.4
+        },
+        {
+          "step": 2000,
+          "train_loss": 0.2356,
+          "val_loss": 0.0011,
+          "elapsed_s": 370.4
+        }
+      ]
+    },
+    "tool_eval": {
+      "total_prompts": 210,
+      "valid_json_rate": 1.0,
+      "tool_routing_acc": 1.0,
+      "exact_args_acc": 1.0,
+      "exec_verified_rate": 1.0,
+      "grounded_answer_rate": 0.9905,
+      "per_tool": {
+        "qsv_simulate": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "qec513_verify": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "a5_word_reduce": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "so4_group_eval": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "clifford_t_bloch": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "matchgate_lightcone": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "python_math_verify": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 28
+        }
+      },
+      "eval_time_sec": 582.8
+    },
+    "general_eval": {
+      "model_name": "RoPE-Transformer-125M-Agent",
+      "arch_mode": "rope_baseline",
+      "n_params": 124275456,
+      "config": {
+        "hidden_size": 768,
+        "intermediate_size": 2560,
+        "num_hidden_layers": 12,
+        "attn_layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "cptp_layers": [],
+        "n_quat_channels": 192,
+        "vocab_size": 32768
+      },
+      "lm_eval": {
+        "wt103_valid": {
+          "seq_len": 1024,
+          "loss": 3.57631,
+          "ppl": 35.741,
+          "tokens": 264192,
+          "bpb": 1.18765
+        },
+        "wt103_test": {
+          "seq_len": 1024,
+          "loss": 3.5381,
+          "ppl": 34.402,
+          "tokens": 302080,
+          "bpb": 1.19368
+        },
+        "fineweb_valid": {
+          "seq_len": 1024,
+          "loss": 3.59199,
+          "ppl": 36.306,
+          "tokens": 999424
+        },
+        "zh_valid": {
+          "seq_len": 1024,
+          "loss": 5.23923,
+          "ppl": 188.526,
+          "tokens": 999424
+        }
+      },
+      "length_extrapolation_wt103_test": {
+        "1024": {
+          "seq_len": 1024,
+          "loss": 3.5381,
+          "ppl": 34.402,
+          "tokens": 302080,
+          "bpb": 1.19368
+        },
+        "2048": {
+          "seq_len": 2048,
+          "loss": 4.04506,
+          "ppl": 57.114,
+          "tokens": 301056,
+          "bpb": 1.36471
+        },
+        "4096": {
+          "seq_len": 4096,
+          "loss": 4.88251,
+          "ppl": 131.962,
+          "tokens": 299008,
+          "bpb": 1.64725
+        },
+        "8192": {
+          "seq_len": 8192,
+          "loss": 5.46507,
+          "ppl": 236.292,
+          "tokens": 294912,
+          "bpb": 1.8438
+        }
+      },
+      "zero_shot_benchmarks": {
+        "hellaswag": {
+          "n": 2000,
+          "acc": 0.3025,
+          "acc_norm": 0.3255
+        },
+        "piqa": {
+          "n": 1838,
+          "acc": 0.5713,
+          "acc_norm": 0.5811
+        },
+        "arc_easy": {
+          "n": 2376,
+          "acc": 0.3859,
+          "acc_norm": 0.3725
+        },
+        "arc_challenge": {
+          "n": 1172,
+          "acc": 0.1852,
+          "acc_norm": 0.2278
+        },
+        "sciq": {
+          "n": 1000,
+          "acc": 0.363,
+          "acc_norm": 0.358
+        },
+        "winogrande": {
+          "n": 1267,
+          "acc": 0.5067,
+          "acc_norm": 0.4925
+        },
+        "mmlu_stem": {
+          "n": 800,
+          "acc": 0.2462,
+          "acc_norm": 0.2112
+        }
+      },
+      "zero_shot_macro_acc_norm": 0.3669,
+      "integrity_and_physicality": {
+        "causal_leak_max_abs": 0.0,
+        "cache_parity_max_abs_err": 6.2e-06,
+        "cptp": {
+          "n_cptp_layers": 0,
+          "max_bloch_norm": 0.0,
+          "max_scalar_leak": 0.0
+        },
+        "n_matchgate_mixers": 0,
+        "matchgate_isometry_max_err": 0.0,
+        "all_passed": true
+      },
+      "long_context_scaling": [
+        {
+          "seq_len": 1024,
+          "prefill_ms": 20.11,
+          "prefill_tok_s": 50925.5,
+          "decode_tok_s": 53.0,
+          "cache_mb": 38.25,
+          "peak_vram_mb": 1018.0
+        },
+        {
+          "seq_len": 2048,
+          "prefill_ms": 19.98,
+          "prefill_tok_s": 102494.6,
+          "decode_tok_s": 52.2,
+          "cache_mb": 74.25,
+          "peak_vram_mb": 1331.9
+        },
+        {
+          "seq_len": 4096,
+          "prefill_ms": 21.23,
+          "prefill_tok_s": 192891.1,
+          "decode_tok_s": 45.8,
+          "cache_mb": 146.25,
+          "peak_vram_mb": 1918.4
+        },
+        {
+          "seq_len": 8192,
+          "prefill_ms": 38.88,
+          "prefill_tok_s": 210691.2,
+          "decode_tok_s": 53.0,
+          "cache_mb": 290.25,
+          "peak_vram_mb": 3095.0
+        },
+        {
+          "seq_len": 16384,
+          "prefill_ms": 72.97,
+          "prefill_tok_s": 224532.3,
+          "decode_tok_s": 46.4,
+          "cache_mb": 578.25,
+          "peak_vram_mb": 5457.3
+        }
+      ],
+      "eval_time_sec": 51.3
+    }
+  }
+}

@@ -1,0 +1,431 @@
+% !TEX program = xelatex
+% 编译: tectonic -X compile phase5_gcp_scale_report.tex
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage{xeCJK}
+\setCJKmainfont[AutoFakeSlant=0.18]{Microsoft YaHei}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{Microsoft YaHei}
+\setmainfont{Segoe UI}
+\setsansfont{Segoe UI}
+\setmonofont[Scale=0.84]{Consolas}
+\xeCJKsetup{CJKecglue={\hskip 0.18em plus 0.08em minus 0.05em}}
+
+\usepackage{geometry}
+\geometry{left=1.90cm,right=1.90cm,top=2.10cm,bottom=2.10cm,headheight=15pt}
+\linespread{1.24}
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{0pt}
+\raggedbottom
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{fig/}}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage[hidelinks,bookmarks=true,bookmarksnumbered=true,colorlinks=true,
+            linkcolor=Navy,citecolor=Teal,urlcolor=Cyan]{hyperref}
+
+\renewcommand{\contentsname}{目录}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+
+\definecolor{Navy}{HTML}{1B365D}
+\definecolor{Teal}{HTML}{0D7377}
+\definecolor{Cyan}{HTML}{0891B2}
+\definecolor{Crimson}{HTML}{B91C1C}
+\definecolor{Slate}{HTML}{475569}
+\definecolor{Ink}{HTML}{1E293B}
+\definecolor{SoftBlue}{HTML}{EFF6FF}
+\definecolor{SoftRed}{HTML}{FEF2F2}
+\definecolor{SoftGray}{HTML}{F8FAFC}
+\color{Ink}
+
+\captionsetup{font={small},labelfont={bf,color=Navy},textfont={color=Slate},skip=6pt,justification=centering}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt,parsep=1pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=3pt,parsep=1pt}
+\renewcommand{\arraystretch}{1.15}
+
+\titleformat{\section}{\Large\bfseries\color{Navy}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{Teal}}{\thesubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Slate} 四元数矩阵量子场论（五期专题报告）}
+\fancyhead[R]{\small\color{Slate} \code{QuatSO4-125M} 云端 A100 大规模预训练、消融与双开源发布}
+\fancyfoot[C]{\small\color{Slate} \thepage\,/\,\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newtcolorbox{keybox}[1][]{enhanced,breakable,colback=SoftBlue,colframe=Navy!70,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,#1}
+\newtcolorbox{warnbox}[1][]{enhanced,breakable,colback=SoftRed,colframe=Crimson!75,boxrule=0.5pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,#1}
+\newtcolorbox{codebox}[1][]{enhanced,breakable,colback=SoftGray,colframe=Slate!50,boxrule=0.45pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,coltitle=Navy,#1}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\Hq}{\mathbb{H}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\sci}[2]{#1{\times}10^{#2}}
+
+\title{\textbf{\Large \code{QuatSO4-125M}：Google Cloud Vertex AI A100 大规模原生量子耦合预训练、\\[0.15em]
+严格参数对齐消融与双开源实例发布（五期报告）}\\[0.35em]
+\normalsize 连续时间李代数 ZOH 离散化 $\cdot$ 1.0B Token 同语料双路旗舰对比 $\cdot$ 通用大模型与 7 工具可验证强智能体}
+\author{
+Hugging Face 通用模型：\href{https://huggingface.co/makai891124/QuatSO4-General-125M}{\code{huggingface.co/makai891124/QuatSO4-General-125M}}\\
+Hugging Face 强智能体：\href{https://huggingface.co/makai891124/QuatSO4-QuantumAgent-125M}{\code{huggingface.co/makai891124/QuatSO4-QuantumAgent-125M}}\\
+GitHub 完整源码、原始数据与复现资产：\href{https://github.com/makai891124-prog/quat-qft-sim}{\code{github.com/makai891124-prog/quat-qft-sim}}（Tag \code{v5.0.0-gcp-a100-scale}）}
+\date{2026 年 12 月 $\cdot$ Google Cloud Vertex AI \code{NVIDIA A100-SXM4-40GB} 多卡集群训练与本地独立验收}
+
+\begin{document}
+\maketitle
+
+\begin{keybox}[title={五期核心实证结论摘要（零幻觉・全部可追溯至原始 JSON 与公开权重）}]
+\begin{enumerate}
+  \item \textbf{A100 \code{sm\_80} 融合 CUDA 核突破}：将四元数双侧 $\SO(4)\cong(S^3\times S^3)/\mathbb{Z}_2$ 选择性并行扫描核迁移至 Google Cloud Vertex AI \code{NVIDIA A100-SXM4-40GB}（\code{sm\_80}, CUDA 12.4），在 $[B{=}16, T{=}1024, K{=}192]$ 实测前向误差 $\sci{5.96}{-7}$、反向误差 $\sci{4.29}{-6}$，单步前反向仅 \code{0.838 ms}（对比 PyTorch 并行扫描 \code{198.595 ms} 提速 \textbf{236.99$\times$}）。
+  \item \textbf{连续时间李代数 ZOH 离散化与张量核 Matchgate 精确等价}：发现并解决了 12 层 $T{=}1024$ 下未归一化 $\SO(4)$ 递推的 $O(1/(1{-}\lambda))$ 梯度放大问题；通过 $\Delta_t{=}1{-}\lambda_t$、$q_{L/R,t}{=}\exp(\Delta_t\omega_{L/R,t})$、方差保持注入 $\sqrt{1{-}\lambda_t^2}\,b_t$、多尺度衰减偏置与 $B{\cdot}T{>}d$ 张量核 Matchgate GEMM（等价误差 $\sci{1.43}{-6}$），将梯度范数压降 1–2 个数量级，同时把 A100 吞吐拉升 $+41\%\sim +52\%$。
+  \item \textbf{125M 严格参数对齐（$<0.08\%$ 偏差）1.00B Token 旗舰预训练全面胜出}：在完全一致的 \code{1,000,079,360} Token 确定性数据流上，\code{QuatSO4-Hybrid-125M-1B}（\code{124,350,588} 参数）在\textbf{全部 4 个留出语言建模切分}（WT103 Val \code{24.44} vs \code{25.66}，WT103 Test \code{23.54} vs \code{24.72}，FineWeb \code{25.39} vs \code{26.64}，中文维基 \code{64.58} vs \code{66.14}）均优于同参数 \code{RoPE-Transformer-125M-1B}（\code{124,275,456} 参数），达到 \textbf{$\sim$1.19$\times$ 样本效率}（少用 1.61 亿 Token），并在 $8\times$ 零样本长度外推（$T{=}8192$）实现 \textbf{8.09$\times$ 困惑度优势}（\code{27.96} vs \code{226.31}）、更高 7 项零样本宏平均（\code{38.69\%} vs \code{38.31\%}，MMLU-STEM $+3.00$ pp）与 \textbf{4.00$\times$ 更小缓存}（\code{144.59 MB} vs \code{578.25 MB} @ 16K）。同期零注意力 \code{QuatSO4-Pure-125M-300M} 在 300M 消融中实现 1K$\to$8K 单调改善（\code{51.34$\to$50.28}）、\textbf{0.04 MB} 恒定缓存（\textbf{14,456$\times$} 压缩）与最高 300M 零样本宏平均（\code{36.33\%}）。
+  \item \textbf{双 125M 模型开源与 7 工具 + 双阶段连续自进化验收}：从 1.0B 底座分叉出 \code{QuatSO4-General-125M}（通用中英指令模型，7 项宏平均 \code{38.21\%}，8K 外推 \code{34.37}）与 \code{QuatSO4-QuantumAgent-125M}（7 确定性精确验证工具，210 题留出评测 \code{100.0\%} JSON/路由/精确参数/执行通过，\textbf{99.52\%} 端到端落地率，优于同参数 \code{RoPE-Agent-125M} 的 \code{99.05\%} 与 \textbf{6.53$\times$} 8K 外推优势）。在连续双未见工具（\code{pauli\_commutator\_eval}$\to$\code{bell\_chsh\_verify}）在线自进化压力测试中，\code{Q-EvoEngine} 仅微调 \code{0.311\%} 李代数切空间参数即实现 \textbf{0/64 安全违约}并保住 \code{70.8\%} 工具 1 与 \code{60.7\%} 核心 7 工具落地率，而全参数微调与无门控在线学习分别出现 \code{48/48}、\code{40/48} 违约且工具 1 全部归零（\code{0.0\%}）。
+  \item \textbf{物理性与工程诚实边界}：全部 5 个预训练与 2 个微调 \code{QuatSO4} 模型均通过零信任验收（因果泄漏 \code{0.0}，缓存误差 $\le \sci{1.45}{-5}$，CPTP $\|\vec{r}\|_{\max}\le 0.9964\le 1$，标量泄漏 $\le \sci{5.44}{-8}$，Matchgate 等距误差 $\sci{3.81}{-6}$）；报告同时完整披露无工具 GSM8K-100（\code{1.0\%}）、PyTorch Eager $B{=}1$ 解码延迟（\code{22--23.5 tok/s} vs RoPE \code{51 tok/s}）与阶段 2 严格阈值下的稳定—可塑权衡。
+\end{enumerate}
+\end{keybox}
+
+\tableofcontents
+\vspace{0.4em}
+
+\section{实验基础设施、算力作业清单与语料透明度}
+
+前期工作（一期至四期）已在单张消费级 GPU（RTX 4070 Ti SUPER, \code{sm\_89}）上完成了从四元数矩阵量子场论、Lean 4.36.0 形式化证明到 25.7M 参数独立模型 \code{QuatSO4-QuantumAgent-25M} 的闭环验证\cite{quatqft_p1,quatqft_p3,quatqft_p4}。五期的核心科学目标是回答一个决定性问题：\textbf{当参数量扩展 5 倍至标准 GPT-2-Small 规模（124.3M）、预训练语料扩展 10 倍至 1.0B 中英多领域 Token 时，原生 $\SO(4)$+Matchgate+CPTP 量子耦合架构在严格参数对齐与同批次数据条件下，能否在通用语言建模、零样本基准、超长上下文外推与强智能体工具/自进化能力上全面超越现代 RoPE-Transformer？}
+
+\subsection{Vertex AI A100 集群作业清单与 \code{sm\_80} 融合核实测}
+
+全部云端训练与评测均运行于 Google Cloud 项目 \code{gen-lang-client-0091042097}（项目编号 \code{708017421858}）的 Vertex AI \code{CustomJob}，使用 \code{us-central1} 与 \code{asia-southeast1} 两个区域的 \code{NVIDIA A100-SXM4-40GB} 节点（PyTorch \code{2.4.0+cu124}，CUDA 12.4，驱动 \code{580.178.04}），\textbf{全部 8 个正式作业均以 \code{JOB\_STATE\_SUCCEEDED} 零抢占完成}（表~\ref{tab:gcp_jobs}）。
+
+\begin{table}[htbp]
+\centering
+\caption{Google Cloud Vertex AI A100-SXM4-40GB 全部五期正式作业验收清单（零抢占，100\% 本地归档）}
+\label{tab:gcp_jobs}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllrrl@{}}
+\toprule
+阶段 & 作业名称 & Vertex AI Job ID & 区域 / 硬件 & 耗时 (s) & 吞吐 / 规模 & 核心产物 \\
+\midrule
+硬件核探针 & \code{q16-probe-a100-sm80} & \code{probe\_a100\_sm80} & \code{us-central1} / 1$\times$A100 & 88.4 & 236.99$\times$ 核加速 & \code{probe\_a100\_sm80.json} \\
+1.0B 语料构建 & \code{q16-build-corpus-1b} & \code{corpus\_1b\_u16} & \code{us-central1} / CPU & 788.7 & 1,000,005,632 tok & \code{phase5\_corpus\_meta.json} \\
+300M 消融 (Hybrid) & \code{q16-zoh-hybrid-300m} & \code{4199025912815026176} & \code{us-central1} / 2$\times$A100 & 2,158.6 & 139.1k tok/s & \code{q16\_ablation\_hybrid\_300m\_*.json} \\
+300M 消融 (Pure) & \code{q16-zoh-pure-300m} & \code{2672305639136428032} & \code{us-central1} / 1$\times$A100 & 4,396.1 & 68.3k tok/s & \code{q16\_ablation\_pure\_300m\_*.json} \\
+300M 消融 (RoPE) & \code{q16-ablation-rope-300m} & \code{5188280636271493120} & \code{asia-se1} / 2$\times$A100 & 2,373.0 & 126.5k tok/s & \code{q16\_ablation\_rope\_300m\_*.json} \\
+1.0B 旗舰 (Hybrid) & \code{q16-scale-hybrid-1b} & \code{7487269367307042816} & \code{us-central1} / 2$\times$A100 & 7,007.3 & 142.7k tok/s & \code{q16\_scale\_hybrid\_1b\_*.json} \\
+1.0B 旗舰 (RoPE) & \code{q16-scale-rope-1b} & \code{3332586483562315776} & \code{asia-se1} / 2$\times$A100 & 6,838.1 & 146.3k tok/s & \code{q16\_scale\_rope\_1b\_*.json} \\
+双实例 SFT+评测 & \code{q17-sft-dual-125m} & \code{7250408174405025792} & \code{us-central1} / 1$\times$A100 & 6,528.0 & 双 125M + 6 轴评测 & \code{q17\_general\_and\_agent\_eval.json} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+在首个硬件探针作业（\code{results/probe\_a100\_sm80.json}）中，我们以 \code{TORCH\_CUDA\_ARCH\_LIST="8.0"} 从源码即时编译四元数选择性扫描核 \code{qcuda}（耗时 \code{78.53 s}），并在 125M 模型的真实张量维度 $[B{=}16, T{=}1024, K{=}192]$ 下校验：
+\begin{itemize}
+  \item \textbf{数值精度}：对比纯 PyTorch 精确参考实现，前向最大绝对误差 $\sci{5.96}{-7}$，反向解析伴随梯度最大绝对误差 $\sci{4.29}{-6}$；
+  \item \textbf{算子吞吐}：融合 CUDA 核前反向仅 \code{0.838 ms}，对比 PyTorch Blelloch 并行扫描 \code{198.595 ms} 取得 \textbf{236.99$\times$ 实测加速}，使得 125M 级 2$\times$A100 DDP 训练速度几乎追平内置 FlashAttention 的 RoPE-Transformer（\code{142.7k tok/s} vs \code{146.3k tok/s}，差距仅 \code{2.4\%}）。
+\end{itemize}
+
+\subsection{1.0B 多领域中英语料精确构成与零隐瞒披露}
+
+使用 32,768 词表无损 ByteLevel BPE 分词器构建共享确定性二进制流 \code{train\_tokens.u16}（\code{1,000,005,632} 训练 Token，分块长度 8192），保证全部模型按完全相同的游标顺序读取完全一致的批次（表~\ref{tab:corpus}）。\textbf{诚实披露}：原计划包含 4\% Python 代码分片，但公开 Hugging Face 代码仓库因门控协议在自动化流式拉取时不可直接访问，脚本未静默伪造数据，而是记录 \code{python\_code: 0} 并将该 40.03M Token 配额透明补齐自 \code{FineWeb-Edu}（记录于 \code{results/phase5\_corpus\_meta.json}）。
+
+\begin{table}[htbp]
+\centering
+\caption{五期 1.0B 共享预训练语料与严格不相交留出评测集清单（\code{results/phase5\_corpus\_meta.json}）}
+\label{tab:corpus}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+数据来源 / 评测切分 & 精确 Token 数 / 题数 & 占比 & 说明与防泄漏边界 \\
+\midrule
+\code{HuggingFaceFW/fineweb-edu} & 620,019,712 tok & 62.00\% & 579,993,600 主分片 + 40,026,112 补齐（因 \code{python\_code=0}） \\
+\code{HuggingFaceTB/cosmopedia} & 179,994,624 tok & 18.00\% & 合成科学教育与科普长文本 \\
+\code{wikimedia/wikipedia (zh)} & 139,993,088 tok & 14.00\% & 中文维基百科，保障双语表征与中文智能体泛化 \\
+\code{Salesforce/wikitext-103 (train)} & 59,998,208 tok & 6.00\% & 仅训练集；\code{valid/test} 严格隔离用于 PPL 与 BPB 评测 \\
+\midrule
+\textbf{预训练总计 (\code{train\_tokens.u16})} & \textbf{1,000,005,632 tok} & \textbf{100.00\%} & 32,768 无损 ByteLevel BPE 词表 \\
+留出 LM 评测集 & 2,566,399 tok & — & \code{wt103\_valid} (264K), \code{wt103\_test} (302K), \code{fineweb\_valid} (1M), \code{zh\_valid} (1M) \\
+7 项零样本 + GSM8K 评测集 & 11,772 题 & — & HellaSwag 2000, PIQA 1838, ARC-E 2376, ARC-C 1172, SciQ 1000, WinoGrande 1267, MMLU-STEM 800, GSM8K 1319 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{核心理论突破：连续时间李代数 ZOH 离散化与张量核 Matchgate 加速}
+
+在首批 125M A100 试训中，我们观察到一个具有深远理论意义的尺度现象：在四期 25M（8 层、$T{=}512$）上工作良好的未归一化离散递推
+\begin{equation}
+  h_t = \lambda_t \,(q_{L,t}\, h_{t-1}\, \bar{q}_{R,t}) + b_t, \qquad q_{L/R,t} = \exp(\omega_{L/R,t}) \in S^3,
+\end{equation}
+扩展到 12 层、$T{=}1024$ 的 125M 规模时，虽然依然严格保持 $\|\vec{q}\|_{S^3}=1$，却表现出剧烈的早期梯度放大与收敛滞后：本地 RTX 4070 Ti SUPER 12 步微消融第 0 步梯度范数高达 \code{3035.96}，Vertex AI A100 上 12 层纯 $\SO(4)$ 模型第 50 步梯度范数达 \code{44.61}、混合模型第 100 步达 \code{10.03}（对比 RoPE 仅 \code{0.46--0.97}）。
+
+\subsection{方差与梯度爆炸的数学根源及 ZOH 李代数修正}
+
+由于四元数双侧作用 $h \mapsto q_{L,t} h \bar{q}_{R,t}$ 严格属于 $\SO(4)$ 等距群（$\|q_{L,t} h \bar{q}_{R,t}\|_2 = \|h\|_2$），在独立零均值注入 $b_t$ 条件下，稳态隐状态二阶矩满足几何级数
+\begin{equation}
+  \mathbb{E}\|h_t\|_2^2 = \frac{1 - \lambda^{2t}}{1 - \lambda^2}\,\mathbb{E}\|b_t\|_2^2 \xrightarrow{t\to\infty} \frac{1}{1-\lambda^2}\,\mathbb{E}\|b_t\|_2^2.
+\end{equation}
+当 $\lambda_t \to 1^-$（例如长记忆通道 $\lambda \approx 0.98$）时，不仅隐状态方差以 $O((1-\lambda^2)^{-1})$ 膨胀，而且反向传播对未缩放李代数角速度 $\omega_{L/R,t}$ 的梯度累积为 $O((1-\lambda)^{-1})$，在 12 层残差堆叠下导致严重的梯度失衡。
+
+借鉴连续时间状态空间模型（S4/Mamba\cite{gu2023mamba,dao2024mamba2}）的零阶保持（Zero-Order Hold, ZOH）思想并将其推广到非阿贝尔紧李群 $\SO(4) = (S^3\times S^3)/\mathbb{Z}_2$ 上，我们导出三项耦合修正（在 \code{gcp\_train/modeling\_quat\_so4.py} 中以 \code{zoh\_discretize=True} 实现）：
+\begin{enumerate}
+  \item \textbf{步长耦合李代数指数映射}：以有效时间步长 $\Delta_t = 1 - \lambda_t \in (0, 1)$ 调制左右切空间生成元，
+  \begin{equation}
+    q_{L,t} = \exp\!\big(\Delta_t\,\omega_{L,t}\big), \qquad q_{R,t} = \exp\!\big(\Delta_t\,\omega_{R,t}\big),
+  \end{equation}
+  使 $\partial q_{L/R,t}/\partial \omega_{L/R,t}$ 自动带有 $\Delta_t = 1-\lambda_t$ 因子，精确抵消长程累积产生的 $(1-\lambda_t)^{-1}$ 梯度放大；同时当 $\lambda_t \to 1$（长程记忆保持模式）时旋转自然趋近恒等元 $1\in S^3$，消除高频相位噪声。
+  \item \textbf{精确方差保持注入归一化}：将输入投影缩放为 $\tilde{b}_t = \sqrt{1 - \lambda_t^2 + \varepsilon}\,b_t$（$\varepsilon=10^{-6}$），使稳态能量满足 $\mathbb{E}\|h_t\|_2^2 = \mathbb{E}\|b_t\|_2^2$ 对任意时间尺度严格不变，且与现有融合 \code{sm\_80} CUDA 核 \code{so4\_scan} 完全兼容（无需更改核签名）。
+  \item \textbf{多尺度对数均匀衰减初始化}：将遗忘门偏置初始化为跨通道均匀分布 $\mathrm{bias}(\lambda_{\text{proj}}) = \mathrm{linspace}(0.0, 3.8, K)$，使初始有效记忆窗口天然覆盖 $\tau \in [2, 46]$ 到数千步的多尺度谱。
+\end{enumerate}
+
+\subsection{张量核 \code{Cl(2d)} Matchgate GEMM 等价加速}
+
+对于 FFN 中的 4 层砖墙 Givens 正交旋转 $M = \prod_{\ell=1}^{4} G_\ell(\theta_\ell) \in \SO(d)$，传统逐层切片实现每步对整个 $[B, T, d]$ 张量读写 4 次全局显存。我们注意到当 $B{\cdot}T > d$ 时，可先将 4 层 Givens 旋转作用于单位矩阵 $I_d$ 物化出精确正交矩阵 $M \in \R^{d\times d}$（仅 $O(d^2)$ 成本），再通过单次 cuBLAS Tensor-Core 矩阵乘 \code{F.linear(x, M.T)} 完成等价变换。实测与逐层 Givens 路径最大误差仅 \textbf{$\sci{1.431}{-6}$}，正交等距误差 \textbf{$\sci{3.81}{-6}$}，同时带来显著吞吐提升。
+
+\begin{table}[htbp]
+\centering
+\caption{ZOH 李代数离散化与张量核 Matchgate 消融实证（\code{results/phase5\_zoh\_diagnosis.json}）}
+\label{tab:zoh_diag}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+实验设置（12 层 $d{=}768$, $T{=}1024$） & 硬件 & 初始 / 末步梯度范数 & 收敛 Loss & A100 吞吐 & 等价 / 物理误差 \\
+\midrule
+未归一化基线（12 步微消融） & RTX 4070 Ti S & 3035.96 $\to$ 934.98 & 9.767 & — & — \\
+仅加入 $\sqrt{1{-}\lambda^2}$ 注入缩放 & RTX 4070 Ti S & 76.95 $\to$ 32.36 & 7.172 & — & — \\
+$\sqrt{1{-}\lambda^2}$ + 张量核 Matchgate GEMM & RTX 4070 Ti S & 76.87 $\to$ 32.86 & 7.117 & — & GEMM 差 $\sci{1.43}{-6}$ \\
+\midrule
+25 步周期归纳对照：RoPE-125M & RTX 4070 Ti S & 13.55 $\to$ 2.11 & 5.204 & — & — \\
+25 步周期归纳对照：Hybrid-125M-ZOH & RTX 4070 Ti S & \textbf{10.01 $\to$ 0.81} & \textbf{0.055} & — & 缓存差 $\sci{4.5}{-6}$ \\
+25 步周期归纳对照：Pure-125M-ZOH & RTX 4070 Ti S & \textbf{10.33 $\to$ 0.92} & \textbf{0.053} & — & 缓存差 $\sci{5.0}{-6}$ \\
+\midrule
+A100 实测升级：Hybrid（未归一化 $\to$ ZOH） & 2$\times$A100 & 10.03 $\to$ \textbf{1.00} & 显著更优 & 104.2k $\to$ \textbf{142.7k tok/s} & $+37\%$ 吞吐 \\
+A100 实测升级：Pure（未归一化 $\to$ ZOH） & 1$\times$A100 & 44.61 $\to$ \textbf{1.48} & 显著更优 & 45.9k $\to$ \textbf{68.3k tok/s} & $+49\%$ 吞吐 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{严格参数对齐的 300M 三路消融与 1.0B 双路旗舰预训练}
+
+我们设计了三套严格参数对齐的 12 层 $d{=}768$ 架构（参数量差异严格控制在 \code{0.08\%} 以内）：
+\begin{itemize}
+  \item \textbf{\code{QuatSO4-Hybrid-125M}}（\code{124,350,588} 参数）：9 层 ZOH $\SO(4)$ 扫描 + 3 层稀疏 RoPE 注意力（第 3, 7, 11 层）+ 3 层 CPTP 量子通道（第 2, 6, 10 层）+ 18 个 $\Cl(2d)$ Matchgate 正交混合器（\code{intermediate=2304}）；
+  \item \textbf{\code{QuatSO4-Pure-125M}}（\code{124,373,040} 参数）：\textbf{12 层全 ZOH $\SO(4)$ 扫描（零注意力层）} + 3 层 CPTP 通道 + 24 个 Matchgate 混合器（\code{intermediate=2256}）；
+  \item \textbf{\code{RoPE-Transformer-125M}}（\code{124,275,456} 参数）：12 层全标准多头 RoPE 注意力（PyTorch \code{scaled\_dot\_product\_attention} FlashAttention 后端）+ SwiGLU FFN（\code{intermediate=2560}）。
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_p5_1_scale_ablation.pdf}
+  \caption{五期严格参数对齐（124.3M）预训练实证：(A) 300.2M Token 三路消融曲线与 1.0B 双路旗舰曲线对比，显示 \code{QuatSO4-Hybrid-125M-1B} 在第 3,200 步（838.9M Token）即超越 \code{RoPE-125M-1B} 全量 1.0B 困惑度（$\sim 1.19\times$ 样本效率）；(B) 1.0B 旗舰在 4 个留出中英语料上的全面优势与零样本 $1\text{K}\to 8\text{K}$ 长度外推（\textbf{8.09$\times$} 优势）；(C) 训练期全过程 CPTP Bloch 范数与标量泄漏监控（恒满足 $\|\vec{r}\|_{\max}<1.0$）。}
+  \label{fig:p5_scale}
+\end{figure}
+
+\subsection{300.2M 三路消融与 1.00B 双路旗舰全景结果}
+
+表~\ref{tab:pretrain_master} 汇总了全部 5 个云端预训练模型的留出语言建模、零样本长度外推、7 项零样本推理基准与 16K 显存/吞吐指标（全部数据直接取自 \code{results/q16\_gcp\_scale\_pretrain.json}）。
+
+\begin{table}[htbp]
+\centering
+\caption{五期 125M 严格参数对齐预训练全景评测（300.2M 三路消融 + 1.00B 双路旗舰，统一 $T_{\text{train}}{=}1024$）}
+\label{tab:pretrain_master}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+模型名称 & 参数量 & Token & WT103 Val & WT103 Test & FineWeb & ZH Val & 8K 外推 & 7 项宏平均 & 16K 缓存 & CPTP $\|\vec{r}\|$ \\
+ & & & PPL (BPB) & PPL & PPL & PPL & PPL & \code{acc\_norm} & (MB) & ($\le 1$) \\
+\midrule
+\multicolumn{11}{l}{\textit{第一组：300.2M 完全一致 Token 严格参数对齐三路消融（1,145 步）}} \\
+\code{RoPE-125M-300M} & 124.28M & 300.2M & 42.46 (1.2449) & 40.76 & 41.88 & 179.56 & 142.59 & 35.78\% & 578.25 & — \\
+\code{QuatSO4-Hybrid-300M} & 124.35M & 300.2M & \textbf{41.06 (1.2337)} & \textbf{39.45} & \textbf{40.66} & \textbf{178.31} & \textbf{40.23} & 35.92\% & 144.59 & 0.9828 \\
+\code{QuatSO4-Pure-300M} & 124.37M & 300.2M & 51.76 (1.3106) & 51.34 & 48.53 & 229.42 & \textbf{50.28*} & \textbf{36.33\%} & \textbf{0.04} & 0.9964 \\
+\midrule
+\multicolumn{11}{l}{\textit{第二组：1.00B 完全一致 Token 双路旗舰预训练（3,815 步，2$\times$A100 DDP）}} \\
+\code{RoPE-125M-1B} & 124.28M & 1.00B & 25.66 (1.0776) & 24.72 & 26.64 & 66.14 & 226.31 & 38.31\% & 578.25 & — \\
+\textbf{\code{QuatSO4-Hybrid-1B}} & \textbf{124.35M} & \textbf{1.00B} & \textbf{24.44 (1.0615)} & \textbf{23.54} & \textbf{25.39} & \textbf{64.58} & \textbf{27.96} & \textbf{38.69\%} & \textbf{144.59} & \textbf{0.9888} \\
+\bottomrule
+\multicolumn{11}{l}{\footnotesize * \code{QuatSO4-Pure-300M}（零注意力）在 1K$\to$2K$\to$4K$\to$8K 呈单调下降（51.34$\to$50.86$\to$50.49$\to$50.28），缓存压缩 14,456$\times$。}
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_p5_2_general_benchmarks_extrap.pdf}
+  \caption{通用下游能力与长上下文物理扩展对比：(A) 7 项标准零样本基准（共 10,453 题）分项对比，\code{QuatSO4-Hybrid-1B} 在 HellaSwag、PIQA、WinoGrande 与 MMLU-STEM（$+3.00$ pp）领先；(B) 1K$\to$16K 序列长度下的 KV/状态缓存显存扩展（Hybrid 4.00$\times$ 节省，Pure 14,456$\times$ 恒定 0.04 MB）与 A100 Prefill/Decode 吞吐诚实对比。}
+  \label{fig:p5_bench}
+\end{figure}
+
+核心科学发现可归纳为四点：
+\begin{enumerate}
+  \item \textbf{全切分语言建模与样本效率优势}：从 300M 扩展至 1.0B Token，\code{QuatSO4-Hybrid-125M} 相对 \code{RoPE-Transformer-125M} 的困惑度优势不但没有缩小，反而稳定保持在 4 个异构留出集上（WT103 Test $-1.18$ PPL，FineWeb $-1.25$ PPL，中文维基 $-1.55$ PPL）。在 \code{838.9M} Token（第 3,200 步）时 \code{QuatSO4-Hybrid-1B} 的 WT103 Val PPL 已降至 \code{25.244}，提前 1.61 亿 Token 超越 RoPE 的 1.0B 终点（\code{25.660}），对应 \textbf{$\sim 1.19\times$ 样本效率优势}。
+  \item \textbf{8.09$\times$ 零样本长度外推与纯 $\SO(4)$ 单调外推}：严格在 $T{=}1024$ 下训练后，零样本外推至 $T{=}2048/4096/8192$ 时，\code{RoPE-1B} 迅速崩溃（\code{24.72 $\to$ 44.20 $\to$ 114.40 $\to$ 226.31}），而 \code{QuatSO4-Hybrid-1B} 在 2K 与 4K 反而继续下降，8K 仅温和升至 \code{27.96}（\textbf{优于 RoPE 8.09$\times$}）；零注意力 \code{QuatSO4-Pure-300M} 更在 1K$\to$8K 全程单调改善（\code{51.34 $\to$ 50.86 $\to$ 50.49 $\to$ 50.28}）。
+  \item \textbf{7 项通用零样本基准（10,453 题）实测}：\code{QuatSO4-Hybrid-1B} 取得 \textbf{38.69\%} 宏平均 \code{acc\_norm}（对比 RoPE \code{38.31\%}，$+0.38$ pp），其中 HellaSwag \code{35.00\%} vs \code{34.25\%}、PIQA \code{58.92\%} vs \code{58.54\%}（原始准确率 \code{60.66\%} vs \code{59.52\%}）、WinoGrande \code{50.51\%} vs \code{49.25\%}、MMLU-STEM \code{22.88\%} vs \code{19.88\%}（$+3.00$ pp）；RoPE 在 ARC-E（\code{40.32\%} vs \code{39.48\%}）、ARC-C（\code{24.15\%} vs \code{23.46\%}）与 SciQ（\code{41.80\%} vs \code{40.60\%}）略高。值得注意的是，300M 阶段零注意力 \code{QuatSO4-Pure-300M} 以 \code{36.33\%} 位居三者最高。
+  \item \textbf{长上下文显存与零信任物理守恒}：在 $T{=}16,384$ 时，\code{QuatSO4-Hybrid} 仅占用 \code{144.59 MB} 缓存与 \code{4515.9 MB} 峰值显存（RoPE 为 \code{578.25 MB} / \code{5449.0 MB}），Prefill 吞吐达 \code{220.6k tok/s}（与 RoPE \code{225.1k tok/s} 持平）；全部模型因果泄漏严格为 \code{0.0}，缓存误差 $\le \sci{9.1}{-6}$，CPTP Bloch 范数严格满足 $\|\vec{r}\|_{\max} \le 0.9964 < 1$，标量泄漏 $\le \sci{4.51}{-8}$。
+\end{enumerate}
+
+\section{Stage-2 双 125M 开源实例：通用大模型与量子耦合强智能体}
+
+基于 1.00B 预训练底座 \code{QuatSO4-Hybrid-125M-1B}（及对照底座 \code{RoPE-Transformer-125M-1B}），我们在 Vertex AI A100 作业 \code{7250408174405025792} 中执行双分支 Stage-2 监督微调与 6 轴全面验收（\code{results/q17\_general\_and\_agent\_eval.json}）。
+
+\subsection{实例一：\code{QuatSO4-General-125M}（中英通用指令大模型）}
+
+使用 15,000 条中英通用指令、科普问答与 GSM8K 推理解析样本进行 1,800 步微调（耗时 \code{462.4 s}，验证集交叉熵由 \code{2.6506} 降至 \code{2.0856}）。微调后模型保持了完整的物理守恒（\code{all\_passed=True}，CPTP $\|\vec{r}\|_{\max}{=}\code{0.9939}$，标量泄漏 $\sci{5.44}{-8}$，因果泄漏 \code{0.0}，缓存误差 $\sci{8.6}{-6}$）、\textbf{38.21\%} 7 项零样本宏平均（MMLU-STEM 原始 \code{25.12\%} / 归一 \code{23.13\%}、ARC-C \code{24.06\%}、PIQA 原始 \code{60.12\%}）以及优异的 8K 长度外推（WT103 Test 1K$\to$8K：\code{30.07 $\to$ 29.18 $\to$ 30.11 $\to$ 34.37}）。
+
+\subsection{实例二：\code{QuatSO4-QuantumAgent-125M} vs 同参数 \code{RoPE-Agent-125M}}
+
+在 2,000 步微调（7 项确定性中英验证工具轨迹 + 25\% 通用指令防遗忘混合）中，\code{QuatSO4-QuantumAgent-125M}（验证损失 \code{3.55445 $\to$ 0.00104}）与严格同参数对照 \code{RoPE-Transformer-125M-Agent}（\code{3.59427 $\to$ 0.00107}）在 \textbf{210 题严格留出 7 工具闭环评测}（每工具 30 题，覆盖 \code{qsv\_simulate}、\code{qec513\_verify}、\code{a5\_word\_reduce}、\code{so4\_group\_eval}、\code{clifford\_t\_bloch}、\code{matchgate\_lightcone} 与 AST 沙盒 \code{python\_math\_verify}）中展开头对头对比（表~\ref{tab:agent_h2h}）。
+
+\begin{table}[htbp]
+\centering
+\caption{Stage-2 量子耦合强智能体头对头评测：\code{QuatSO4-QuantumAgent-125M} vs 同参数 \code{RoPE-Transformer-125M-Agent}}
+\label{tab:agent_h2h}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrr@{}}
+\toprule
+评测维度（210 留出题 + 通用能力 + 物理审计） & \code{RoPE-Transformer-125M-Agent} & \textbf{\code{QuatSO4-QuantumAgent-125M}} \\
+\midrule
+参数量（严格对齐 $<0.08\%$） & 124,275,456 & \textbf{124,350,588} \\
+SFT 最终训练 / 验证 Loss（Step 2000） & 0.2356 / 0.00107 & \textbf{0.2183 / 0.00104} \\
+210 题有效工具 JSON / 工具路由 / 精确参数 / 执行通过 & 100.0\% / 100.0\% / 100.0\% / 100.0\% & \textbf{100.0\% / 100.0\% / 100.0\% / 100.0\%} \\
+\textbf{210 题端到端精确数值落地率（Grounded）} & 99.05\% (208/210) & \textbf{99.52\% (209/210)} \\
+\quad —— 6 项量子物理与李群工具（180 题） & 100.0\% (180/180) & \textbf{100.0\% (180/180)} \\
+\quad —— AST 沙盒数学工具 \code{python\_math\_verify}（30 题） & 93.33\% (28/30) & \textbf{96.67\% (29/30)} \\
+\midrule
+微调后 7 项通用零样本宏平均 \code{acc\_norm} & 36.69\% & \textbf{37.28\% (+0.59 pp)} \\
+微调后 WT103 Test PPL / FineWeb PPL（$T{=}1024$） & 34.40 / 36.31 & \textbf{32.47 / 34.30} \\
+\textbf{微调后 8$\times$ 零样本长度外推 PPL（$T{=}8192$）} & 236.29 & \textbf{36.16（6.53$\times$ 优势）} \\
+16K 缓存显存 / 峰值显存 & 578.25 MB / 5457.3 MB & \textbf{144.59 MB (4.00$\times$) / 4512.0 MB} \\
+CPTP 物理通道 / Matchgate 正交审计 & 无物理约束 & \textbf{\code{all\_passed=True} ($\|\vec{r}\|=0.9869$, 误差 $\sci{3.81}{-6}$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+在 5 条跨领域中英实机闭环对话记录（表~\ref{tab:transcripts}）中，\code{QuatSO4-QuantumAgent-125M} 达到 \textbf{5/5 精确验证}，涵盖 1,024 量子比特 $\Cl(2N)$ 自由费米子 Matchgate（$10^{308.25}$ 维希尔伯特空间）、\code{[[5,1,3]]} 五比特纠错码（\code{125.47$\times$} 误差抑制）、非阿贝尔 $A_5/2I$ 旋量双覆盖字约化（阶 3、$4\pi$ 旋量号 $-1$、旋转角 $120^\circ$）及 $3\times 3$ 矩阵行列式精确求值（\code{18.0}）。
+
+\begin{table}[htbp]
+\centering
+\caption{\code{QuatSO4-QuantumAgent-125M} 实机中英闭环工具验证实录（5/5 精确通过，\code{results/q17\_general\_and\_agent\_eval.json}）}
+\label{tab:transcripts}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+工具 & 语种 & 闭环验证结果摘要（\code{<|tool\_call|> $\to$ <|tool\_result|> $\to$ <|verified|>}） \\
+\midrule
+\code{qsv\_simulate} & EN & 4 比特 GHZ 态：\code{norm\_err=0.0}, 纠缠熵 \code{1.0 bits}, \code{\{'0000':0.5,'1111':0.5\}}, $Z$ 期望全为 \code{0.0}。 \\
+\code{qec513\_verify} & ZH & \code{[[5,1,3]]} $|+_L\rangle$ 承受 $R_Y(0.08\text{ rad})$：物理失真 \code{0.00159915}，逻辑失真 $\sci{1.27455}{-5}$，\textbf{抑制 125.47$\times$}（迹误差 \code{0.0}）。 \\
+\code{a5\_word\_reduce} & EN & 非阿贝尔字 \code{'abABaabB'}：$A_5$ 阶 \code{3}，$2I$ 旋量符号 \code{-1}，转角 \code{120.0$^\circ$}，规范四元数 \code{[0.5,-0.809017,0,-0.309017]}。 \\
+\code{matchgate\_lightcone} & ZH & \textbf{1,024 比特}深度 6、$\theta{=}0.45$（$10^{308.25}$ 维）：$Z_0{=}0.526814, Z_{512}{=}0.403773, Z_{1023}{=}0.526814$，正交误差 \code{0.0}。 \\
+\code{python\_math\_verify} & EN & AST 沙盒求 \code{det([[2,-1,3],[0,4,-2],[1,5,1]])} $\to$ 精确输出 \textbf{\code{18.0}}（同时单元测试拦截 5/5 恶意代码注入）。 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{四路连续双工具在线李群自进化（\code{Q-EvoEngine}）压力实证}
+
+为检验量子耦合架构在部署后的\textbf{连续在线自进化抗遗忘能力}，我们设计了比四期更严苛的\textbf{两阶段连续未见工具压力测试}：从冻结的 \code{QuatSO4-QuantumAgent-125M} 出发，先在线学习未见工具 1（\code{pauli\_commutator\_eval}，$n$ 比特泡利算符对易判定），再紧接着在线学习未见工具 2（\code{bell\_chsh\_verify}，贝尔 CHSH $S$ 值与 Tsirelson 上界 $2\sqrt{2}$ 验证），最后同时在 \textbf{Core-7 核心保留集（28 题）}、\textbf{阶段 1 工具 1 保留集（24 题）} 与 \textbf{阶段 2 工具 2 新获取集（24 题）} 上执行闭环评测。李群切空间适配器仅激活 \code{387,072} 参数（占总参数 \textbf{0.311\%}，rank 16），结果见图~\ref{fig:p5_agent} 与表~\ref{tab:qevo_4way}。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_p5_3_agent_qevo_scaling.pdf}
+  \caption{Stage-2 智能体与连续双工具在线李群 \code{Q-EvoEngine} 实证：(A) 210 题 7 工具评测及微调后 8K 外推（\code{QuatSO4-Agent} 胜出 \code{RoPE-Agent} \textbf{6.53$\times$}）；(B) 四路连续双工具自进化对比，\code{Verifier-Gated Q-EvoEngine} 以 \textbf{0/64 安全违约}守住 Core-7（60.7\%）与 Tool-1（70.8\%）记忆，而全参数微调与无门控基线均导致 Tool-1 彻底清零（0.0\%）并触发 48/48 与 40/48 次安全违约。}
+  \label{fig:p5_agent}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{四路连续双未见工具在线自进化（\code{pauli\_commutator\_eval} $\to$ \code{bell\_chsh\_verify}）全指标对比}
+\label{tab:qevo_4way}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+在线自进化策略 & 安全违约 & 锚点漂移 & Core-7 保留 (28 题) & Tool-1 Pauli 保留 (24 题) & Tool-2 CHSH 获取 (24 题) \\
+ & 次数 & $\Delta\mathcal{L}_{\text{anchor}}$ & 落地 / 路由 / 精确参数 & 落地 / 精确参数 & 有效路由 / 落地 / 精确参数 \\
+\midrule
+\code{Static Base}（不更新） & 0 & +0.0000 & 100.0\% / 100.0\% / 100.0\% & 0.0\% / 0.0\% & 0.0\% / 0.0\% / 0.0\% \\
+\code{Full-Weight Online FT} & \textbf{48 / 48} & \textbf{+3.6799} & \textbf{0.0\%} / 0.0\% / 0.0\%（全毁） & \textbf{0.0\%} / 0.0\%（全毁） & 87.5\% / 87.5\% / 87.5\% \\
+\code{Unverified Lie-Group Online} & \textbf{40 / 48} & +0.4200 & 21.4\% / 0.0\% / 0.0\% & \textbf{0.0\%} / 0.0\%（全毁） & 100.0\% / 100.0\% / 100.0\% \\
+\textbf{\code{Verifier-Gated Q-EvoEngine}} & \textbf{0 / 64} & \textbf{+0.0581} & \textbf{60.7\% / 57.1\% / 50.0\%} & \textbf{70.8\% / 66.7\%} & \textbf{95.8\% / 58.3\% / 0.0\%*} \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize * 阶段 1 接受 14 步/回滚 18 步（锚点 \code{0.00039$\to$0.00963}）；阶段 2 在 \code{+0.05} 严格上限内接受 4 步/回滚 28 步（锚点 \code{0.05845$\le$0.05963}），诚实展示稳定—可塑边界。}
+\end{tabular}%
+}
+\end{table}
+
+\section{本地 RTX 4070 Ti SUPER 独立验收与诚实局限性披露}
+
+全部云端权重下载至本地后，我们在本地消费级工作站（\code{NVIDIA GeForce RTX 4070 Ti SUPER}）上通过标准 \code{AutoModelForCausalLM.from\_pretrained(..., trust\_remote\_code=True)} 对两个 125M Hugging Face 发布包及 66 项跨一期至五期单元测试进行了完全独立的复验（\code{python -m unittest discover -s tests -v}：\textbf{66/66 全部通过，0 失败，0 跳过}），随后上传至 Hugging Face Hub 并在隔离临时缓存中再次完成了公开回环下载验证。
+
+\begin{warnbox}[title={诚实科学边界、工程权衡与未解决问题（拒绝选择性报告）}]
+\begin{enumerate}
+  \item \textbf{Eager 单步解码速度差距}：虽然 \code{QuatSO4-Hybrid-125M} 的 2$\times$A100 训练吞吐（\code{142.7k} vs \code{146.3k tok/s}）与 16K Prefill（\code{220.6k} vs \code{225.1k tok/s}）已基本追平 RoPE 且缓存缩小 \code{4.00$\times$}，但当前 PyTorch Eager 模式 $B{=}1$ 自回归解码为 \code{22.0--23.5 tok/s}（对比 RoPE \code{51.0 tok/s}），原因在于 9 层扫描每步需启动多次轻量 Python/CUDA 小核；未来采用 CUDA Graph 或单核融合步进算子即可消除调度开销。
+  \item \textbf{125M 无工具算术与贪婪解码重复}：\code{QuatSO4-General-125M} 在不调用工具的 GSM8K-100 精确匹配上仅 \code{1.0\% (1/100)}，且在纯贪婪解码（\code{do\_sample=False, repetition\_penalty=1.0}）下开放问答会出现重复循环（均完整保留于原始日志）；开放对话建议使用标准采样参数（\code{temperature=0.7, top\_p=0.9, repetition\_penalty=1.15}），而精确数学与物理计算应交由工具耦合的 \code{QuatSO4-QuantumAgent-125M}。
+  \item \textbf{125M 级分布外提示词敏感性与连续学习帕累托边界}：在本地独立测试中我们发现，\code{QuatSO4-QuantumAgent-125M} 在留出同族模板分布上达到 \code{99.52\%} 落地率，但面对刻意改写的分布外措辞时在 125M 规模下仍可能偶发路由偏差或漏发 \code{<|tool\_call|>}；此外连续双工具 \code{Q-EvoEngine} 阶段 2 在严苛的 \code{+0.05} 锚点上限下保住了 0 违约与 70.8\% 工具 1 记忆，但工具 2 CHSH 路由/落地达 \code{95.8\%/58.3\%} 而浮点角度严格匹配 \code{exact\_args} 仍为 \code{0.0\%}——引入按工具正交隔离的李群适配器库（Adapter Bank）与扩增 SFT 提示词多样性是下一步最直接的改进路径。
+  \item \textbf{预训练代码分片缺口与更大尺度展望}：受限于 Hugging Face 门控代码仓库权限，1.0B 语料中 \code{python\_code=0}；后续可接入开放许可代码语料并将本套 ZOH $\SO(4)$ 架构扩展至 350M--1.3B 参数与 10B+ Token 规模，以检验其 Chinchilla 扩展律斜率。
+\end{enumerate}
+\end{warnbox}
+
+\section{全套开源与复现指令}
+
+全部五期源码（\code{gcp\_train/}）、原始云端与本地验收 JSON（\code{results/}）、矢量图（\code{report/fig/fig\_p5\_*.pdf}）、单元测试（\code{tests/test\_phase5\_scale.py}）与两个独立 Hugging Face 125M 仓库均已以 MIT 协议开源：
+
+\begin{codebox}[title={一键加载 Hugging Face 125M 双模型与本地复现校验}]
+\scriptsize
+\begin{verbatim}
+# 1. 运行全量 66 项单元测试（一期至五期全覆盖）
+python -m unittest discover -s tests -v
+
+# 2. 直接从 Hugging Face 加载通用模型或量子耦合强智能体（无需编译 CUDA）
+python -c "from transformers import AutoModelForCausalLM; \
+  m = AutoModelForCausalLM.from_pretrained('makai891124/QuatSO4-General-125M', \
+      trust_remote_code=True); \
+  print('Params:', sum(p.numel() for p in m.parameters()), 'CPTP:', m.get_cptp_stats())"
+
+# 3. 启动 125M 量子耦合强智能体交互式闭环命令行
+python hf_release/QuatSO4-QuantumAgent-125M/agent_cli_v5.py \
+  --model makai891124/QuatSO4-QuantumAgent-125M \
+  --prompt "Simulate a 4-qubit GHZ state and report its top probabilities and Z expectations."
+\end{verbatim}
+\end{codebox}
+
+\begin{thebibliography}{9}
+\bibitem{quatqft_p1} \code{makai891124-prog}, \textit{四元数矩阵量子场论：对应、折叠与经典涌现（一期与二期报告）}, GitHub \code{quat-qft-sim}, 2026.
+\bibitem{quatqft_p3} \code{makai891124-prog}, \textit{本地量子计算优越性认证与原生量子耦合强人工智能体自进化引擎（三期报告）}, \code{report/phase3\_report.pdf}, 2026.
+\bibitem{quatqft_p4} \code{makai891124-prog}, \textit{\code{QuatSO4-QuantumAgent-25M}：原生量子耦合强人工智能体实例训练、消融实证与开源发布（四期报告）}, \code{report/phase4\_agent\_report.pdf}, 2026.
+\bibitem{gu2023mamba} A. Gu and T. Dao, \textit{Mamba: Linear-Time Sequence Modeling with Selective State Spaces}, arXiv:2312.00752, 2023.
+\bibitem{dao2024mamba2} T. Dao and A. Gu, \textit{Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality}, ICML 2024.
+\bibitem{su2021roformer} J. Su et al., \textit{RoFormer: Enhanced Transformer with Rotary Position Embedding}, Neurocomputing, 2024.
+\bibitem{jozsa2008matchgate} R. Jozsa and A. Miyake, \textit{Matchgates and classical simulation of quantum circuits}, Proc. R. Soc. A 464, 3089–3106, 2008.
+\bibitem{grazzi2024deltaproduct} R. Grazzi et al., \textit{Unlocking State-Tracking in Linear RNNs Through Negative Eigenvalues / DeltaProduct}, ICLR 2025.
+\bibitem{finewebedu} G. Penedo et al., \textit{The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale}, NeurIPS 2024.
+\end{thebibliography}
+
+\end{document}

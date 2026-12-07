@@ -1,0 +1,41 @@
+{
+  "arch_mode": "hybrid",
+  "architectures": [
+    "QuatSO4ForCausalLM"
+  ],
+  "attn_layers": [
+    3,
+    7,
+    11
+  ],
+  "auto_map": {
+    "AutoConfig": "configuration_quat_so4.QuatSO4Config",
+    "AutoModelForCausalLM": "modeling_quat_so4.QuatSO4ForCausalLM"
+  },
+  "bos_token_id": 0,
+  "cptp_layers": [
+    2,
+    6,
+    10
+  ],
+  "dtype": "float32",
+  "eos_token_id": 0,
+  "hidden_size": 768,
+  "initializer_range": 0.02,
+  "intermediate_size": 2304,
+  "max_position_embeddings": 8192,
+  "model_type": "quat_so4",
+  "n_cptp_qubits": 96,
+  "n_matchgate_givens": 4,
+  "n_quat_channels": 192,
+  "num_attention_heads": 12,
+  "num_hidden_layers": 12,
+  "pad_token_id": 1,
+  "rms_norm_eps": 1e-06,
+  "rope_theta": 10000.0,
+  "transformers_version": "4.57.6",
+  "use_cache": true,
+  "use_cuda_scan": true,
+  "vocab_size": 32768,
+  "zoh_discretize": true
+}

@@ -19,3 +19,4 @@ checkpoints/
 *.u16
 *.u8
 *.pyd
+*.tar.gz

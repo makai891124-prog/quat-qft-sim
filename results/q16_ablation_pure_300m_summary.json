@@ -1,0 +1,81 @@
+{
+  "run_name": "QuatSO4-Pure-125M-300M",
+  "arch": "pure_so4",
+  "n_params": 124373040,
+  "world_size": 1,
+  "seq_len": 1024,
+  "tokens_per_step": 262144,
+  "total_steps": 1145,
+  "tokens_trained": 300154880,
+  "train_time_sec": 4396.1,
+  "avg_tok_per_sec": 68277.9,
+  "peak_vram_gb_rank0": 24.22,
+  "curve": [
+    {
+      "step": 200,
+      "tokens_seen": 52428800,
+      "elapsed_s": 754.7,
+      "wt103_valid_ppl": 176.459,
+      "wt103_valid_bpb": 1.71793,
+      "fineweb_valid_ppl": 145.094,
+      "zh_valid_ppl": 1365.82,
+      "cptp_max_bloch_norm": 0.989086,
+      "cptp_max_scalar_leak": 1e-07
+    },
+    {
+      "step": 400,
+      "tokens_seen": 104857600,
+      "elapsed_s": 1525.7,
+      "wt103_valid_ppl": 93.215,
+      "wt103_valid_bpb": 1.506,
+      "fineweb_valid_ppl": 82.17,
+      "zh_valid_ppl": 642.471,
+      "cptp_max_bloch_norm": 0.995179,
+      "cptp_max_scalar_leak": 8e-08
+    },
+    {
+      "step": 600,
+      "tokens_seen": 157286400,
+      "elapsed_s": 2280.0,
+      "wt103_valid_ppl": 69.836,
+      "wt103_valid_bpb": 1.4101,
+      "fineweb_valid_ppl": 63.497,
+      "zh_valid_ppl": 411.442,
+      "cptp_max_bloch_norm": 0.997539,
+      "cptp_max_scalar_leak": 1.1e-07
+    },
+    {
+      "step": 800,
+      "tokens_seen": 209715200,
+      "elapsed_s": 3052.2,
+      "wt103_valid_ppl": 58.76,
+      "wt103_valid_bpb": 1.35275,
+      "fineweb_valid_ppl": 54.846,
+      "zh_valid_ppl": 311.355,
+      "cptp_max_bloch_norm": 0.99865,
+      "cptp_max_scalar_leak": 8e-08
+    },
+    {
+      "step": 1000,
+      "tokens_seen": 262144000,
+      "elapsed_s": 3823.8,
+      "wt103_valid_ppl": 53.547,
+      "wt103_valid_bpb": 1.3219,
+      "fineweb_valid_ppl": 49.984,
+      "zh_valid_ppl": 266.87,
+      "cptp_max_bloch_norm": 0.999232,
+      "cptp_max_scalar_leak": 7e-08
+    },
+    {
+      "step": 1145,
+      "tokens_seen": 300154880,
+      "elapsed_s": 4371.8,
+      "wt103_valid_ppl": 51.761,
+      "wt103_valid_bpb": 1.31064,
+      "fineweb_valid_ppl": 48.354,
+      "zh_valid_ppl": 251.857,
+      "cptp_max_bloch_norm": 0.996327,
+      "cptp_max_scalar_leak": 7e-08
+    }
+  ]
+}
