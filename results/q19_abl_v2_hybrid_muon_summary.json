@@ -1,0 +1,66 @@
+{
+  "run_name": "Abl350M-v2-Hybrid-Muon-250M",
+  "scale": "355m",
+  "arch": "hybrid",
+  "optim": "muon",
+  "muon_lr_mult": 1.5,
+  "params": 353193912,
+  "tokens_seen": 250085376,
+  "total_steps": 954,
+  "seq_len": 2048,
+  "world_size": 2,
+  "total_elapsed_s": 6359.8,
+  "avg_tok_s": 39323.1,
+  "curve": [
+    {
+      "step": 200,
+      "tokens_seen": 52428800,
+      "wt103_val_ppl": 165.415,
+      "wt103_val_bpb": 1.72174,
+      "code_val_ppl": 51.605,
+      "math_val_ppl": 85.162,
+      "cptp_max_bloch": 0.9088588953018188,
+      "elapsed_s": 1179.9
+    },
+    {
+      "step": 400,
+      "tokens_seen": 104857600,
+      "wt103_val_ppl": 80.934,
+      "wt103_val_bpb": 1.48082,
+      "code_val_ppl": 18.702,
+      "math_val_ppl": 39.568,
+      "cptp_max_bloch": 0.9866463541984558,
+      "elapsed_s": 2518.8
+    },
+    {
+      "step": 600,
+      "tokens_seen": 157286400,
+      "wt103_val_ppl": 47.415,
+      "wt103_val_bpb": 1.3006,
+      "code_val_ppl": 8.587,
+      "math_val_ppl": 21.863,
+      "cptp_max_bloch": 0.9930416941642761,
+      "elapsed_s": 3858.4
+    },
+    {
+      "step": 800,
+      "tokens_seen": 209715200,
+      "wt103_val_ppl": 39.752,
+      "wt103_val_bpb": 1.24119,
+      "code_val_ppl": 6.976,
+      "math_val_ppl": 17.759,
+      "cptp_max_bloch": 0.9948803782463074,
+      "elapsed_s": 5205.3
+    },
+    {
+      "step": 954,
+      "tokens_seen": 250085376,
+      "wt103_val_ppl": 37.559,
+      "wt103_val_bpb": 1.22206,
+      "code_val_ppl": 6.558,
+      "math_val_ppl": 16.668,
+      "cptp_max_bloch": 0.9927250146865845,
+      "elapsed_s": 6122.2
+    }
+  ]
+}

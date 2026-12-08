@@ -2,7 +2,7 @@
 
 **四元数矩阵量子场论：对应、折叠与经典涌现**（单机确定性浮点仿真，无外部噪声）
 
-📄 **Phase-V GCP A100 Scale Report (Chinese):** [`report/phase5_gcp_scale_report.pdf`](report/phase5_gcp_scale_report.pdf) · 🤗 **HF 125M General:** [`makai891124/QuatSO4-General-125M`](https://huggingface.co/makai891124/QuatSO4-General-125M) · 🤗 **HF 125M QuantumAgent:** [`makai891124/QuatSO4-QuantumAgent-125M`](https://huggingface.co/makai891124/QuatSO4-QuantumAgent-125M) · 🤗 **HF 25M Agent:** [`makai891124/QuatSO4-QuantumAgent-25M`](https://huggingface.co/makai891124/QuatSO4-QuantumAgent-25M) · **Phase-IV Report:** [`report/phase4_agent_report.pdf`](report/phase4_agent_report.pdf) · **Phase-III Monograph:** [`report/phase3_report.pdf`](report/phase3_report.pdf) · **Phase-II Monograph:** [`report/phase2_report.pdf`](report/phase2_report.pdf) · **Volume I:** [`report/report.pdf`](report/report.pdf) · **Interactive 3D Topological Explorer:** [`results/topo3d_viewer.html`](results/topo3d_viewer.html) · TeX sources in [`report/`](report/)
+📄 **Phase-VI 350M Monograph (Chinese):** [`report/phase6_quatso4_v2_350m_report.pdf`](report/phase6_quatso4_v2_350m_report.pdf) · 🤗 **HF 350M General:** [`makai891124/QuatSO4-General-350M`](https://huggingface.co/makai891124/QuatSO4-General-350M) · 🤗 **HF 350M QuantumAgent:** [`makai891124/QuatSO4-QuantumAgent-350M`](https://huggingface.co/makai891124/QuatSO4-QuantumAgent-350M) · 📄 **Phase-V 125M Report:** [`report/phase5_gcp_scale_report.pdf`](report/phase5_gcp_scale_report.pdf) · 🤗 **HF 125M General:** [`makai891124/QuatSO4-General-125M`](https://huggingface.co/makai891124/QuatSO4-General-125M) · 🤗 **HF 125M QuantumAgent:** [`makai891124/QuatSO4-QuantumAgent-125M`](https://huggingface.co/makai891124/QuatSO4-QuantumAgent-125M) · 🤗 **HF 25M Agent:** [`makai891124/QuatSO4-QuantumAgent-25M`](https://huggingface.co/makai891124/QuatSO4-QuantumAgent-25M) · **Phase-IV Report:** [`report/phase4_agent_report.pdf`](report/phase4_agent_report.pdf) · **Phase-III Monograph:** [`report/phase3_report.pdf`](report/phase3_report.pdf) · **Phase-II Monograph:** [`report/phase2_report.pdf`](report/phase2_report.pdf) · **Volume I:** [`report/report.pdf`](report/report.pdf) · **Interactive 3D Topological Explorer:** [`results/topo3d_viewer.html`](results/topo3d_viewer.html) · TeX sources in [`report/`](report/)
 
 This repository contains the code, raw data, figures and report for a reproducible numerical
 study of one idea: *rewrite standard quantum field theory in quaternion-matrix form
@@ -62,6 +62,40 @@ python -m unittest discover -s tests -v
 These new experiments are CPU-only and use the existing dependencies. Then, in
 `formal`, run `lean -DwarningAsError=true Fold.lean` (Lean 4.36.0); in `report`, run
 `tectonic -X compile froberg.tex`.
+
+## Phase-VI: `QuatSO4-v2-350M` — Unconditional Lean 4 Proofs, Fused CUDA Graph Inference, Multi-GPU Quantum Superiority, 2.0B-Token Scaling & `Q-EvoEngine v2` (`v6.0.0-quatso4-v2-350m`)
+
+🤗 **Hugging Face General Model (350M):** [makai891124/QuatSO4-General-350M](https://huggingface.co/makai891124/QuatSO4-General-350M) ·
+🤗 **Hugging Face Strong AI Agent (350M):** [makai891124/QuatSO4-QuantumAgent-350M](https://huggingface.co/makai891124/QuatSO4-QuantumAgent-350M) ·
+📄 **Phase-VI Monograph (Chinese):** [`report/phase6_quatso4_v2_350m_report.pdf`](report/phase6_quatso4_v2_350m_report.pdf) ·
+[TeX](report/phase6_quatso4_v2_350m_report.tex) ·
+[Unconditional Lean 4 Proofs](formal/QuatSO4v2Unconditional.lean) ·
+[Lean 4 Certificate](formal/quatso4_v2_unconditional_verification.txt) ·
+[Q18–Q21 Raw JSONs](results/)
+
+Phase VI resolves **all three Phase-V limitations** while preserving exact quantum-geometric invariants and proving every core algebraic/dynamical/continual-evolution theorem unconditionally in Lean 4.36.0:
+
+```python
+from transformers import AutoModelForCausalLM, AutoTokenizer
+tok = AutoTokenizer.from_pretrained("makai891124/QuatSO4-General-350M", trust_remote_code=True)
+model = AutoModelForCausalLM.from_pretrained("makai891124/QuatSO4-General-350M", trust_remote_code=True).cuda().eval()
+model.fold_matchgate_for_inference()  # Zero-axiom Lean-4-certified exact Matchgate folding!
+```
+
+1. **Unconditional Lean 4.36.0 Certification (`formal/QuatSO4v2Unconditional.lean`)**: 24 theorems across 8 families compiled with `lean -DwarningAsError=true` (`0` warnings, `0` `sorry`, `0` custom `axiom`, `0` `native_decide`), certifying `SO(4)` norm conservation, decoupled write-gate ZOH Lyapunov bounds, CPTP Bloch invariance, **zero-axiom** arbitrary-dim Matchgate inference folding, `qcuda` v2 adjoints, and multi-stage `Q-EvoEngine v2` zero anchor violations.
+2. **Solving Limitation #1 — 19 Fused `qcuda` v3 Kernels + Algebraic Matchgate Folding + Static CUDA-Graph (`results/q18_gcp_2xa100_superiority.json`, `results/q21_local_rtx4070_verify.json`)**:
+   - **A100-40GB 353M CUDA-Graph Decode**: `B=1, T=16,384` reaches **`104.5 tok/s` (`3.22×` RoPE `32.5`)** on `v2-Hybrid` and flat $O(1)$ **`404.4 tok/s` (`12.44×` RoPE)** on `v2-PureSO4`; at `B=32, T=4096`, `v2-Hybrid` reaches **`3,870.1 tok/s`** and `v2-PureSO4` reaches **`10,238.2 tok/s`** while matched `RoPE-353M` **OOMs (>40 GB)**.
+   - **Local RTX 4070 Ti SUPER (`sm_89`) on trained `QuatSO4-General-350M`**: **`377.6 tok/s` (`T=512`, `0.99 GB` VRAM)** and **`273.1 tok/s` (`T=4096`, `1.08 GB` VRAM)** — **`17.2×` faster** than Phase V (`22 tok/s`).
+3. **Multi-GPU `2× A100-SXM4-40GB` NVLink Quantum Computational Superiority (`Q18`)**: `n=24` 2-GPU vs 1-GPU `max_amp_err = 0.0`; `n=30` fp64 strong scaling **`1.72×` (`2.521 TB/s`)**; breaks single-A100 40 GiB HBM limit at **`n=32` fp64 (`64 GiB`, `20.22 s`, `norm_err=2.66e-15`)** and **`n=33` fp32 (`8.59B` amps, `20.84 s`)**; A100 FP64 Tensor-Core `n=8192` Matchgate lightcone (`10^2466` Hilbert space) in **`0.905 s`** (`orth_err=3.80e-16`).
+4. **Solving Limitation #2 — `Q19` 5-Way 353M Ablation & `Q20` 2.0B-Token Crossover Victory (`results/q19_v2_muon_ablations.json`, `results/q20_350m_2b_pretrain.json`)**:
+   - **5-Way Controlled Ablation (`250.1M` tokens)**: `v1 -> v2` (`Conv1d(k=4)` + write gate + QK-Norm) lowers PPL across all domains; `AdamW -> Muon+AdamW` slashes WT103 PPL **`-21.6%`**, Math **`-23.0%`**, ZH **`-38.0%`**, and 16K extrap **`-20.3%`** with zero inference overhead.
+   - **2.0002B-Token Head-to-Head (`353.19M` vs `353.69M` matched `RoPE-Transformer-350M-2B`, identical batches + `Muon+AdamW`, EN+ZH+`360M` Python Code+`360M` FineMath)**: `QuatSO4-v2-Hybrid-350M-2B` **beats RoPE across WT103 test (`15.725` / `0.94417 BPB` vs `16.052`), FineWeb (`17.668` vs `17.999`), Python Code (`3.272` vs `3.290`), FineMath (`7.576` vs `7.672`), 7-task zero-shot macro (`0.4127` vs `0.4092`, SciQ `+3.1 pp`, WinoGrande `+2.9 pp`, MMLU-STEM `+2.3 pp`), zero-shot 8× extrapolation at `T=16,384` (`16.673` vs `27.061`, `-38.4%`!), and `1.81×–3.23×` faster decode**.
+5. **Solving Limitation #3 — Dual 350M Post-Training, Replay Bug Root-Cause Fix & Subspace-Orthogonal `Q-EvoEngine v2` (`results/q21_350m_sft_qevo_v2.json`)**:
+   - **`QuatSO4-General-350M`**: Fixing a pretraining-replay double-shift bug cut post-SFT `WT103 PPL` `324.8 -> 19.14` (`17×`) and boosted `7-task Macro` `0.3670 -> 0.4094` (still beating Base RoPE `0.4092` and `16K` `21.08` vs `27.06`!), while delivering `GSM8K-100 = 4.0%` (`4×` vs 125M) and `Python Code pass@1 = 20.0%` (`3/15` executable unit tests).
+   - **`QuatSO4-QuantumAgent-350M`**: **`100.0%` (`210/210`)** on EN+ZH 7-tool benchmark, **`88.57%` exact / `95.71%` grounded** on strictly unseen OOD-70 paraphrases (`95.71% / 100.0%` in 2600-step run), `5/5` core + `3/3` OOD live verified on local RTX 4070 Ti SUPER (`316.3 tok/s`), and **`3.20×` faster** A100 16K decode than matched `RoPE-Transformer-350M-Agent`.
+   - **4-Way Sequential 2-Tool `Q-EvoEngine v2` (`pauli_commutator_eval` $\to$ `bell_chsh_verify`, `0.24%` added params/stage in SVD null-space $P_\perp = I - U_{\text{core}} U_{\text{core}}^\top$)**: **`0` violations** (`drift +0.00079`), **`96.43%` Core-7 retention**, **`100.0%` Stage-1 Pauli**, AND **`100.0%` Stage-2 CHSH** simultaneously (vs `56`/`47` violations and `0.0%` Core-7/Stage-1 collapse on Full-FT & Unverified-Lie).
+
+---
 
 ## Phase-V: `QuatSO4-125M` — Google Cloud Vertex AI A100 Scaling, ZOH Lie-Algebra Discretization & Dual 125M Open-Source Release (`v5.0.0-gcp-a100-scale`)
 

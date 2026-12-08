@@ -11,7 +11,20 @@ Install the official Lean toolchain specified in `lean-toolchain`, then:
 cd formal
 lean -DwarningAsError=true Fold.lean
 lean -DwarningAsError=true QuatPhysics.lean
+lean -DwarningAsError=true QAgentVerify.lean
+lean -DwarningAsError=true QuatSO4v2Unconditional.lean
 ```
+
+`QuatSO4v2Unconditional.lean` (Phase VI) unconditionally proves 24 core theorems in pure Lean 4.36.0 core (`import Init`, zero Mathlib, zero `sorry`, zero custom `axiom`, zero `native_decide`) covering:
+1. Rational Cayley/stereographic $S^3$ parametrization (`cayleyS3_den_pos`, `cayleyS3_exact_unit_norm`);
+2. $\mathrm{Spin}(4) = S^3 \times S^3 \to \mathrm{SO}(4)$ exact scaled isometry & homomorphism;
+3. Arbitrary-length chunked parallel associative prefix-scan equivalence to sequential scan (`segReduce_append`, `segReduce_apply_eq_seqRun`, `twoChunkParallelScan_eq_seqScan`);
+4. Continuous-time ZOH Lyapunov contraction, stationary variance conservation, and Gated-DeltaNet-2 decoupled write-gate energy bound (`zoh_step_lyapunov_contraction`, `zoh_stationary_variance_preserved`, `decoupled_write_gate_energy_bound`);
+5. Unconditional 3D Cauchy–Schwarz, single-step & arbitrary-horizon inductive CPTP Bloch-ball invariance (`||r_t|| <= 1`), zero scalar leak, and Sylvester density-matrix positivity & unit trace (`bloch_ball_implies_density_matrix_psd`, `cptpFold_bloch_invariant_inductive`);
+6. Arbitrary-dimension arbitrary-depth `Cl(2d)` Matchgate brick-wall `SO(d)` isometry (`matchgateNet_arbitrary_dim_depth_isometry`) and **zero-axiom exact Matchgate inference folding** (`matchgate_inference_folding_exact`);
+7. Exact Cayley/Muon orthogonal retraction (`cayley_so2_exact_orthogonal_and_det_one`) and fused `qcuda` v2 analytical reverse-mode adjoint identities (`qcuda_v2_adjoint_and_gradients`);
+8. Subspace-orthogonal zero-interference theorem (`orthogonal_subspace_zero_interference`) and multi-stage verifier-gated `Q-EvoEngine v2` unconditional zero-violation & bounded-drift certificates (`qevoRun_unconditional_invariants`, `qevoMultiStage_zero_violations_all_stages`).
+Checked verbatim axiom output is recorded in [quatso4_v2_unconditional_verification.txt](quatso4_v2_unconditional_verification.txt).
 
 `Fold.lean` proves composition, iteration, uniqueness under an injective embedding,
 symmetry transport, compatible moving frames, quotient descent, and stability under

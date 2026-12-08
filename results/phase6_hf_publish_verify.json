@@ -1,0 +1,32 @@
+{
+  "hf_user": "makai891124",
+  "timestamp_utc": "2026-12-08T07:46:15Z",
+  "repos": {
+    "makai891124/QuatSO4-General-350M": {
+      "url": "https://huggingface.co/makai891124/QuatSO4-General-350M",
+      "commit_url": "https://huggingface.co/makai891124/QuatSO4-General-350M/commit/a95b6d7f710c6107dd359d9091bae65b002de212",
+      "oid": "a95b6d7f710c6107dd359d9091bae65b002de212",
+      "roundtrip_verified": true,
+      "roundtrip_n_params": 353193912,
+      "roundtrip_cptp": {
+        "n_cptp_layers": 6,
+        "max_bloch_norm": 0.9780840873718262,
+        "max_scalar_leak": 0.0
+      },
+      "roundtrip_sample": "Here is a Python function that implements this approach:\n\n```python\ndef factorial(n):\n    if n == 0:\n        return 1\n    else:\n        return n * factorial(n-1)\n```\n\nThis function works by first calculating the factorial of the number `n` using the formula `n * factorial(n-1) = n * factorial(n-2)`. The result is then multiplied by the factorial of the number `n`"
+    },
+    "makai891124/QuatSO4-QuantumAgent-350M": {
+      "url": "https://huggingface.co/makai891124/QuatSO4-QuantumAgent-350M",
+      "commit_url": "https://huggingface.co/makai891124/QuatSO4-QuantumAgent-350M/commit/2cfea39b06a5f5b7c6fbc78159a776f887ca728b",
+      "oid": "2cfea39b06a5f5b7c6fbc78159a776f887ca728b",
+      "roundtrip_verified": true,
+      "roundtrip_n_params": 353193912,
+      "roundtrip_cptp": {
+        "n_cptp_layers": 6,
+        "max_bloch_norm": 0.9751244783401489,
+        "max_scalar_leak": 0.0
+      },
+      "roundtrip_sample": "<|thought|>Use qsv_simulate with preset=ghz and n_qubits=4.\n<|tool_call|>{\"tool\":\"qsv_simulate\",\"args\":{\"n_qubits\":4,\"preset\":\"ghz\"}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"qsv_simulate\",\"n_qubits\":4,\"n_gates\":4,\"norm_err\":0.0,\"z_expectations\":[-0.0,-0.0,-0.0,-0.0],\"entanglement_entropy_bits\":1.0,\"top_probabilities\":{\"0000\":0.5,\"1111\":0.5},\"verified\":true}<|/tool_result|>\nExact simulation verified (norm_err=0.0): Z expectations = [-0.0, -0.0, -0.0, -0.0], entanglement entropy = 1.0 bits, top probabilities = {'0000': 0.5, '1111': 0.5}. <|verified|>"
+    }
+  }
+}

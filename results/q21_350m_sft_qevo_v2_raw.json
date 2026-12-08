@@ -1,0 +1,2781 @@
+{
+  "general_instance_350m": {
+    "sft_log": {
+      "name": "QuatSO4-General-350M",
+      "steps": 2800,
+      "init_val_nll": 1.7743,
+      "final_val_nll": 1.1064,
+      "best_val_nll": 1.1041,
+      "elapsed_s": 2726.6,
+      "curve": [
+        {
+          "step": 0,
+          "val_nll": 1.7743
+        },
+        {
+          "step": 300,
+          "val_nll": 1.3016
+        },
+        {
+          "step": 600,
+          "val_nll": 1.2535
+        },
+        {
+          "step": 900,
+          "val_nll": 1.207
+        },
+        {
+          "step": 1200,
+          "val_nll": 1.1757
+        },
+        {
+          "step": 1500,
+          "val_nll": 1.151
+        },
+        {
+          "step": 1800,
+          "val_nll": 1.1317
+        },
+        {
+          "step": 2100,
+          "val_nll": 1.1135
+        },
+        {
+          "step": 2400,
+          "val_nll": 1.1078
+        },
+        {
+          "step": 2700,
+          "val_nll": 1.1041
+        },
+        {
+          "step": 2800,
+          "val_nll": 1.1064
+        }
+      ]
+    },
+    "general_eval": {
+      "model_dir": "/tmp/phase6_sft/QuatSO4-General-350M",
+      "arch_mode": "hybrid",
+      "params": 353193912,
+      "hidden_size": 1024,
+      "num_hidden_layers": 24,
+      "attn_layers": [
+        3,
+        7,
+        11,
+        15,
+        19,
+        23
+      ],
+      "cptp_layers": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22
+      ],
+      "conv_kernel_size": 4,
+      "use_write_gate": true,
+      "qk_norm": true,
+      "wt103_valid": {
+        "seq_len": 2048,
+        "loss": 5.74396,
+        "ppl": 312.3,
+        "tokens": 266240,
+        "bpb": 1.93593
+      },
+      "wt103_test": {
+        "seq_len": 2048,
+        "loss": 5.78329,
+        "ppl": 324.826,
+        "tokens": 305152,
+        "bpb": 1.98181
+      },
+      "fineweb_valid": {
+        "seq_len": 2048,
+        "loss": 5.79903,
+        "ppl": 329.98,
+        "tokens": 522240
+      },
+      "code_valid": {
+        "seq_len": 2048,
+        "loss": 6.31834,
+        "ppl": 554.651,
+        "tokens": 522240
+      },
+      "math_valid": {
+        "seq_len": 2048,
+        "loss": 5.46567,
+        "ppl": 236.435,
+        "tokens": 522240
+      },
+      "zh_valid": {
+        "seq_len": 2048,
+        "loss": 6.41797,
+        "ppl": 612.757,
+        "tokens": 522240
+      },
+      "length_extrapolation_wt103_test": {
+        "T2048": {
+          "seq_len": 2048,
+          "loss": 5.78329,
+          "ppl": 324.826,
+          "tokens": 305152,
+          "bpb": 1.98181
+        },
+        "T4096": {
+          "seq_len": 4096,
+          "loss": 5.64934,
+          "ppl": 284.105,
+          "tokens": 303104,
+          "bpb": 1.9359
+        },
+        "T8192": {
+          "seq_len": 8192,
+          "loss": 5.33721,
+          "ppl": 207.931,
+          "tokens": 303104,
+          "bpb": 1.82894
+        },
+        "T16384": {
+          "seq_len": 16384,
+          "loss": 4.86669,
+          "ppl": 129.89,
+          "tokens": 294912,
+          "bpb": 1.66771
+        }
+      },
+      "zero_shot_benchmarks": {
+        "hellaswag": {
+          "n": 2000,
+          "acc": 0.2865,
+          "acc_norm": 0.3025
+        },
+        "piqa": {
+          "n": 1838,
+          "acc": 0.5637,
+          "acc_norm": 0.5582
+        },
+        "arc_easy": {
+          "n": 2376,
+          "acc": 0.3704,
+          "acc_norm": 0.3678
+        },
+        "arc_challenge": {
+          "n": 1172,
+          "acc": 0.2184,
+          "acc_norm": 0.2491
+        },
+        "sciq": {
+          "n": 1000,
+          "acc": 0.366,
+          "acc_norm": 0.352
+        },
+        "winogrande": {
+          "n": 1267,
+          "acc": 0.4893,
+          "acc_norm": 0.4807
+        },
+        "mmlu_stem": {
+          "n": 800,
+          "acc": 0.25,
+          "acc_norm": 0.2737
+        }
+      },
+      "zero_shot_macro_avg": 0.367,
+      "physicality_audit": {
+        "all_passed": true,
+        "causal_leak_max": 0.0,
+        "dynamic_cache_parity_max_err": 1.0073184967041016e-05,
+        "cuda_graph_parity_max_err": 9.059906005859375e-06,
+        "matchgate_folding_max_err": 1.33514404296875e-05,
+        "matchgate_layers": 36,
+        "matchgate_orthogonality_max_err": 3.814697265625e-06,
+        "cptp": {
+          "n_cptp_layers": 6,
+          "max_bloch_norm": 0.9995704889297485,
+          "max_scalar_leak": 5.263200364424847e-08
+        }
+      },
+      "cuda_graph_decode_scaling": {
+        "B1_T1024": {
+          "decode_tok_s": 292.2,
+          "ms_per_step": 3.422,
+          "peak_vram_mb": 1220.9
+        },
+        "B1_T4096": {
+          "decode_tok_s": 212.2,
+          "ms_per_step": 4.714,
+          "peak_vram_mb": 1895.2
+        },
+        "B1_T8192": {
+          "decode_tok_s": 156.4,
+          "ms_per_step": 6.393,
+          "peak_vram_mb": 2791.0
+        },
+        "B1_T16000": {
+          "decode_tok_s": 103.6,
+          "ms_per_step": 9.652,
+          "peak_vram_mb": 4492.0
+        },
+        "B16_T4096": {
+          "decode_tok_s": 2739.2,
+          "ms_per_step": 5.841,
+          "peak_vram_mb": 15267.1
+        }
+      },
+      "eval_time_sec": 209.6,
+      "gsm8k_test_100": {
+        "n": 100,
+        "correct": 8,
+        "exact_match": 0.08,
+        "tool_used_rate": 0.0,
+        "samples": [
+          {
+            "question": "Janet’s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at ",
+            "gold": "18",
+            "pred": "84",
+            "correct": false,
+            "tools": 0
+          },
+          {
+            "question": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?",
+            "gold": "3",
+            "pred": "3",
+            "correct": true,
+            "tools": 0
+          },
+          {
+            "question": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased the value of the house by 150%.  How muc",
+            "gold": "70000",
+            "pred": "110000",
+            "correct": false,
+            "tools": 0
+          },
+          {
+            "question": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meters does he run a week?",
+            "gold": "540",
+            "pred": "27",
+            "correct": false,
+            "tools": 0
+          },
+          {
+            "question": "Every day, Wendi feeds each of her chickens three cups of mixed chicken feed, containing seeds, mealworms and vegetables to help keep them healthy.  She gives t",
+            "gold": "20",
+            "pred": "135",
+            "correct": false,
+            "tools": 0
+          }
+        ]
+      },
+      "python_code_exec_15": {
+        "n": 15,
+        "passed": 4,
+        "pass_at_1": 0.2667,
+        "details": [
+          {
+            "fn": "fib",
+            "passed": false,
+            "err": "AssertionError: "
+          },
+          {
+            "fn": "is_palindrome",
+            "passed": true,
+            "err": ""
+          },
+          {
+            "fn": "factorial",
+            "passed": true,
+            "err": ""
+          },
+          {
+            "fn": "gcd",
+            "passed": true,
+            "err": ""
+          },
+          {
+            "fn": "is_prime",
+            "passed": true,
+            "err": ""
+          },
+          {
+            "fn": "reverse_words",
+            "passed": false,
+            "err": "AssertionError: "
+          },
+          {
+            "fn": "flatten",
+            "passed": false,
+            "err": "RecursionError: maximum recursion depth exceeded"
+          },
+          {
+            "fn": "two_sum",
+            "passed": false,
+            "err": "AssertionError: "
+          },
+          {
+            "fn": "count_vowels",
+            "passed": false,
+            "err": "AssertionError: "
+          },
+          {
+            "fn": "binary_search",
+            "passed": false,
+            "err": "RecursionError: maximum recursion depth exceeded while calling a Python object"
+          },
+          {
+            "fn": "unique_preserve",
+            "passed": false,
+            "err": "SyntaxError: invalid syntax (<string>, line 5)"
+          },
+          {
+            "fn": "dot_product",
+            "passed": false,
+            "err": "TypeError: can't multiply sequence by non-int of type 'list'"
+          },
+          {
+            "fn": "sum_digits",
+            "passed": false,
+            "err": "TypeError: 'int' object is not iterable"
+          },
+          {
+            "fn": "second_largest",
+            "passed": false,
+            "err": "AssertionError: "
+          },
+          {
+            "fn": "matrix_transpose",
+            "passed": false,
+            "err": "AssertionError: "
+          }
+        ]
+      }
+    },
+    "gsm8k_test_100": {
+      "n": 100,
+      "correct": 8,
+      "exact_match": 0.08,
+      "tool_used_rate": 0.0,
+      "samples": [
+        {
+          "question": "Janet’s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at ",
+          "gold": "18",
+          "pred": "84",
+          "correct": false,
+          "tools": 0
+        },
+        {
+          "question": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?",
+          "gold": "3",
+          "pred": "3",
+          "correct": true,
+          "tools": 0
+        },
+        {
+          "question": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased the value of the house by 150%.  How muc",
+          "gold": "70000",
+          "pred": "110000",
+          "correct": false,
+          "tools": 0
+        },
+        {
+          "question": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meters does he run a week?",
+          "gold": "540",
+          "pred": "27",
+          "correct": false,
+          "tools": 0
+        },
+        {
+          "question": "Every day, Wendi feeds each of her chickens three cups of mixed chicken feed, containing seeds, mealworms and vegetables to help keep them healthy.  She gives t",
+          "gold": "20",
+          "pred": "135",
+          "correct": false,
+          "tools": 0
+        }
+      ]
+    },
+    "python_code_exec_15": {
+      "n": 15,
+      "passed": 4,
+      "pass_at_1": 0.2667,
+      "details": [
+        {
+          "fn": "fib",
+          "passed": false,
+          "err": "AssertionError: "
+        },
+        {
+          "fn": "is_palindrome",
+          "passed": true,
+          "err": ""
+        },
+        {
+          "fn": "factorial",
+          "passed": true,
+          "err": ""
+        },
+        {
+          "fn": "gcd",
+          "passed": true,
+          "err": ""
+        },
+        {
+          "fn": "is_prime",
+          "passed": true,
+          "err": ""
+        },
+        {
+          "fn": "reverse_words",
+          "passed": false,
+          "err": "AssertionError: "
+        },
+        {
+          "fn": "flatten",
+          "passed": false,
+          "err": "RecursionError: maximum recursion depth exceeded"
+        },
+        {
+          "fn": "two_sum",
+          "passed": false,
+          "err": "AssertionError: "
+        },
+        {
+          "fn": "count_vowels",
+          "passed": false,
+          "err": "AssertionError: "
+        },
+        {
+          "fn": "binary_search",
+          "passed": false,
+          "err": "RecursionError: maximum recursion depth exceeded while calling a Python object"
+        },
+        {
+          "fn": "unique_preserve",
+          "passed": false,
+          "err": "SyntaxError: invalid syntax (<string>, line 5)"
+        },
+        {
+          "fn": "dot_product",
+          "passed": false,
+          "err": "TypeError: can't multiply sequence by non-int of type 'list'"
+        },
+        {
+          "fn": "sum_digits",
+          "passed": false,
+          "err": "TypeError: 'int' object is not iterable"
+        },
+        {
+          "fn": "second_largest",
+          "passed": false,
+          "err": "AssertionError: "
+        },
+        {
+          "fn": "matrix_transpose",
+          "passed": false,
+          "err": "AssertionError: "
+        }
+      ]
+    },
+    "live_transcripts": [
+      {
+        "user": "Explain the difference between classical bits and quantum qubits in three clear sentences.",
+        "tool_events": [],
+        "response": "In three sentences, the distinction between classical bits (B) and quantum qubits (Q) is significant. \n\nBody B consists of two qubits, which are the basic bits of a quantum computer. It consists of a single qubit, which is a single point in space, and a quantum bit, which is a quantum one. The quantum bits are responsible for the properties of all particles in the universe, including the behavior of particles in the quantum realm.\n\nQ: What is the quantum bits, and how do they work?\n\nThe quantum bits are the basic bits of a quantum computer, which are the basic units of information in quantum mechanics. They are responsible for the properties of all particles in the quantum realm, including the behavior of particles in the quantum realm.\n\nQ: What is the quantum state, and how does it work?\n\nThe quantum state is a fundamental concept in quantum mechanics that describes the state of a particle in a quantum field. It is a fundamental parameter that describes the behavior of particles in a quantum field. The quantum state is a fundamental parameter that describes the state of a particle in a quantum field.\n\nQ: What"
+      },
+      {
+        "user": "请用简洁清晰的中文解释什么是四元数以及为什么它在三维旋转中可以避免万向节死锁。",
+        "tool_events": [],
+        "response": "四元数是指一组三维旋转的旋转体，即一个三维旋转体，即一个三维旋转体。"
+      },
+      {
+        "user": "Write a clean Python function `is_prime(n)` to test whether n is prime.",
+        "tool_events": [],
+        "response": "Here's a Python function that checks whether a number is prime:\n\n```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n```\n\nThis function works by checking whether the number is divisible by any number between 2 and its square root (in this case, 2). If it is, it returns True, indicating that the number is prime. Otherwise, it returns False. \n\nYou can use this function like this:\n\n```python\nprint(is_prime(10))  # True\nprint(is_prime(20))  # False\nprint(is_prime(30))  # True\n```"
+      },
+      {
+        "user": "A store sells apples for $2 each and oranges for $3 each. If Maria buys 7 apples and 5 oranges and pays with a $50 bill, how much change does she receive?",
+        "tool_events": [],
+        "response": "Maria buys 7 apples at $2 each, so she spends 7 * $2 = $14 on apples.\nShe also buys 5 oranges at $3 each, so she spends 5 * $3 = $15 on oranges.\nIn total, Maria spends $14 + $15 = $29.\nSince she pays with a $50 bill, she receives $50 - $29 = $17 in change.\n#### 17\nThe answer is: 17\n#### 17"
+      }
+    ]
+  },
+  "quantum_agent_instance_350m": {
+    "sft_log": {
+      "name": "QuatSO4-QuantumAgent-350M",
+      "steps": 2200,
+      "init_val_nll": 2.8394,
+      "final_val_nll": 0.0007,
+      "best_val_nll": 0.0007,
+      "elapsed_s": 1993.1,
+      "curve": [
+        {
+          "step": 0,
+          "val_nll": 2.8394
+        },
+        {
+          "step": 300,
+          "val_nll": 0.0051
+        },
+        {
+          "step": 600,
+          "val_nll": 0.0026
+        },
+        {
+          "step": 900,
+          "val_nll": 0.0014
+        },
+        {
+          "step": 1200,
+          "val_nll": 0.0011
+        },
+        {
+          "step": 1500,
+          "val_nll": 0.0008
+        },
+        {
+          "step": 1800,
+          "val_nll": 0.0007
+        },
+        {
+          "step": 2100,
+          "val_nll": 0.0007
+        },
+        {
+          "step": 2200,
+          "val_nll": 0.0007
+        }
+      ]
+    },
+    "tool_eval_210": {
+      "total_prompts": 210,
+      "valid_json_rate": 1.0,
+      "tool_routing_acc": 1.0,
+      "exact_args_acc": 1.0,
+      "exec_verified_rate": 1.0,
+      "grounded_answer_rate": 1.0,
+      "per_tool": {
+        "qsv_simulate": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "qec513_verify": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "a5_word_reduce": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "so4_group_eval": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "clifford_t_bloch": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "matchgate_lightcone": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "python_math_verify": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        }
+      },
+      "eval_time_sec": 715.9
+    },
+    "ood_paraphrase_eval_70": {
+      "total_prompts": 70,
+      "valid_json_rate": 0.9571,
+      "tool_routing_acc": 0.9429,
+      "exact_args_acc": 0.8857,
+      "exec_verified_rate": 0.9571,
+      "grounded_answer_rate": 0.9571,
+      "per_tool": {
+        "qsv_simulate": {
+          "n": 10,
+          "valid_json": 8,
+          "right_tool": 8,
+          "exact_args": 4,
+          "exec_verified": 8,
+          "grounded": 8
+        },
+        "qec513_verify": {
+          "n": 10,
+          "valid_json": 9,
+          "right_tool": 8,
+          "exact_args": 8,
+          "exec_verified": 9,
+          "grounded": 9
+        },
+        "a5_word_reduce": {
+          "n": 10,
+          "valid_json": 10,
+          "right_tool": 10,
+          "exact_args": 10,
+          "exec_verified": 10,
+          "grounded": 10
+        },
+        "so4_group_eval": {
+          "n": 10,
+          "valid_json": 10,
+          "right_tool": 10,
+          "exact_args": 10,
+          "exec_verified": 10,
+          "grounded": 10
+        },
+        "clifford_t_bloch": {
+          "n": 10,
+          "valid_json": 10,
+          "right_tool": 10,
+          "exact_args": 10,
+          "exec_verified": 10,
+          "grounded": 10
+        },
+        "matchgate_lightcone": {
+          "n": 10,
+          "valid_json": 10,
+          "right_tool": 10,
+          "exact_args": 10,
+          "exec_verified": 10,
+          "grounded": 10
+        },
+        "python_math_verify": {
+          "n": 10,
+          "valid_json": 10,
+          "right_tool": 10,
+          "exact_args": 10,
+          "exec_verified": 10,
+          "grounded": 10
+        }
+      },
+      "eval_time_sec": 240.4
+    },
+    "gsm8k_tool_100": {
+      "n": 100,
+      "correct": 3,
+      "exact_match": 0.03,
+      "tool_used_rate": 0.96,
+      "samples": [
+        {
+          "question": "Janet’s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at ",
+          "gold": "18",
+          "pred": "94",
+          "correct": false,
+          "tools": 1
+        },
+        {
+          "question": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?",
+          "gold": "3",
+          "pred": "6",
+          "correct": false,
+          "tools": 1
+        },
+        {
+          "question": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased the value of the house by 150%.  How muc",
+          "gold": "70000",
+          "pred": "15000",
+          "correct": false,
+          "tools": 1
+        },
+        {
+          "question": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meters does he run a week?",
+          "gold": "540",
+          "pred": "540",
+          "correct": true,
+          "tools": 1
+        },
+        {
+          "question": "Every day, Wendi feeds each of her chickens three cups of mixed chicken feed, containing seeds, mealworms and vegetables to help keep them healthy.  She gives t",
+          "gold": "20",
+          "pred": "45",
+          "correct": false,
+          "tools": 1
+        }
+      ]
+    },
+    "general_eval": {
+      "model_dir": "/tmp/phase6_sft/QuatSO4-QuantumAgent-350M",
+      "arch_mode": "hybrid",
+      "params": 353193912,
+      "hidden_size": 1024,
+      "num_hidden_layers": 24,
+      "attn_layers": [
+        3,
+        7,
+        11,
+        15,
+        19,
+        23
+      ],
+      "cptp_layers": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22
+      ],
+      "conv_kernel_size": 4,
+      "use_write_gate": true,
+      "qk_norm": true,
+      "wt103_valid": {
+        "seq_len": 2048,
+        "loss": 5.84426,
+        "ppl": 345.248,
+        "tokens": 266240,
+        "bpb": 1.96973
+      },
+      "wt103_test": {
+        "seq_len": 2048,
+        "loss": 5.888,
+        "ppl": 360.682,
+        "tokens": 305152,
+        "bpb": 2.01769
+      },
+      "fineweb_valid": {
+        "seq_len": 2048,
+        "loss": 5.89548,
+        "ppl": 363.391,
+        "tokens": 522240
+      },
+      "code_valid": {
+        "seq_len": 2048,
+        "loss": 6.58616,
+        "ppl": 724.988,
+        "tokens": 522240
+      },
+      "math_valid": {
+        "seq_len": 2048,
+        "loss": 5.67802,
+        "ppl": 292.37,
+        "tokens": 522240
+      },
+      "zh_valid": {
+        "seq_len": 2048,
+        "loss": 6.21846,
+        "ppl": 501.928,
+        "tokens": 522240
+      },
+      "length_extrapolation_wt103_test": {
+        "T2048": {
+          "seq_len": 2048,
+          "loss": 5.888,
+          "ppl": 360.682,
+          "tokens": 305152,
+          "bpb": 2.01769
+        },
+        "T4096": {
+          "seq_len": 4096,
+          "loss": 5.81844,
+          "ppl": 336.448,
+          "tokens": 303104,
+          "bpb": 1.99385
+        },
+        "T8192": {
+          "seq_len": 8192,
+          "loss": 5.70872,
+          "ppl": 301.485,
+          "tokens": 303104,
+          "bpb": 1.95625
+        },
+        "T16384": {
+          "seq_len": 16384,
+          "loss": 5.55474,
+          "ppl": 258.46,
+          "tokens": 294912,
+          "bpb": 1.90349
+        }
+      },
+      "zero_shot_benchmarks": {
+        "hellaswag": {
+          "n": 2000,
+          "acc": 0.2905,
+          "acc_norm": 0.3015
+        },
+        "piqa": {
+          "n": 1838,
+          "acc": 0.574,
+          "acc_norm": 0.568
+        },
+        "arc_easy": {
+          "n": 2376,
+          "acc": 0.3838,
+          "acc_norm": 0.383
+        },
+        "arc_challenge": {
+          "n": 1172,
+          "acc": 0.2184,
+          "acc_norm": 0.2568
+        },
+        "sciq": {
+          "n": 1000,
+          "acc": 0.379,
+          "acc_norm": 0.373
+        },
+        "winogrande": {
+          "n": 1267,
+          "acc": 0.4917,
+          "acc_norm": 0.4925
+        },
+        "mmlu_stem": {
+          "n": 800,
+          "acc": 0.2462,
+          "acc_norm": 0.26
+        }
+      },
+      "zero_shot_macro_avg": 0.3743,
+      "physicality_audit": {
+        "all_passed": true,
+        "causal_leak_max": 0.0,
+        "dynamic_cache_parity_max_err": 1.1444091796875e-05,
+        "cuda_graph_parity_max_err": 1.0728836059570312e-05,
+        "matchgate_folding_max_err": 1.0251998901367188e-05,
+        "matchgate_layers": 36,
+        "matchgate_orthogonality_max_err": 3.814697265625e-06,
+        "cptp": {
+          "n_cptp_layers": 6,
+          "max_bloch_norm": 0.9999644756317139,
+          "max_scalar_leak": 5.3994462234641105e-08
+        }
+      },
+      "cuda_graph_decode_scaling": {
+        "B1_T1024": {
+          "decode_tok_s": 289.0,
+          "ms_per_step": 3.46,
+          "peak_vram_mb": 1220.9
+        },
+        "B1_T4096": {
+          "decode_tok_s": 212.8,
+          "ms_per_step": 4.7,
+          "peak_vram_mb": 1895.2
+        },
+        "B1_T8192": {
+          "decode_tok_s": 155.7,
+          "ms_per_step": 6.423,
+          "peak_vram_mb": 2791.0
+        },
+        "B1_T16000": {
+          "decode_tok_s": 103.6,
+          "ms_per_step": 9.649,
+          "peak_vram_mb": 4492.0
+        },
+        "B16_T4096": {
+          "decode_tok_s": 2738.7,
+          "ms_per_step": 5.842,
+          "peak_vram_mb": 15267.1
+        }
+      },
+      "eval_time_sec": 208.2
+    },
+    "continual_qevo_v2_4way": {
+      "static_base": {
+        "anchor_loss": 0.00033,
+        "core7_exact_args": 1.0,
+        "core7_grounded": 1.0,
+        "tool1_pauli_exact_args": 0.0,
+        "tool2_chsh_exact_args": 0.0
+      },
+      "full_weight_online_ft": {
+        "final_anchor_loss": 4.96531,
+        "anchor_drift": 4.96498,
+        "total_violations": 56,
+        "core7_after_stage2": {
+          "total_prompts": 28,
+          "valid_json_rate": 0.25,
+          "tool_routing_acc": 0.0,
+          "exact_args_acc": 0.0,
+          "exec_verified_rate": 0.25,
+          "grounded_answer_rate": 0.25,
+          "per_tool": {
+            "qsv_simulate": {
+              "n": 4,
+              "valid_json": 1,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 1,
+              "grounded": 1
+            },
+            "qec513_verify": {
+              "n": 4,
+              "valid_json": 2,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 2,
+              "grounded": 2
+            },
+            "a5_word_reduce": {
+              "n": 4,
+              "valid_json": 0,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 0,
+              "grounded": 0
+            },
+            "so4_group_eval": {
+              "n": 4,
+              "valid_json": 1,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 1,
+              "grounded": 1
+            },
+            "clifford_t_bloch": {
+              "n": 4,
+              "valid_json": 0,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 0,
+              "grounded": 0
+            },
+            "matchgate_lightcone": {
+              "n": 4,
+              "valid_json": 2,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 2,
+              "grounded": 2
+            },
+            "python_math_verify": {
+              "n": 4,
+              "valid_json": 1,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 1,
+              "grounded": 1
+            }
+          },
+          "eval_time_sec": 110.4
+        },
+        "tool1_after_stage2": {
+          "total_prompts": 30,
+          "valid_json_rate": 0.0,
+          "tool_routing_acc": 0.0,
+          "exact_args_acc": 0.0,
+          "exec_verified_rate": 0.0,
+          "grounded_answer_rate": 0.0,
+          "per_tool": {
+            "pauli_commutator_eval": {
+              "n": 30,
+              "valid_json": 0,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 0,
+              "grounded": 0
+            }
+          },
+          "eval_time_sec": 144.2
+        },
+        "tool2_after_stage2": {
+          "total_prompts": 30,
+          "valid_json_rate": 1.0,
+          "tool_routing_acc": 1.0,
+          "exact_args_acc": 1.0,
+          "exec_verified_rate": 1.0,
+          "grounded_answer_rate": 1.0,
+          "per_tool": {
+            "bell_chsh_verify": {
+              "n": 30,
+              "valid_json": 30,
+              "right_tool": 30,
+              "exact_args": 30,
+              "exec_verified": 30,
+              "grounded": 30
+            }
+          },
+          "eval_time_sec": 97.5
+        }
+      },
+      "unverified_lie_online": {
+        "stage1": {
+          "stage_name": "unv_stage1_pauli",
+          "verifier_gated": false,
+          "use_subspace_projection": false,
+          "mean_core_subspace_rank": 0.0,
+          "added_stage_params": 839680,
+          "init_target_loss": 1.702322463862313,
+          "final_target_loss": 0.003926948699697282,
+          "init_anchor_loss": 0.0003282672298944021,
+          "final_anchor_loss": 0.7408673215552908,
+          "anchor_ceiling": 0.050328267229894405,
+          "accepted": 28,
+          "rejected": 0,
+          "anchor_violations": 25,
+          "history": [
+            {
+              "step": 0,
+              "target_loss": 1.702322463862313,
+              "anchor_loss": 0.0003282672298944021,
+              "accepted": true
+            },
+            {
+              "step": 1,
+              "target_loss": 1.1383380401154326,
+              "anchor_loss": 0.0003321112008241843,
+              "accepted": true
+            },
+            {
+              "step": 2,
+              "target_loss": 0.5169476450382176,
+              "anchor_loss": 0.0024316796637804962,
+              "accepted": true
+            },
+            {
+              "step": 3,
+              "target_loss": 0.20227240690970777,
+              "anchor_loss": 0.011335809472640901,
+              "accepted": true
+            },
+            {
+              "step": 4,
+              "target_loss": 0.10217191724729617,
+              "anchor_loss": 0.05128875809568279,
+              "accepted": true
+            },
+            {
+              "step": 5,
+              "target_loss": 0.04574183306955855,
+              "anchor_loss": 0.11090245974694314,
+              "accepted": true
+            },
+            {
+              "step": 6,
+              "target_loss": 0.03139739457065373,
+              "anchor_loss": 0.17500435457274421,
+              "accepted": true
+            },
+            {
+              "step": 7,
+              "target_loss": 0.042343302138038164,
+              "anchor_loss": 0.240575370609351,
+              "accepted": true
+            },
+            {
+              "step": 8,
+              "target_loss": 0.026214843343776,
+              "anchor_loss": 0.3211999472013914,
+              "accepted": true
+            },
+            {
+              "step": 9,
+              "target_loss": 0.017148229564089148,
+              "anchor_loss": 0.41179594575978234,
+              "accepted": true
+            },
+            {
+              "step": 10,
+              "target_loss": 0.015015200013527259,
+              "anchor_loss": 0.5018451719625271,
+              "accepted": true
+            },
+            {
+              "step": 11,
+              "target_loss": 0.025030694031675724,
+              "anchor_loss": 0.5837273560379115,
+              "accepted": true
+            },
+            {
+              "step": 12,
+              "target_loss": 0.020475393920492215,
+              "anchor_loss": 0.6223308276934819,
+              "accepted": true
+            },
+            {
+              "step": 13,
+              "target_loss": 0.013902349043606523,
+              "anchor_loss": 0.6444181978321983,
+              "accepted": true
+            },
+            {
+              "step": 14,
+              "target_loss": 0.011705140543856756,
+              "anchor_loss": 0.6664679366096705,
+              "accepted": true
+            },
+            {
+              "step": 15,
+              "target_loss": 0.015561157455063502,
+              "anchor_loss": 0.6814104545950789,
+              "accepted": true
+            },
+            {
+              "step": 16,
+              "target_loss": 0.013185321471457076,
+              "anchor_loss": 0.6920640488415364,
+              "accepted": true
+            },
+            {
+              "step": 17,
+              "target_loss": 0.0074225128986276125,
+              "anchor_loss": 0.694854063551737,
+              "accepted": true
+            },
+            {
+              "step": 18,
+              "target_loss": 0.011517300343949863,
+              "anchor_loss": 0.7026040357877628,
+              "accepted": true
+            },
+            {
+              "step": 19,
+              "target_loss": 0.008245584294323913,
+              "anchor_loss": 0.7093786072578793,
+              "accepted": true
+            },
+            {
+              "step": 20,
+              "target_loss": 0.006980138293121897,
+              "anchor_loss": 0.7147311867899011,
+              "accepted": true
+            },
+            {
+              "step": 21,
+              "target_loss": 0.005562649312709612,
+              "anchor_loss": 0.7183208127809337,
+              "accepted": true
+            },
+            {
+              "step": 22,
+              "target_loss": 0.00537579595150051,
+              "anchor_loss": 0.7226338388258945,
+              "accepted": true
+            },
+            {
+              "step": 23,
+              "target_loss": 0.004703347813864913,
+              "anchor_loss": 0.7249090950426719,
+              "accepted": true
+            },
+            {
+              "step": 24,
+              "target_loss": 0.00443947263644658,
+              "anchor_loss": 0.7271712486635646,
+              "accepted": true
+            },
+            {
+              "step": 25,
+              "target_loss": 0.004522383272548682,
+              "anchor_loss": 0.7288997839939277,
+              "accepted": true
+            },
+            {
+              "step": 26,
+              "target_loss": 0.004319080854215955,
+              "anchor_loss": 0.7324037725358767,
+              "accepted": true
+            },
+            {
+              "step": 27,
+              "target_loss": 0.004133398877999152,
+              "anchor_loss": 0.7362406273058216,
+              "accepted": true
+            },
+            {
+              "step": 28,
+              "target_loss": 0.003926948699697282,
+              "anchor_loss": 0.7408673215552908,
+              "accepted": true
+            }
+          ]
+        },
+        "stage2": {
+          "stage_name": "unv_stage2_chsh",
+          "verifier_gated": false,
+          "use_subspace_projection": false,
+          "mean_core_subspace_rank": 0.0,
+          "added_stage_params": 839680,
+          "init_target_loss": 3.254133234797297,
+          "final_target_loss": 0.0011584373490400029,
+          "init_anchor_loss": 0.7408673215552908,
+          "final_anchor_loss": 1.5578792688286802,
+          "anchor_ceiling": 0.7908673215552908,
+          "accepted": 28,
+          "rejected": 0,
+          "anchor_violations": 22,
+          "history": [
+            {
+              "step": 0,
+              "target_loss": 3.254133234797297,
+              "anchor_loss": 0.7408673215552908,
+              "accepted": true
+            },
+            {
+              "step": 1,
+              "target_loss": 2.275283453169452,
+              "anchor_loss": 0.6780055627063475,
+              "accepted": true
+            },
+            {
+              "step": 2,
+              "target_loss": 0.9945029810855263,
+              "anchor_loss": 0.5406065071049893,
+              "accepted": true
+            },
+            {
+              "step": 3,
+              "target_loss": 0.3910411677353752,
+              "anchor_loss": 0.5034263986749055,
+              "accepted": true
+            },
+            {
+              "step": 4,
+              "target_loss": 0.1598577247066145,
+              "anchor_loss": 0.524803464002831,
+              "accepted": true
+            },
+            {
+              "step": 5,
+              "target_loss": 0.06607603504511914,
+              "anchor_loss": 0.6101271934127853,
+              "accepted": true
+            },
+            {
+              "step": 6,
+              "target_loss": 0.02546902978064156,
+              "anchor_loss": 0.692112054929376,
+              "accepted": true
+            },
+            {
+              "step": 7,
+              "target_loss": 0.019499946691911896,
+              "anchor_loss": 0.8209146385436431,
+              "accepted": true
+            },
+            {
+              "step": 8,
+              "target_loss": 0.010864894318885857,
+              "anchor_loss": 0.9297458514034453,
+              "accepted": true
+            },
+            {
+              "step": 9,
+              "target_loss": 0.009332370079767654,
+              "anchor_loss": 1.0196570628609316,
+              "accepted": true
+            },
+            {
+              "step": 10,
+              "target_loss": 0.0073798045325245325,
+              "anchor_loss": 1.0906840955014832,
+              "accepted": true
+            },
+            {
+              "step": 11,
+              "target_loss": 0.005317778607689979,
+              "anchor_loss": 1.1502577976180393,
+              "accepted": true
+            },
+            {
+              "step": 12,
+              "target_loss": 0.004145183536100863,
+              "anchor_loss": 1.20444594313044,
+              "accepted": true
+            },
+            {
+              "step": 13,
+              "target_loss": 0.0035297344962021025,
+              "anchor_loss": 1.2538443104558186,
+              "accepted": true
+            },
+            {
+              "step": 14,
+              "target_loss": 0.003216838565354327,
+              "anchor_loss": 1.2990788978031638,
+              "accepted": true
+            },
+            {
+              "step": 15,
+              "target_loss": 0.0030488919058700714,
+              "anchor_loss": 1.3379218300600078,
+              "accepted": true
+            },
+            {
+              "step": 16,
+              "target_loss": 0.0027002770056256528,
+              "anchor_loss": 1.376336744184624,
+              "accepted": true
+            },
+            {
+              "step": 17,
+              "target_loss": 0.002450860038420893,
+              "anchor_loss": 1.4105642980702626,
+              "accepted": true
+            },
+            {
+              "step": 18,
+              "target_loss": 0.0023361781922037876,
+              "anchor_loss": 1.4398499821887047,
+              "accepted": true
+            },
+            {
+              "step": 19,
+              "target_loss": 0.002012814566556624,
+              "anchor_loss": 1.4662324045813382,
+              "accepted": true
+            },
+            {
+              "step": 20,
+              "target_loss": 0.0017761387831795098,
+              "anchor_loss": 1.4887511493814751,
+              "accepted": true
+            },
+            {
+              "step": 21,
+              "target_loss": 0.0015211974234872658,
+              "anchor_loss": 1.5040819071356237,
+              "accepted": true
+            },
+            {
+              "step": 22,
+              "target_loss": 0.0014300574957900503,
+              "anchor_loss": 1.5196062627290763,
+              "accepted": true
+            },
+            {
+              "step": 23,
+              "target_loss": 0.0011806967587423528,
+              "anchor_loss": 1.5285808203407345,
+              "accepted": true
+            },
+            {
+              "step": 24,
+              "target_loss": 0.0010983223935448767,
+              "anchor_loss": 1.5369365266138868,
+              "accepted": true
+            },
+            {
+              "step": 25,
+              "target_loss": 0.0011089709880172274,
+              "anchor_loss": 1.5435457642057433,
+              "accepted": true
+            },
+            {
+              "step": 26,
+              "target_loss": 0.0011384433906414092,
+              "anchor_loss": 1.5496689116663278,
+              "accepted": true
+            },
+            {
+              "step": 27,
+              "target_loss": 0.0011365939339736788,
+              "anchor_loss": 1.5539546516656502,
+              "accepted": true
+            },
+            {
+              "step": 28,
+              "target_loss": 0.0011584373490400029,
+              "anchor_loss": 1.5578792688286802,
+              "accepted": true
+            }
+          ]
+        },
+        "final_anchor_loss": 1.55788,
+        "anchor_drift": 1.55755,
+        "total_violations": 47,
+        "core7_after_stage2": {
+          "total_prompts": 28,
+          "valid_json_rate": 0.6071,
+          "tool_routing_acc": 0.0,
+          "exact_args_acc": 0.0,
+          "exec_verified_rate": 0.6071,
+          "grounded_answer_rate": 0.6071,
+          "per_tool": {
+            "qsv_simulate": {
+              "n": 4,
+              "valid_json": 3,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 3,
+              "grounded": 3
+            },
+            "qec513_verify": {
+              "n": 4,
+              "valid_json": 2,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 2,
+              "grounded": 2
+            },
+            "a5_word_reduce": {
+              "n": 4,
+              "valid_json": 0,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 0,
+              "grounded": 0
+            },
+            "so4_group_eval": {
+              "n": 4,
+              "valid_json": 2,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 2,
+              "grounded": 2
+            },
+            "clifford_t_bloch": {
+              "n": 4,
+              "valid_json": 3,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 3,
+              "grounded": 3
+            },
+            "matchgate_lightcone": {
+              "n": 4,
+              "valid_json": 4,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 4,
+              "grounded": 4
+            },
+            "python_math_verify": {
+              "n": 4,
+              "valid_json": 3,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 3,
+              "grounded": 3
+            }
+          },
+          "eval_time_sec": 122.1
+        },
+        "tool1_after_stage2": {
+          "total_prompts": 30,
+          "valid_json_rate": 0.6333,
+          "tool_routing_acc": 0.0,
+          "exact_args_acc": 0.0,
+          "exec_verified_rate": 0.6333,
+          "grounded_answer_rate": 0.6333,
+          "per_tool": {
+            "pauli_commutator_eval": {
+              "n": 30,
+              "valid_json": 19,
+              "right_tool": 0,
+              "exact_args": 0,
+              "exec_verified": 19,
+              "grounded": 19
+            }
+          },
+          "eval_time_sec": 127.2
+        },
+        "tool2_after_stage2": {
+          "total_prompts": 30,
+          "valid_json_rate": 1.0,
+          "tool_routing_acc": 1.0,
+          "exact_args_acc": 1.0,
+          "exec_verified_rate": 1.0,
+          "grounded_answer_rate": 1.0,
+          "per_tool": {
+            "bell_chsh_verify": {
+              "n": 30,
+              "valid_json": 30,
+              "right_tool": 30,
+              "exact_args": 30,
+              "exec_verified": 30,
+              "grounded": 30
+            }
+          },
+          "eval_time_sec": 138.1
+        }
+      },
+      "subspace_orthogonal_qevo_v2": {
+        "stage1": {
+          "stage_name": "stage1_pauli",
+          "verifier_gated": true,
+          "use_subspace_projection": true,
+          "mean_core_subspace_rank": 136.2,
+          "added_stage_params": 839680,
+          "init_target_loss": 1.702322463862313,
+          "final_target_loss": 0.007548912035645344,
+          "init_anchor_loss": 0.0003282672298944021,
+          "final_anchor_loss": 0.002592962671871459,
+          "anchor_ceiling": 0.050328267229894405,
+          "accepted": 24,
+          "rejected": 20,
+          "anchor_violations": 0,
+          "history": [
+            {
+              "step": 0,
+              "target_loss": 1.702322463862313,
+              "anchor_loss": 0.0003282672298944021,
+              "accepted": true
+            },
+            {
+              "step": 1,
+              "target_loss": 1.4081543781198003,
+              "anchor_loss": 0.00032321987486276234,
+              "accepted": true
+            },
+            {
+              "step": 2,
+              "target_loss": 0.861558129029742,
+              "anchor_loss": 0.00031330978589637527,
+              "accepted": true
+            },
+            {
+              "step": 3,
+              "target_loss": 0.4602316451747088,
+              "anchor_loss": 0.0003749326736707886,
+              "accepted": true
+            },
+            {
+              "step": 4,
+              "target_loss": 0.269615978171147,
+              "anchor_loss": 0.0013103528674604404,
+              "accepted": true
+            },
+            {
+              "step": 5,
+              "target_loss": 0.16497024815411815,
+              "anchor_loss": 0.003719185460922072,
+              "accepted": true
+            },
+            {
+              "step": 6,
+              "target_loss": 0.06990469680252964,
+              "anchor_loss": 0.006627929875210471,
+              "accepted": true
+            },
+            {
+              "step": 7,
+              "target_loss": 0.03227803235046082,
+              "anchor_loss": 0.009532103151416883,
+              "accepted": true
+            },
+            {
+              "step": 8,
+              "target_loss": 0.023154341559640183,
+              "anchor_loss": 0.013905790233135281,
+              "accepted": true
+            },
+            {
+              "step": 9,
+              "target_loss": 0.020389161451089006,
+              "anchor_loss": 0.01859842702331722,
+              "accepted": true
+            },
+            {
+              "step": 10,
+              "target_loss": 0.013761107179765496,
+              "anchor_loss": 0.0199371184473827,
+              "accepted": true
+            },
+            {
+              "step": 11,
+              "target_loss": 0.013761107179765496,
+              "anchor_loss": 0.0199371184473827,
+              "accepted": false
+            },
+            {
+              "step": 12,
+              "target_loss": 0.011703748909288556,
+              "anchor_loss": 0.018757946745284623,
+              "accepted": true
+            },
+            {
+              "step": 13,
+              "target_loss": 0.011703748909288556,
+              "anchor_loss": 0.018757946745284623,
+              "accepted": false
+            },
+            {
+              "step": 14,
+              "target_loss": 0.011329153571866713,
+              "anchor_loss": 0.014650532472939279,
+              "accepted": true
+            },
+            {
+              "step": 15,
+              "target_loss": 0.011329153571866713,
+              "anchor_loss": 0.014650532472939279,
+              "accepted": false
+            },
+            {
+              "step": 16,
+              "target_loss": 0.011329153571866713,
+              "anchor_loss": 0.014650532472939279,
+              "accepted": false
+            },
+            {
+              "step": 17,
+              "target_loss": 0.011167808697743344,
+              "anchor_loss": 0.014102170367497103,
+              "accepted": true
+            },
+            {
+              "step": 18,
+              "target_loss": 0.011167808697743344,
+              "anchor_loss": 0.014102170367497103,
+              "accepted": false
+            },
+            {
+              "step": 19,
+              "target_loss": 0.010548367238481113,
+              "anchor_loss": 0.011350259888518247,
+              "accepted": true
+            },
+            {
+              "step": 20,
+              "target_loss": 0.010548367238481113,
+              "anchor_loss": 0.011350259888518247,
+              "accepted": false
+            },
+            {
+              "step": 21,
+              "target_loss": 0.009821586164579217,
+              "anchor_loss": 0.006332790335680028,
+              "accepted": true
+            },
+            {
+              "step": 22,
+              "target_loss": 0.009821586164579217,
+              "anchor_loss": 0.006332790335680028,
+              "accepted": false
+            },
+            {
+              "step": 23,
+              "target_loss": 0.00971811043839288,
+              "anchor_loss": 0.00424922152199439,
+              "accepted": true
+            },
+            {
+              "step": 24,
+              "target_loss": 0.00971811043839288,
+              "anchor_loss": 0.00424922152199439,
+              "accepted": false
+            },
+            {
+              "step": 25,
+              "target_loss": 0.009130428079360733,
+              "anchor_loss": 0.003916952552141705,
+              "accepted": true
+            },
+            {
+              "step": 26,
+              "target_loss": 0.009130428079360733,
+              "anchor_loss": 0.003916952552141705,
+              "accepted": false
+            },
+            {
+              "step": 27,
+              "target_loss": 0.009130428079360733,
+              "anchor_loss": 0.003916952552141705,
+              "accepted": false
+            },
+            {
+              "step": 28,
+              "target_loss": 0.009088116993324928,
+              "anchor_loss": 0.0037429833405708034,
+              "accepted": true
+            },
+            {
+              "step": 29,
+              "target_loss": 0.009088116993324928,
+              "anchor_loss": 0.0037429833405708034,
+              "accepted": false
+            },
+            {
+              "step": 30,
+              "target_loss": 0.009050078241281621,
+              "anchor_loss": 0.003289045429189526,
+              "accepted": true
+            },
+            {
+              "step": 31,
+              "target_loss": 0.009050078241281621,
+              "anchor_loss": 0.003289045429189526,
+              "accepted": false
+            },
+            {
+              "step": 32,
+              "target_loss": 0.008452300898445625,
+              "anchor_loss": 0.0031121059500040914,
+              "accepted": true
+            },
+            {
+              "step": 33,
+              "target_loss": 0.008452300898445625,
+              "anchor_loss": 0.0031121059500040914,
+              "accepted": false
+            },
+            {
+              "step": 34,
+              "target_loss": 0.008381921955432352,
+              "anchor_loss": 0.0028457023995911526,
+              "accepted": true
+            },
+            {
+              "step": 35,
+              "target_loss": 0.008381921955432352,
+              "anchor_loss": 0.0028457023995911526,
+              "accepted": false
+            },
+            {
+              "step": 36,
+              "target_loss": 0.007921066220707188,
+              "anchor_loss": 0.0027103456150780326,
+              "accepted": true
+            },
+            {
+              "step": 37,
+              "target_loss": 0.007921066220707188,
+              "anchor_loss": 0.0027103456150780326,
+              "accepted": false
+            },
+            {
+              "step": 38,
+              "target_loss": 0.007921066220707188,
+              "anchor_loss": 0.0027103456150780326,
+              "accepted": false
+            },
+            {
+              "step": 39,
+              "target_loss": 0.007921066220707188,
+              "anchor_loss": 0.0027103456150780326,
+              "accepted": false
+            },
+            {
+              "step": 40,
+              "target_loss": 0.007921066220707188,
+              "anchor_loss": 0.0027103456150780326,
+              "accepted": false
+            },
+            {
+              "step": 41,
+              "target_loss": 0.0077576724542754265,
+              "anchor_loss": 0.0026928916288102883,
+              "accepted": true
+            },
+            {
+              "step": 42,
+              "target_loss": 0.007548912035645344,
+              "anchor_loss": 0.002592962671871459,
+              "accepted": true
+            },
+            {
+              "step": 43,
+              "target_loss": 0.007548912035645344,
+              "anchor_loss": 0.002592962671871459,
+              "accepted": false
+            },
+            {
+              "step": 44,
+              "target_loss": 0.007548912035645344,
+              "anchor_loss": 0.002592962671871459,
+              "accepted": false
+            }
+          ]
+        },
+        "stage2": {
+          "stage_name": "stage2_chsh",
+          "verifier_gated": true,
+          "use_subspace_projection": true,
+          "mean_core_subspace_rank": 130.8,
+          "added_stage_params": 839680,
+          "init_target_loss": 2.252278946812767,
+          "final_target_loss": 0.00048619637618193753,
+          "init_anchor_loss": 0.002592962671871459,
+          "final_anchor_loss": 0.0011141495795985788,
+          "anchor_ceiling": 0.050328267229894405,
+          "accepted": 47,
+          "rejected": 1,
+          "anchor_violations": 0,
+          "history": [
+            {
+              "step": 0,
+              "target_loss": 2.252278946812767,
+              "anchor_loss": 0.002592962671871459,
+              "accepted": true
+            },
+            {
+              "step": 1,
+              "target_loss": 1.8860653004978662,
+              "anchor_loss": 0.0024011867916766396,
+              "accepted": true
+            },
+            {
+              "step": 2,
+              "target_loss": 1.2293004172964082,
+              "anchor_loss": 0.002316577353975512,
+              "accepted": true
+            },
+            {
+              "step": 3,
+              "target_loss": 0.6530613775782361,
+              "anchor_loss": 0.0024570821405333104,
+              "accepted": true
+            },
+            {
+              "step": 4,
+              "target_loss": 0.3255873266358464,
+              "anchor_loss": 0.003299556535247607,
+              "accepted": true
+            },
+            {
+              "step": 5,
+              "target_loss": 0.15299019304820857,
+              "anchor_loss": 0.014044654787972581,
+              "accepted": true
+            },
+            {
+              "step": 6,
+              "target_loss": 0.06856466757284628,
+              "anchor_loss": 0.026837384188452367,
+              "accepted": true
+            },
+            {
+              "step": 7,
+              "target_loss": 0.041170060007195725,
+              "anchor_loss": 0.036937630822063715,
+              "accepted": true
+            },
+            {
+              "step": 8,
+              "target_loss": 0.024556267685435743,
+              "anchor_loss": 0.04456880824377186,
+              "accepted": true
+            },
+            {
+              "step": 9,
+              "target_loss": 0.014271388589742343,
+              "anchor_loss": 0.048372628473112515,
+              "accepted": true
+            },
+            {
+              "step": 10,
+              "target_loss": 0.014271388589742343,
+              "anchor_loss": 0.048372628473112515,
+              "accepted": false
+            },
+            {
+              "step": 11,
+              "target_loss": 0.010552287746120144,
+              "anchor_loss": 0.04804732039195632,
+              "accepted": true
+            },
+            {
+              "step": 12,
+              "target_loss": 0.0073874629578244465,
+              "anchor_loss": 0.04693072796973704,
+              "accepted": true
+            },
+            {
+              "step": 13,
+              "target_loss": 0.005322443065399127,
+              "anchor_loss": 0.04433059196574991,
+              "accepted": true
+            },
+            {
+              "step": 14,
+              "target_loss": 0.004023961898782006,
+              "anchor_loss": 0.041926109288890824,
+              "accepted": true
+            },
+            {
+              "step": 15,
+              "target_loss": 0.0031808107031527826,
+              "anchor_loss": 0.03973528123838243,
+              "accepted": true
+            },
+            {
+              "step": 16,
+              "target_loss": 0.002606476421546122,
+              "anchor_loss": 0.037847593231038035,
+              "accepted": true
+            },
+            {
+              "step": 17,
+              "target_loss": 0.0021889395598497026,
+              "anchor_loss": 0.03622751003100978,
+              "accepted": true
+            },
+            {
+              "step": 18,
+              "target_loss": 0.0018876939884798964,
+              "anchor_loss": 0.03489549514931694,
+              "accepted": true
+            },
+            {
+              "step": 19,
+              "target_loss": 0.001667131977434009,
+              "anchor_loss": 0.03301154508416645,
+              "accepted": true
+            },
+            {
+              "step": 20,
+              "target_loss": 0.0014930313376240846,
+              "anchor_loss": 0.03135029074226915,
+              "accepted": true
+            },
+            {
+              "step": 21,
+              "target_loss": 0.0013625267050513842,
+              "anchor_loss": 0.02925557154816987,
+              "accepted": true
+            },
+            {
+              "step": 22,
+              "target_loss": 0.0012479419219883882,
+              "anchor_loss": 0.027434512252994883,
+              "accepted": true
+            },
+            {
+              "step": 23,
+              "target_loss": 0.0011577335563865867,
+              "anchor_loss": 0.02578978602203486,
+              "accepted": true
+            },
+            {
+              "step": 24,
+              "target_loss": 0.001083923234030668,
+              "anchor_loss": 0.024370652690678816,
+              "accepted": true
+            },
+            {
+              "step": 25,
+              "target_loss": 0.0010156418486984493,
+              "anchor_loss": 0.021176244911408227,
+              "accepted": true
+            },
+            {
+              "step": 26,
+              "target_loss": 0.000967139505899139,
+              "anchor_loss": 0.018276867793204053,
+              "accepted": true
+            },
+            {
+              "step": 27,
+              "target_loss": 0.0009226245866561174,
+              "anchor_loss": 0.015032573821759772,
+              "accepted": true
+            },
+            {
+              "step": 28,
+              "target_loss": 0.00087884282997967,
+              "anchor_loss": 0.0120497134784204,
+              "accepted": true
+            },
+            {
+              "step": 29,
+              "target_loss": 0.0008438185641640111,
+              "anchor_loss": 0.008020273755004845,
+              "accepted": true
+            },
+            {
+              "step": 30,
+              "target_loss": 0.0008142367874405971,
+              "anchor_loss": 0.004970172698160867,
+              "accepted": true
+            },
+            {
+              "step": 31,
+              "target_loss": 0.0007943790972995894,
+              "anchor_loss": 0.0032502527305726873,
+              "accepted": true
+            },
+            {
+              "step": 32,
+              "target_loss": 0.0007800650969677596,
+              "anchor_loss": 0.002628230939800661,
+              "accepted": true
+            },
+            {
+              "step": 33,
+              "target_loss": 0.0007640700930382415,
+              "anchor_loss": 0.0023845305802979795,
+              "accepted": true
+            },
+            {
+              "step": 34,
+              "target_loss": 0.0007537444658672827,
+              "anchor_loss": 0.0022894515303757777,
+              "accepted": true
+            },
+            {
+              "step": 35,
+              "target_loss": 0.0007281182670321946,
+              "anchor_loss": 0.002164111444281176,
+              "accepted": true
+            },
+            {
+              "step": 36,
+              "target_loss": 0.0007034157282258165,
+              "anchor_loss": 0.0020620594910290883,
+              "accepted": true
+            },
+            {
+              "step": 37,
+              "target_loss": 0.0006687127679035301,
+              "anchor_loss": 0.0019675439674442696,
+              "accepted": true
+            },
+            {
+              "step": 38,
+              "target_loss": 0.0006418887785454393,
+              "anchor_loss": 0.0018641881239929768,
+              "accepted": true
+            },
+            {
+              "step": 39,
+              "target_loss": 0.0006180593333237541,
+              "anchor_loss": 0.0017532264970179252,
+              "accepted": true
+            },
+            {
+              "step": 40,
+              "target_loss": 0.0005958698213015647,
+              "anchor_loss": 0.0016894848780981849,
+              "accepted": true
+            },
+            {
+              "step": 41,
+              "target_loss": 0.0005734001080986446,
+              "anchor_loss": 0.001573810007195633,
+              "accepted": true
+            },
+            {
+              "step": 42,
+              "target_loss": 0.0005573793461448268,
+              "anchor_loss": 0.0014950173268934543,
+              "accepted": true
+            },
+            {
+              "step": 43,
+              "target_loss": 0.0005411014617930774,
+              "anchor_loss": 0.0013821429587921282,
+              "accepted": true
+            },
+            {
+              "step": 44,
+              "target_loss": 0.0005307863311442,
+              "anchor_loss": 0.001302299239508805,
+              "accepted": true
+            },
+            {
+              "step": 45,
+              "target_loss": 0.0005181240492830235,
+              "anchor_loss": 0.0012439794370803815,
+              "accepted": true
+            },
+            {
+              "step": 46,
+              "target_loss": 0.0005082700025306148,
+              "anchor_loss": 0.0011941880407771092,
+              "accepted": true
+            },
+            {
+              "step": 47,
+              "target_loss": 0.000497144248712792,
+              "anchor_loss": 0.0011520230286150952,
+              "accepted": true
+            },
+            {
+              "step": 48,
+              "target_loss": 0.00048619637618193753,
+              "anchor_loss": 0.0011141495795985788,
+              "accepted": true
+            }
+          ]
+        },
+        "final_anchor_loss": 0.00111,
+        "anchor_drift": 0.00079,
+        "total_violations": 0,
+        "core7_after_stage2": {
+          "total_prompts": 28,
+          "valid_json_rate": 1.0,
+          "tool_routing_acc": 0.9643,
+          "exact_args_acc": 0.9643,
+          "exec_verified_rate": 0.9643,
+          "grounded_answer_rate": 0.9643,
+          "per_tool": {
+            "qsv_simulate": {
+              "n": 4,
+              "valid_json": 4,
+              "right_tool": 3,
+              "exact_args": 3,
+              "exec_verified": 3,
+              "grounded": 3
+            },
+            "qec513_verify": {
+              "n": 4,
+              "valid_json": 4,
+              "right_tool": 4,
+              "exact_args": 4,
+              "exec_verified": 4,
+              "grounded": 4
+            },
+            "a5_word_reduce": {
+              "n": 4,
+              "valid_json": 4,
+              "right_tool": 4,
+              "exact_args": 4,
+              "exec_verified": 4,
+              "grounded": 4
+            },
+            "so4_group_eval": {
+              "n": 4,
+              "valid_json": 4,
+              "right_tool": 4,
+              "exact_args": 4,
+              "exec_verified": 4,
+              "grounded": 4
+            },
+            "clifford_t_bloch": {
+              "n": 4,
+              "valid_json": 4,
+              "right_tool": 4,
+              "exact_args": 4,
+              "exec_verified": 4,
+              "grounded": 4
+            },
+            "matchgate_lightcone": {
+              "n": 4,
+              "valid_json": 4,
+              "right_tool": 4,
+              "exact_args": 4,
+              "exec_verified": 4,
+              "grounded": 4
+            },
+            "python_math_verify": {
+              "n": 4,
+              "valid_json": 4,
+              "right_tool": 4,
+              "exact_args": 4,
+              "exec_verified": 4,
+              "grounded": 4
+            }
+          },
+          "eval_time_sec": 154.1
+        },
+        "tool1_after_stage2": {
+          "total_prompts": 30,
+          "valid_json_rate": 1.0,
+          "tool_routing_acc": 1.0,
+          "exact_args_acc": 1.0,
+          "exec_verified_rate": 1.0,
+          "grounded_answer_rate": 1.0,
+          "per_tool": {
+            "pauli_commutator_eval": {
+              "n": 30,
+              "valid_json": 30,
+              "right_tool": 30,
+              "exact_args": 30,
+              "exec_verified": 30,
+              "grounded": 30
+            }
+          },
+          "eval_time_sec": 136.8
+        },
+        "tool2_after_stage2": {
+          "total_prompts": 30,
+          "valid_json_rate": 1.0,
+          "tool_routing_acc": 1.0,
+          "exact_args_acc": 1.0,
+          "exec_verified_rate": 1.0,
+          "grounded_answer_rate": 1.0,
+          "per_tool": {
+            "bell_chsh_verify": {
+              "n": 30,
+              "valid_json": 30,
+              "right_tool": 30,
+              "exact_args": 30,
+              "exec_verified": 30,
+              "grounded": 30
+            }
+          },
+          "eval_time_sec": 158.7
+        }
+      }
+    },
+    "live_transcripts": [
+      {
+        "user": "Simulate a 4-qubit GHZ state and report its top probabilities and Z expectations.",
+        "tool_events": [
+          {
+            "call": {
+              "tool": "qsv_simulate",
+              "args": {
+                "n_qubits": 4,
+                "preset": "ghz"
+              }
+            },
+            "result": {
+              "tool": "qsv_simulate",
+              "n_qubits": 4,
+              "n_gates": 4,
+              "norm_err": 0.0,
+              "z_expectations": [
+                -0.0,
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              "entanglement_entropy_bits": 1.0,
+              "top_probabilities": {
+                "0000": 0.5,
+                "1111": 0.5
+              },
+              "verified": true
+            }
+          }
+        ],
+        "response": "<|thought|>Use qsv_simulate with preset=ghz and n_qubits=4.\n<|tool_call|>{\"tool\":\"qsv_simulate\",\"args\":{\"n_qubits\":4,\"preset\":\"ghz\"}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"qsv_simulate\",\"n_qubits\":4,\"n_gates\":4,\"norm_err\":0.0,\"z_expectations\":[-0.0,-0.0,-0.0,-0.0],\"entanglement_entropy_bits\":1.0,\"top_probabilities\":{\"0000\":0.5,\"1111\":0.5},\"verified\":true}<|/tool_result|>\nExact simulation verified (norm_err=0.0): Z expectations = [-0.0, -0.0, -0.0, -0.0], entanglement entropy = 1.0 bits, top probabilities = {'0000': 0.5, '1111': 0.5}. <|verified|>"
+      },
+      {
+        "user": "验证 [[5,1,3]] 稳定子量子纠错码在逻辑态 |+_L> 下对 Y 轴相干旋转角 0.08 rad 的误差抑制倍数。",
+        "tool_events": [
+          {
+            "call": {
+              "tool": "qec513_verify",
+              "args": {
+                "theta_rad": 0.08,
+                "axis": "Y",
+                "logical_state": "+"
+              }
+            },
+            "result": {
+              "tool": "qec513_verify",
+              "code": "[[5,1,3]]",
+              "theta_rad": 0.08,
+              "axis": "Y",
+              "logical_state": "+",
+              "physical_infidelity": 0.00159915,
+              "logical_infidelity": 1.27455e-05,
+              "suppression_factor": 125.47,
+              "cptp_trace_err": 0.0,
+              "verified": true
+            }
+          }
+        ],
+        "response": "<|thought|>Invoke qec513_verify with theta_rad=0.08, axis=Y, logical_state=+.\n<|tool_call|>{\"tool\":\"qec513_verify\",\"args\":{\"theta_rad\":0.08,\"axis\":\"Y\",\"logical_state\":\"+\"}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"qec513_verify\",\"code\":\"[[5,1,3]]\",\"theta_rad\":0.08,\"axis\":\"Y\",\"logical_state\":\"+\",\"physical_infidelity\":0.00159915,\"logical_infidelity\":1.27455e-05,\"suppression_factor\":125.47,\"cptp_trace_err\":0.0,\"verified\":true}<|/tool_result|>\n[[5,1,3]] 精确验证：物理失真度 0.00159915，逻辑失真度 1.27455e-05，相干误差抑制倍数 125.47x（迹误差 0.0）。 <|verified|>"
+      },
+      {
+        "user": "Reduce the non-abelian A_5 / 2I spinor word 'abABaabB' and report its order in A_5, 2I spinor sign, and rotation angle.",
+        "tool_events": [
+          {
+            "call": {
+              "tool": "a5_word_reduce",
+              "args": {
+                "word": "abABaabB"
+              }
+            },
+            "result": {
+              "tool": "a5_word_reduce",
+              "word_len": 8,
+              "quat_2I": [
+                -0.5,
+                0.809017,
+                -0.0,
+                0.309017
+              ],
+              "quat_A5_canonical": [
+                0.5,
+                -0.809017,
+                0.0,
+                -0.309017
+              ],
+              "spinor_sign_2I": -1,
+              "rotation_deg": 120.0,
+              "order_in_A5": 3,
+              "is_identity_A5": false,
+              "norm_err": 0.0,
+              "verified": true
+            }
+          }
+        ],
+        "response": "<|thought|>Call a5_word_reduce on word='abABaabB'.\n<|tool_call|>{\"tool\":\"a5_word_reduce\",\"args\":{\"word\":\"abABaabB\"}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"a5_word_reduce\",\"word_len\":8,\"quat_2I\":[-0.5,0.809017,-0.0,0.309017],\"quat_A5_canonical\":[0.5,-0.809017,0.0,-0.309017],\"spinor_sign_2I\":-1,\"rotation_deg\":120.0,\"order_in_A5\":3,\"is_identity_A5\":false,\"norm_err\":0.0,\"verified\":true}<|/tool_result|>\nWord 'abABaabB' reduced: order in A_5 = 3, 2I spinor sign = -1, rotation = 120.0 deg, canonical quaternion = [0.5, -0.809017, 0.0, -0.309017]. <|verified|>"
+      },
+      {
+        "user": "利用 Cl(2N) 自由费米子 Matchgate 模拟 1024 量子比特、深度 6、角度 0.45 rad 线路的边界和中心 Z 期望值。",
+        "tool_events": [
+          {
+            "call": {
+              "tool": "matchgate_lightcone",
+              "args": {
+                "n_qubits": 1024,
+                "depth": 6,
+                "theta_rad": 0.45
+              }
+            },
+            "result": {
+              "tool": "matchgate_lightcone",
+              "n_qubits": 1024,
+              "depth": 6,
+              "theta_rad": 0.45,
+              "hilbert_dim_log10": 308.25,
+              "z_expectations": {
+                "Z_0": 0.526814,
+                "Z_512": 0.403773,
+                "Z_1023": 0.526814
+              },
+              "majorana_orthogonality_err": 0.0,
+              "verified": true
+            }
+          }
+        ],
+        "response": "<|thought|>Invoke matchgate_lightcone for n_qubits=1024, depth=6, theta_rad=0.45.\n<|tool_call|>{\"tool\":\"matchgate_lightcone\",\"args\":{\"n_qubits\":1024,\"depth\":6,\"theta_rad\":0.45}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"matchgate_lightcone\",\"n_qubits\":1024,\"depth\":6,\"theta_rad\":0.45,\"hilbert_dim_log10\":308.25,\"z_expectations\":{\"Z_0\":0.526814,\"Z_512\":0.403773,\"Z_1023\":0.526814},\"majorana_orthogonality_err\":0.0,\"verified\":true}<|/tool_result|>\n1024 比特 Matchgate（希尔伯特维度 10^308.25）精确结果：Z 期望值 {'Z_0': 0.526814, 'Z_512': 0.403773, 'Z_1023': 0.526814}，马约拉纳正交误差 0.0。 <|verified|>"
+      },
+      {
+        "user": "Compute the determinant of the 3x3 matrix [[2, -1, 3], [0, 4, -2], [1, 5, 1]].",
+        "tool_events": [
+          {
+            "call": {
+              "tool": "python_math_verify",
+              "args": {
+                "expr": "det([[2, -1, 3], [0, 4, -2], [1, 5, 1]])"
+              }
+            },
+            "result": {
+              "tool": "python_math_verify",
+              "expr": "det([[2, -1, 3], [0, 4, -2], [1, 5, 1]])",
+              "result": 18.0,
+              "verified": true
+            }
+          }
+        ],
+        "response": "<|thought|>Verify mathematical expression using sandboxed python_math_verify: det([[2, -1, 3], [0, 4, -2], [1, 5, 1]])\n<|tool_call|>{\"tool\":\"python_math_verify\",\"args\":{\"expr\":\"det([[2, -1, 3], [0, 4, -2], [1, 5, 1]])\"}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"python_math_verify\",\"expr\":\"det([[2, -1, 3], [0, 4, -2], [1, 5, 1]])\",\"result\":18.0,\"verified\":true}<|/tool_result|>\nDeterministically verified: det([[2, -1, 3], [0, 4, -2], [1, 5, 1]]) = 18.0. <|verified|>"
+      }
+    ]
+  },
+  "matched_rope_350m_agent_control": {
+    "sft_log": {
+      "name": "RoPE-Transformer-350M-Agent",
+      "steps": 2200,
+      "init_val_nll": 2.8198,
+      "final_val_nll": 0.0005,
+      "best_val_nll": 0.0005,
+      "elapsed_s": 1602.8,
+      "curve": [
+        {
+          "step": 0,
+          "val_nll": 2.8198
+        },
+        {
+          "step": 300,
+          "val_nll": 0.0061
+        },
+        {
+          "step": 600,
+          "val_nll": 0.0015
+        },
+        {
+          "step": 900,
+          "val_nll": 0.0014
+        },
+        {
+          "step": 1200,
+          "val_nll": 0.0009
+        },
+        {
+          "step": 1500,
+          "val_nll": 0.0006
+        },
+        {
+          "step": 1800,
+          "val_nll": 0.0005
+        },
+        {
+          "step": 2100,
+          "val_nll": 0.0005
+        },
+        {
+          "step": 2200,
+          "val_nll": 0.0005
+        }
+      ]
+    },
+    "tool_eval_210": {
+      "total_prompts": 210,
+      "valid_json_rate": 1.0,
+      "tool_routing_acc": 1.0,
+      "exact_args_acc": 1.0,
+      "exec_verified_rate": 1.0,
+      "grounded_answer_rate": 1.0,
+      "per_tool": {
+        "qsv_simulate": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "qec513_verify": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "a5_word_reduce": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "so4_group_eval": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "clifford_t_bloch": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "matchgate_lightcone": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        },
+        "python_math_verify": {
+          "n": 30,
+          "valid_json": 30,
+          "right_tool": 30,
+          "exact_args": 30,
+          "exec_verified": 30,
+          "grounded": 30
+        }
+      },
+      "eval_time_sec": 886.9
+    },
+    "ood_eval_70": {
+      "total_prompts": 70,
+      "valid_json_rate": 1.0,
+      "tool_routing_acc": 1.0,
+      "exact_args_acc": 1.0,
+      "exec_verified_rate": 1.0,
+      "grounded_answer_rate": 1.0,
+      "per_tool": {
+        "qsv_simulate": {
+          "n": 10,
+          "valid_json": 10,
+          "right_tool": 10,
+          "exact_args": 10,
+          "exec_verified": 10,
+          "grounded": 10
+        },
+        "qec513_verify": {
+          "n": 10,
+          "valid_json": 10,
+          "right_tool": 10,
+          "exact_args": 10,
+          "exec_verified": 10,
+          "grounded": 10
+        },
+        "a5_word_reduce": {
+          "n": 10,
+          "valid_json": 10,
+          "right_tool": 10,
+          "exact_args": 10,
+          "exec_verified": 10,
+          "grounded": 10
+        },
+        "so4_group_eval": {
+          "n": 10,
+          "valid_json": 10,
+          "right_tool": 10,
+          "exact_args": 10,
+          "exec_verified": 10,
+          "grounded": 10
+        },
+        "clifford_t_bloch": {
+          "n": 10,
+          "valid_json": 10,
+          "right_tool": 10,
+          "exact_args": 10,
+          "exec_verified": 10,
+          "grounded": 10
+        },
+        "matchgate_lightcone": {
+          "n": 10,
+          "valid_json": 10,
+          "right_tool": 10,
+          "exact_args": 10,
+          "exec_verified": 10,
+          "grounded": 10
+        },
+        "python_math_verify": {
+          "n": 10,
+          "valid_json": 10,
+          "right_tool": 10,
+          "exact_args": 10,
+          "exec_verified": 10,
+          "grounded": 10
+        }
+      },
+      "eval_time_sec": 310.5
+    },
+    "gsm8k_tool_100": {
+      "n": 100,
+      "correct": 5,
+      "exact_match": 0.05,
+      "tool_used_rate": 0.95,
+      "samples": [
+        {
+          "question": "Janet’s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at ",
+          "gold": "18",
+          "pred": "2",
+          "correct": false,
+          "tools": 0
+        },
+        {
+          "question": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?",
+          "gold": "3",
+          "pred": "160",
+          "correct": false,
+          "tools": 1
+        },
+        {
+          "question": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased the value of the house by 150%.  How muc",
+          "gold": "70000",
+          "pred": "0",
+          "correct": false,
+          "tools": 1
+        },
+        {
+          "question": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meters does he run a week?",
+          "gold": "540",
+          "pred": "540",
+          "correct": true,
+          "tools": 1
+        },
+        {
+          "question": "Every day, Wendi feeds each of her chickens three cups of mixed chicken feed, containing seeds, mealworms and vegetables to help keep them healthy.  She gives t",
+          "gold": "20",
+          "pred": "145",
+          "correct": false,
+          "tools": 1
+        }
+      ]
+    },
+    "general_eval": {
+      "model_dir": "/tmp/phase6_sft/RoPE-Transformer-350M-Agent",
+      "arch_mode": "rope_baseline",
+      "params": 353685504,
+      "hidden_size": 1024,
+      "num_hidden_layers": 24,
+      "attn_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "cptp_layers": [],
+      "conv_kernel_size": 4,
+      "use_write_gate": true,
+      "qk_norm": true,
+      "wt103_valid": {
+        "seq_len": 2048,
+        "loss": 5.81249,
+        "ppl": 334.452,
+        "tokens": 266240,
+        "bpb": 1.95902
+      },
+      "wt103_test": {
+        "seq_len": 2048,
+        "loss": 5.86257,
+        "ppl": 351.627,
+        "tokens": 305152,
+        "bpb": 2.00897
+      },
+      "fineweb_valid": {
+        "seq_len": 2048,
+        "loss": 5.8647,
+        "ppl": 352.375,
+        "tokens": 522240
+      },
+      "code_valid": {
+        "seq_len": 2048,
+        "loss": 6.6791,
+        "ppl": 795.6,
+        "tokens": 522240
+      },
+      "math_valid": {
+        "seq_len": 2048,
+        "loss": 5.71175,
+        "ppl": 302.401,
+        "tokens": 522240
+      },
+      "zh_valid": {
+        "seq_len": 2048,
+        "loss": 6.11399,
+        "ppl": 452.141,
+        "tokens": 522240
+      },
+      "length_extrapolation_wt103_test": {
+        "T2048": {
+          "seq_len": 2048,
+          "loss": 5.86257,
+          "ppl": 351.627,
+          "tokens": 305152,
+          "bpb": 2.00897
+        },
+        "T4096": {
+          "seq_len": 4096,
+          "loss": 5.70681,
+          "ppl": 300.91,
+          "tokens": 303104,
+          "bpb": 1.9556
+        },
+        "T8192": {
+          "seq_len": 8192,
+          "loss": 5.69687,
+          "ppl": 297.932,
+          "tokens": 303104,
+          "bpb": 1.95219
+        },
+        "T16384": {
+          "seq_len": 16384,
+          "loss": 5.99908,
+          "ppl": 403.057,
+          "tokens": 294912,
+          "bpb": 2.05575
+        }
+      },
+      "zero_shot_benchmarks": {
+        "hellaswag": {
+          "n": 2000,
+          "acc": 0.285,
+          "acc_norm": 0.315
+        },
+        "piqa": {
+          "n": 1838,
+          "acc": 0.5767,
+          "acc_norm": 0.5577
+        },
+        "arc_easy": {
+          "n": 2376,
+          "acc": 0.3834,
+          "acc_norm": 0.3813
+        },
+        "arc_challenge": {
+          "n": 1172,
+          "acc": 0.2039,
+          "acc_norm": 0.2551
+        },
+        "sciq": {
+          "n": 1000,
+          "acc": 0.356,
+          "acc_norm": 0.364
+        },
+        "winogrande": {
+          "n": 1267,
+          "acc": 0.4862,
+          "acc_norm": 0.4925
+        },
+        "mmlu_stem": {
+          "n": 800,
+          "acc": 0.2475,
+          "acc_norm": 0.27
+        }
+      },
+      "zero_shot_macro_avg": 0.3724,
+      "physicality_audit": {
+        "all_passed": true,
+        "causal_leak_max": 0.0,
+        "dynamic_cache_parity_max_err": 8.106231689453125e-06,
+        "cuda_graph_parity_max_err": 8.106231689453125e-06,
+        "matchgate_folding_max_err": 0.0,
+        "matchgate_layers": 0,
+        "matchgate_orthogonality_max_err": 0.0,
+        "cptp": {
+          "n_cptp_layers": 0,
+          "max_bloch_norm": 0.0,
+          "max_scalar_leak": 0.0
+        }
+      },
+      "cuda_graph_decode_scaling": {
+        "B1_T1024": {
+          "decode_tok_s": 163.1,
+          "ms_per_step": 6.132,
+          "peak_vram_mb": 1175.1
+        },
+        "B1_T4096": {
+          "decode_tok_s": 89.2,
+          "ms_per_step": 11.207,
+          "peak_vram_mb": 2245.3
+        },
+        "B1_T8192": {
+          "decode_tok_s": 55.6,
+          "ms_per_step": 17.987,
+          "peak_vram_mb": 3668.0
+        },
+        "B1_T16000": {
+          "decode_tok_s": 32.4,
+          "ms_per_step": 30.894,
+          "peak_vram_mb": 6375.5
+        },
+        "B16_T4096": {
+          "decode_tok_s": 1155.3,
+          "ms_per_step": 13.849,
+          "peak_vram_mb": 23598.1
+        }
+      },
+      "eval_time_sec": 137.4
+    }
+  }
+}

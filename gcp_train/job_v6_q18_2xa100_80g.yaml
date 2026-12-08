@@ -1,0 +1,20 @@
+scheduling:
+  timeout: 7200s
+  strategy: SPOT
+  restartJobOnWorkerRestart: true
+workerPoolSpecs:
+  - machineSpec:
+      machineType: a2-ultragpu-2g
+      acceleratorType: NVIDIA_A100_80GB
+      acceleratorCount: 2
+    replicaCount: 1
+    diskSpec:
+      bootDiskType: pd-ssd
+      bootDiskSizeGb: 200
+    containerSpec:
+      imageUri: us-docker.pkg.dev/vertex-ai/training/pytorch-gpu.2-4.py310:latest
+      command:
+        - bash
+        - -c
+      args:
+        - "set -e; mkdir -p /tmp/work; cp /gcs/ai-studio-bucket-708017421858-us-west1/quat_so4_phase6/code/phase6_code.tar.gz /tmp/work/; tar -xzf /tmp/work/phase6_code.tar.gz -C /tmp/work; PYTHONPATH=/tmp/work python3 /tmp/work/gcp_train/run_phase6_job.py --mode q18_superiority"

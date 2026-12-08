@@ -1,0 +1,38 @@
+Lean version: Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Command: lean -DwarningAsError=true QuatSO4v2Unconditional.lean
+Exit code: 0
+Forbidden-keyword code hits (excluding comments & #print axioms): 0
+sorryAx hits in kernel output: 0
+---
+'QuatSO4v2Unconditional.cayleyS3_den_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatSO4v2Unconditional.cayleyS3_exact_unit_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatSO4v2Unconditional.so4Act_scaled_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatSO4v2Unconditional.so4Act_homomorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatSO4v2Unconditional.segReduce_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatSO4v2Unconditional.segReduce_apply_eq_seqRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatSO4v2Unconditional.twoChunkParallelScan_eq_seqScan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatSO4v2Unconditional.zoh_step_lyapunov_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatSO4v2Unconditional.zoh_stationary_variance_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatSO4v2Unconditional.decoupled_write_gate_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatSO4v2Unconditional.v3_cauchy_schwarz_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatSO4v2Unconditional.v3_convex_ball_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatSO4v2Unconditional.cptp_sandwich_zero_scalar_leak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatSO4v2Unconditional.cptp_step_bloch_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatSO4v2Unconditional.bloch_ball_implies_density_matrix_psd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuatSO4v2Unconditional.cptpFold_bloch_invariant_inductive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatSO4v2Unconditional.givens2_det_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatSO4v2Unconditional.matchgateNet_arbitrary_dim_depth_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuatSO4v2Unconditional.matchgate_inference_folding_exact' does not depend on any axioms
+'QuatSO4v2Unconditional.cayley_so2_exact_orthogonal_and_det_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuatSO4v2Unconditional.qcuda_v2_adjoint_and_gradients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuatSO4v2Unconditional.orthogonal_subspace_zero_interference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuatSO4v2Unconditional.qevoRun_unconditional_invariants' depends on axioms: [propext]
+'QuatSO4v2Unconditional.qevoMultiStage_zero_violations_all_stages' depends on axioms: [propext]

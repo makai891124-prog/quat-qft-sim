@@ -71,7 +71,7 @@ def load(verbose: bool = False):
         with warnings.catch_warnings():
             warnings.filterwarnings("ignore", message="Error checking compiler version")
             _EXT = jit_load(
-                name=f"qsv_cuda_v2_sm{major}{minor}",
+                name=f"qsv_cuda_v3_sm{major}{minor}",
                 sources=[str(_HERE / "qsv_ext.cpp"), str(_HERE / "qsv_kernels.cu"), str(_HERE / "qscan_kernels.cu")],
                 extra_cflags=cflags,
                 extra_cuda_cflags=cuflags,

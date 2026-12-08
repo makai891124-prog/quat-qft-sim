@@ -1,6 +1,7 @@
 #include <cuda.h>
 #include <cuda_runtime.h>
 #include <torch/extension.h>
+#include <c10/cuda/CUDAStream.h>
 #include <cstdint>
 #include <cmath>
 
@@ -309,7 +310,131 @@ __global__ void batched_quat_rzz_kernel(
     rot_neg(st + (i11 << 1));
 }
 
+template <typename scalar_t>
+__global__ void quat_1q_dist_half_kernel(
+    scalar_t* __restrict__ local_chunk,
+    const scalar_t* __restrict__ remote_chunk,
+    const int64_t n_amps,
+    const double uw,
+    const double ux,
+    const double uy,
+    const double uz,
+    const bool has_phase,
+    const double pc,
+    const double pe,
+    const bool is_high_half) {
+    const int64_t tid = static_cast<int64_t>(blockIdx.x) * blockDim.x + threadIdx.x;
+    if (tid >= n_amps) return;
+    const int64_t p = tid << 1;
+
+    double a0, a1, b0, b1;
+    if (!is_high_half) {
+        a0 = static_cast<double>(local_chunk[p]);
+        a1 = static_cast<double>(local_chunk[p + 1]);
+        b0 = static_cast<double>(remote_chunk[p]);
+        b1 = static_cast<double>(remote_chunk[p + 1]);
+    } else {
+        a0 = static_cast<double>(remote_chunk[p]);
+        a1 = static_cast<double>(remote_chunk[p + 1]);
+        b0 = static_cast<double>(local_chunk[p]);
+        b1 = static_cast<double>(local_chunk[p + 1]);
+    }
+
+    // Quaternion amplitude encoding: s = (Re a, -Im b, Re b, -Im a)
+    const double s0 = a0;
+    const double s1 = -b1;
+    const double s2 = b0;
+    const double s3 = -a1;
+
+    double n0 = uw * s0 - ux * s1 - uy * s2 - uz * s3;
+    double n1 = uw * s1 + ux * s0 + uy * s3 - uz * s2;
+    double n2 = uw * s2 - ux * s3 + uy * s0 + uz * s1;
+    double n3 = uw * s3 + ux * s2 - uy * s1 + uz * s0;
+
+    if (has_phase) {
+        const double t0 = n0 * pc - n3 * pe;
+        const double t1 = n1 * pc + n2 * pe;
+        const double t2 = n2 * pc - n1 * pe;
+        const double t3 = n0 * pe + n3 * pc;
+        n0 = t0; n1 = t1; n2 = t2; n3 = t3;
+    }
+
+    if (!is_high_half) {
+        local_chunk[p]     = static_cast<scalar_t>(n0);
+        local_chunk[p + 1] = static_cast<scalar_t>(-n3);
+    } else {
+        local_chunk[p]     = static_cast<scalar_t>(n2);
+        local_chunk[p + 1] = static_cast<scalar_t>(-n1);
+    }
+}
+
+template <typename scalar_t>
+__global__ void quat_diag_1q_phase_kernel(
+    scalar_t* __restrict__ state,
+    const int64_t n_amps,
+    const int local_bit,
+    const double c0,
+    const double s0,
+    const double c1,
+    const double s1) {
+    const int64_t tid = static_cast<int64_t>(blockIdx.x) * blockDim.x + threadIdx.x;
+    if (tid >= n_amps) return;
+    const bool bit_set = ((static_cast<uint64_t>(tid) >> local_bit) & 1ULL) != 0ULL;
+    const double c = bit_set ? c1 : c0;
+    const double s = bit_set ? s1 : s0;
+    if (c == 1.0 && s == 0.0) return;
+    const int64_t p = tid << 1;
+    if (c == -1.0 && s == 0.0) {
+        state[p]     = -state[p];
+        state[p + 1] = -state[p + 1];
+    } else {
+        const double re = static_cast<double>(state[p]);
+        const double im = static_cast<double>(state[p + 1]);
+        state[p]     = static_cast<scalar_t>(re * c - im * s);
+        state[p + 1] = static_cast<scalar_t>(re * s + im * c);
+    }
+}
+
 }  // namespace
+
+void launch_quat_1q_dist_half(
+    torch::Tensor local_chunk,
+    torch::Tensor remote_chunk,
+    double uw, double ux, double uy, double uz,
+    double phase,
+    bool is_high_half) {
+    const int64_t n_amps = local_chunk.numel() / 2;
+    const int threads = 256;
+    const unsigned blocks = static_cast<unsigned>((n_amps + threads - 1) / threads);
+    const bool has_phase = (phase != 0.0);
+    const double pc = has_phase ? std::cos(phase) : 1.0;
+    const double pe = has_phase ? -std::sin(phase) : 0.0;
+    auto stream = at::cuda::getCurrentCUDAStream().stream();
+
+    AT_DISPATCH_FLOATING_TYPES(local_chunk.scalar_type(), "quat_1q_dist_half_cuda", ([&] {
+        quat_1q_dist_half_kernel<scalar_t><<<blocks, threads, 0, stream>>>(
+            local_chunk.data_ptr<scalar_t>(), remote_chunk.data_ptr<scalar_t>(),
+            n_amps, uw, ux, uy, uz, has_phase, pc, pe, is_high_half);
+    }));
+}
+
+void launch_quat_diag_1q_phase(
+    torch::Tensor state,
+    int n_local_qubits,
+    int local_target,
+    double c0, double s0,
+    double c1, double s1) {
+    const int local_bit = n_local_qubits - 1 - local_target;
+    const int64_t n_amps = 1LL << n_local_qubits;
+    const int threads = 256;
+    const unsigned blocks = static_cast<unsigned>((n_amps + threads - 1) / threads);
+    auto stream = at::cuda::getCurrentCUDAStream().stream();
+
+    AT_DISPATCH_FLOATING_TYPES(state.scalar_type(), "quat_diag_1q_phase_cuda", ([&] {
+        quat_diag_1q_phase_kernel<scalar_t><<<blocks, threads, 0, stream>>>(
+            state.data_ptr<scalar_t>(), n_amps, local_bit, c0, s0, c1, s1);
+    }));
+}
 
 void launch_quat_1q(
     torch::Tensor state,
@@ -321,13 +446,14 @@ void launch_quat_1q(
     const int bit = n_qubits - 1 - target;
     const int64_t n_pairs = 1LL << (n_qubits - 1);
     const int threads = 256;
-    const int blocks = static_cast<int>((n_pairs + threads - 1) / threads);
+    const unsigned blocks = static_cast<unsigned>((n_pairs + threads - 1) / threads);
     const bool has_phase = (phase != 0.0);
     const double pc = has_phase ? std::cos(phase) : 1.0;
     const double pe = has_phase ? -std::sin(phase) : 0.0;
+    auto stream = at::cuda::getCurrentCUDAStream().stream();
 
     AT_DISPATCH_FLOATING_TYPES(state.scalar_type(), "quat_1q_cuda", ([&] {
-        quat_1q_kernel<scalar_t><<<blocks, threads>>>(
+        quat_1q_kernel<scalar_t><<<blocks, threads, 0, stream>>>(
             state.data_ptr<scalar_t>(), n_pairs, bit, ctrl_mask,
             uw, ux, uy, uz, has_phase, pc, pe);
     }));
@@ -346,12 +472,13 @@ void launch_quat_cphase(
     const int bit_lo = bit_a > bit_b ? bit_b : bit_a;
     const int64_t n_quads = 1LL << (n_qubits - 2);
     const int threads = 256;
-    const int blocks = static_cast<int>((n_quads + threads - 1) / threads);
+    const unsigned blocks = static_cast<unsigned>((n_quads + threads - 1) / threads);
     const double c = is_cz ? -1.0 : std::cos(phi);
     const double sn = is_cz ? 0.0 : std::sin(phi);
+    auto stream = at::cuda::getCurrentCUDAStream().stream();
 
     AT_DISPATCH_FLOATING_TYPES(state.scalar_type(), "quat_cphase_cuda", ([&] {
-        quat_cphase_kernel<scalar_t><<<blocks, threads>>>(
+        quat_cphase_kernel<scalar_t><<<blocks, threads, 0, stream>>>(
             state.data_ptr<scalar_t>(), n_quads, bit_lo, bit_hi, c, sn, is_cz);
     }));
 }
@@ -375,10 +502,11 @@ void launch_quat_2q_cz_fused(
     }
     const int64_t n_quads = 1LL << (n_qubits - 2);
     const int threads = 256;
-    const int blocks = static_cast<int>((n_quads + threads - 1) / threads);
+    const unsigned blocks = static_cast<unsigned>((n_quads + threads - 1) / threads);
+    auto stream = at::cuda::getCurrentCUDAStream().stream();
 
     AT_DISPATCH_FLOATING_TYPES(state.scalar_type(), "quat_2q_cz_fused_cuda", ([&] {
-        quat_2q_cz_fused_kernel<scalar_t><<<blocks, threads>>>(
+        quat_2q_cz_fused_kernel<scalar_t><<<blocks, threads, 0, stream>>>(
             state.data_ptr<scalar_t>(), n_quads, bit_lo, bit_hi,
             aw, ax, ay, az, bw, bx, by, bz, apply_a, apply_b, apply_cz);
     }));
@@ -402,12 +530,13 @@ void launch_quat_2q_rzz_fused(
     }
     const int64_t n_quads = 1LL << (n_qubits - 2);
     const int threads = 256;
-    const int blocks = static_cast<int>((n_quads + threads - 1) / threads);
+    const unsigned blocks = static_cast<unsigned>((n_quads + threads - 1) / threads);
     const double c_half = std::cos(0.5 * theta);
     const double s_half = std::sin(0.5 * theta);
+    auto stream = at::cuda::getCurrentCUDAStream().stream();
 
     AT_DISPATCH_FLOATING_TYPES(state.scalar_type(), "quat_2q_rzz_fused_cuda", ([&] {
-        quat_2q_rzz_fused_kernel<scalar_t><<<blocks, threads>>>(
+        quat_2q_rzz_fused_kernel<scalar_t><<<blocks, threads, 0, stream>>>(
             state.data_ptr<scalar_t>(), n_quads, bit_lo, bit_hi,
             aw, ax, ay, az, bw, bx, by, bz, apply_a, apply_b, c_half, s_half);
     }));

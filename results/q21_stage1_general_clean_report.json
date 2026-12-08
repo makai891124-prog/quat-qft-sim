@@ -1,0 +1,494 @@
+{
+  "sft_log": {
+    "name": "QuatSO4-General-350M",
+    "steps": 2400,
+    "init_val_nll": 1.7743,
+    "final_val_nll": 1.0714,
+    "best_val_nll": 1.0714,
+    "elapsed_s": 2288.0,
+    "curve": [
+      {
+        "step": 0,
+        "val_nll": 1.7743
+      },
+      {
+        "step": 300,
+        "val_nll": 1.2728
+      },
+      {
+        "step": 600,
+        "val_nll": 1.2241
+      },
+      {
+        "step": 900,
+        "val_nll": 1.1716
+      },
+      {
+        "step": 1200,
+        "val_nll": 1.1452
+      },
+      {
+        "step": 1500,
+        "val_nll": 1.1106
+      },
+      {
+        "step": 1800,
+        "val_nll": 1.092
+      },
+      {
+        "step": 2100,
+        "val_nll": 1.0792
+      },
+      {
+        "step": 2400,
+        "val_nll": 1.0714
+      }
+    ]
+  },
+  "general_eval": {
+    "model_dir": "/tmp/phase6_sft/QuatSO4-General-350M",
+    "arch_mode": "hybrid",
+    "params": 353193912,
+    "hidden_size": 1024,
+    "num_hidden_layers": 24,
+    "attn_layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23
+    ],
+    "cptp_layers": [
+      2,
+      6,
+      10,
+      14,
+      18,
+      22
+    ],
+    "conv_kernel_size": 4,
+    "use_write_gate": true,
+    "qk_norm": true,
+    "wt103_valid": {
+      "seq_len": 2048,
+      "loss": 2.9929,
+      "ppl": 19.943,
+      "tokens": 266240,
+      "bpb": 1.00872
+    },
+    "wt103_test": {
+      "seq_len": 2048,
+      "loss": 2.95189,
+      "ppl": 19.142,
+      "tokens": 305152,
+      "bpb": 1.01155
+    },
+    "fineweb_valid": {
+      "seq_len": 2048,
+      "loss": 3.05132,
+      "ppl": 21.143,
+      "tokens": 522240
+    },
+    "code_valid": {
+      "seq_len": 2048,
+      "loss": 1.35262,
+      "ppl": 3.868,
+      "tokens": 522240
+    },
+    "math_valid": {
+      "seq_len": 2048,
+      "loss": 2.21921,
+      "ppl": 9.2,
+      "tokens": 522240
+    },
+    "zh_valid": {
+      "seq_len": 2048,
+      "loss": 4.43232,
+      "ppl": 84.126,
+      "tokens": 522240
+    },
+    "length_extrapolation_wt103_test": {
+      "T2048": {
+        "seq_len": 2048,
+        "loss": 2.95189,
+        "ppl": 19.142,
+        "tokens": 305152,
+        "bpb": 1.01155
+      },
+      "T4096": {
+        "seq_len": 4096,
+        "loss": 2.93686,
+        "ppl": 18.857,
+        "tokens": 303104,
+        "bpb": 1.0064
+      },
+      "T8192": {
+        "seq_len": 8192,
+        "loss": 2.97101,
+        "ppl": 19.512,
+        "tokens": 303104,
+        "bpb": 1.0181
+      },
+      "T16384": {
+        "seq_len": 16384,
+        "loss": 3.04831,
+        "ppl": 21.08,
+        "tokens": 294912,
+        "bpb": 1.04459
+      }
+    },
+    "zero_shot_benchmarks": {
+      "hellaswag": {
+        "n": 2000,
+        "acc": 0.318,
+        "acc_norm": 0.3695
+      },
+      "piqa": {
+        "n": 1838,
+        "acc": 0.6099,
+        "acc_norm": 0.6007
+      },
+      "arc_easy": {
+        "n": 2376,
+        "acc": 0.4495,
+        "acc_norm": 0.4226
+      },
+      "arc_challenge": {
+        "n": 1172,
+        "acc": 0.2031,
+        "acc_norm": 0.2415
+      },
+      "sciq": {
+        "n": 1000,
+        "acc": 0.486,
+        "acc_norm": 0.466
+      },
+      "winogrande": {
+        "n": 1267,
+        "acc": 0.5146,
+        "acc_norm": 0.5004
+      },
+      "mmlu_stem": {
+        "n": 800,
+        "acc": 0.2512,
+        "acc_norm": 0.255
+      }
+    },
+    "zero_shot_macro_avg": 0.4094,
+    "physicality_audit": {
+      "all_passed": true,
+      "causal_leak_max": 0.0,
+      "dynamic_cache_parity_max_err": 1.6450881958007812e-05,
+      "cuda_graph_parity_max_err": 1.8596649169921875e-05,
+      "matchgate_folding_max_err": 1.1444091796875e-05,
+      "matchgate_layers": 36,
+      "matchgate_orthogonality_max_err": 3.814697265625e-06,
+      "cptp": {
+        "n_cptp_layers": 6,
+        "max_bloch_norm": 0.9979480504989624,
+        "max_scalar_leak": 4.783994356216681e-08
+      }
+    },
+    "cuda_graph_decode_scaling": {
+      "B1_T1024": {
+        "decode_tok_s": 291.5,
+        "ms_per_step": 3.43,
+        "peak_vram_mb": 1220.9
+      },
+      "B1_T4096": {
+        "decode_tok_s": 212.9,
+        "ms_per_step": 4.698,
+        "peak_vram_mb": 1895.2
+      },
+      "B1_T8192": {
+        "decode_tok_s": 156.5,
+        "ms_per_step": 6.391,
+        "peak_vram_mb": 2791.0
+      },
+      "B1_T16000": {
+        "decode_tok_s": 104.0,
+        "ms_per_step": 9.615,
+        "peak_vram_mb": 4492.0
+      },
+      "B16_T4096": {
+        "decode_tok_s": 2733.6,
+        "ms_per_step": 5.853,
+        "peak_vram_mb": 15267.1
+      }
+    },
+    "eval_time_sec": 198.9,
+    "gsm8k_test_100": {
+      "n": 100,
+      "correct": 4,
+      "exact_match": 0.04,
+      "tool_used_rate": 0.0,
+      "samples": [
+        {
+          "question": "Janet’s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at ",
+          "gold": "18",
+          "pred": "10",
+          "correct": false,
+          "tools": 0
+        },
+        {
+          "question": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?",
+          "gold": "3",
+          "pred": "8",
+          "correct": false,
+          "tools": 0
+        },
+        {
+          "question": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased the value of the house by 150%.  How muc",
+          "gold": "70000",
+          "pred": "50000",
+          "correct": false,
+          "tools": 0
+        },
+        {
+          "question": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meters does he run a week?",
+          "gold": "540",
+          "pred": "6",
+          "correct": false,
+          "tools": 0
+        },
+        {
+          "question": "Every day, Wendi feeds each of her chickens three cups of mixed chicken feed, containing seeds, mealworms and vegetables to help keep them healthy.  She gives t",
+          "gold": "20",
+          "pred": "900",
+          "correct": false,
+          "tools": 0
+        }
+      ]
+    },
+    "python_code_exec_15": {
+      "n": 15,
+      "passed": 3,
+      "pass_at_1": 0.2,
+      "details": [
+        {
+          "fn": "fib",
+          "passed": false,
+          "err": "AssertionError: "
+        },
+        {
+          "fn": "is_palindrome",
+          "passed": false,
+          "err": "AssertionError: "
+        },
+        {
+          "fn": "factorial",
+          "passed": true,
+          "err": ""
+        },
+        {
+          "fn": "gcd",
+          "passed": false,
+          "err": "ZeroDivisionError: integer division or modulo by zero"
+        },
+        {
+          "fn": "is_prime",
+          "passed": true,
+          "err": ""
+        },
+        {
+          "fn": "reverse_words",
+          "passed": false,
+          "err": "AssertionError: "
+        },
+        {
+          "fn": "flatten",
+          "passed": false,
+          "err": "missing flatten"
+        },
+        {
+          "fn": "two_sum",
+          "passed": false,
+          "err": "AssertionError: "
+        },
+        {
+          "fn": "count_vowels",
+          "passed": false,
+          "err": "AssertionError: "
+        },
+        {
+          "fn": "binary_search",
+          "passed": true,
+          "err": ""
+        },
+        {
+          "fn": "unique_preserve",
+          "passed": false,
+          "err": "AssertionError: "
+        },
+        {
+          "fn": "dot_product",
+          "passed": false,
+          "err": "TypeError: can't multiply sequence by non-int of type 'list'"
+        },
+        {
+          "fn": "sum_digits",
+          "passed": false,
+          "err": "AssertionError: "
+        },
+        {
+          "fn": "second_largest",
+          "passed": false,
+          "err": "AssertionError: "
+        },
+        {
+          "fn": "matrix_transpose",
+          "passed": false,
+          "err": "AssertionError: "
+        }
+      ]
+    }
+  },
+  "gsm8k_test_100": {
+    "n": 100,
+    "correct": 4,
+    "exact_match": 0.04,
+    "tool_used_rate": 0.0,
+    "samples": [
+      {
+        "question": "Janet’s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at ",
+        "gold": "18",
+        "pred": "10",
+        "correct": false,
+        "tools": 0
+      },
+      {
+        "question": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?",
+        "gold": "3",
+        "pred": "8",
+        "correct": false,
+        "tools": 0
+      },
+      {
+        "question": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased the value of the house by 150%.  How muc",
+        "gold": "70000",
+        "pred": "50000",
+        "correct": false,
+        "tools": 0
+      },
+      {
+        "question": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meters does he run a week?",
+        "gold": "540",
+        "pred": "6",
+        "correct": false,
+        "tools": 0
+      },
+      {
+        "question": "Every day, Wendi feeds each of her chickens three cups of mixed chicken feed, containing seeds, mealworms and vegetables to help keep them healthy.  She gives t",
+        "gold": "20",
+        "pred": "900",
+        "correct": false,
+        "tools": 0
+      }
+    ]
+  },
+  "python_code_exec_15": {
+    "n": 15,
+    "passed": 3,
+    "pass_at_1": 0.2,
+    "details": [
+      {
+        "fn": "fib",
+        "passed": false,
+        "err": "AssertionError: "
+      },
+      {
+        "fn": "is_palindrome",
+        "passed": false,
+        "err": "AssertionError: "
+      },
+      {
+        "fn": "factorial",
+        "passed": true,
+        "err": ""
+      },
+      {
+        "fn": "gcd",
+        "passed": false,
+        "err": "ZeroDivisionError: integer division or modulo by zero"
+      },
+      {
+        "fn": "is_prime",
+        "passed": true,
+        "err": ""
+      },
+      {
+        "fn": "reverse_words",
+        "passed": false,
+        "err": "AssertionError: "
+      },
+      {
+        "fn": "flatten",
+        "passed": false,
+        "err": "missing flatten"
+      },
+      {
+        "fn": "two_sum",
+        "passed": false,
+        "err": "AssertionError: "
+      },
+      {
+        "fn": "count_vowels",
+        "passed": false,
+        "err": "AssertionError: "
+      },
+      {
+        "fn": "binary_search",
+        "passed": true,
+        "err": ""
+      },
+      {
+        "fn": "unique_preserve",
+        "passed": false,
+        "err": "AssertionError: "
+      },
+      {
+        "fn": "dot_product",
+        "passed": false,
+        "err": "TypeError: can't multiply sequence by non-int of type 'list'"
+      },
+      {
+        "fn": "sum_digits",
+        "passed": false,
+        "err": "AssertionError: "
+      },
+      {
+        "fn": "second_largest",
+        "passed": false,
+        "err": "AssertionError: "
+      },
+      {
+        "fn": "matrix_transpose",
+        "passed": false,
+        "err": "AssertionError: "
+      }
+    ]
+  },
+  "live_transcripts": [
+    {
+      "user": "Explain the difference between classical bits and quantum qubits in three clear sentences.",
+      "tool_events": [],
+      "response": " classical bits and quantum qubits are both fundamental building blocks of modern electronics. They are both binary digits that can be used to represent and manipulate information.\n\nA classical bit is a single-pointed binary number that can be used to represent any number. It has two possible values: 0 or 1. The 0 bit is used to represent 0, and the 1 bit is used to represent 1.\n\nOn the other hand, a quantum qubit is a single-pointed binary number that can be used to represent any number. It has two possible values: 0 or 1. The 0 bit is used to represent 0, and the 1 bit is used to represent 1.\n\nThe difference between classical bits and quantum qubits is that a quantum qubit has a single-pointed binary number, while a quantum qubit has a quantum-to-quantum representation.\n\nIn essence, the difference between classical bits and quantum qubits is that a quantum qubit has a single-pointed binary number, while a quantum qubit has a quantum-to-quantum representation."
+    },
+    {
+      "user": "请用简洁清晰的中文解释什么是四元数以及为什么它在三维旋转中可以避免万向节死锁。",
+      "tool_events": [],
+      "response": "四元数是四元数的一种，它可以避免万向节死锁。"
+    },
+    {
+      "user": "Write a clean Python function `is_prime(n)` to test whether n is prime.",
+      "tool_events": [],
+      "response": "Here's a simple function that checks whether a given number is prime:\n\n```python\ndef is_prime(n):\n    if n <= 1:\n        return False\n    for i in range(2, n):\n        if n % i == 0:\n            return False\n    return True\n```\n\nThis function works by first checking if the number is divisible by any number less than its square root (i.e., 2^i). If it is, it returns `True`, indicating that the number is prime. If it is not, it returns `False`, indicating that the number is not prime.\n\nYou can use this function like this:\n\n```python\nprint(is_prime(10))  # Output: True\nprint(is_prime(11))  # Output: False\nprint(is_prime(12))  # Output: True\n```\n\nThis function works by first checking if the number is divisible by any number less than its square root (i.e., 2^i). If it is, it returns `True`, indicating that the number is prime. If it is not, it returns `False`, indicating"
+    },
+    {
+      "user": "A store sells apples for $2 each and oranges for $3 each. If Maria buys 7 apples and 5 oranges and pays with a $50 bill, how much change does she receive?",
+      "tool_events": [],
+      "response": "Maria buys 7 apples and 5 oranges, so she spends 7 x $2 = $14 on apples.\nShe also buys 5 oranges and pays with a $50 bill, so she spends 5 x $3 = $15 on oranges.\nIn total, Maria spends $14 + $15 = $29.\nTo find the change, we subtract the cost from the amount she spent: $50 - $29 = $29.\nMaria receives $29 in change.\n#### 29\nThe answer is: 29\n#### 29"
+    }
+  ]
+}

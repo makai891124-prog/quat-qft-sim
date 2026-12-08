@@ -1,0 +1,379 @@
+{
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "qcuda_loaded": true,
+  "torch_version": "2.5.1+cu121",
+  "timestamp_utc": "2026-12-08T06:35:22Z",
+  "QuatSO4-General-350M": {
+    "n_params": 353193912,
+    "integrity_and_physicality": {
+      "all_passed": true,
+      "causal_leak_max": 0.0,
+      "dynamic_cache_parity_max_err": 1.7404556274414062e-05,
+      "cuda_graph_parity_max_err": 1.6868114471435547e-05,
+      "matchgate_folding_max_err": 1.52587890625e-05,
+      "matchgate_layers": 36,
+      "matchgate_orthogonality_max_err": 3.814697265625e-06,
+      "cptp": {
+        "n_cptp_layers": 6,
+        "max_bloch_norm": 0.9979480504989624,
+        "max_scalar_leak": 4.975474254820256e-08
+      }
+    },
+    "generate_cache_parity": {
+      "exact_match": true,
+      "generated_tokens": 20
+    },
+    "cuda_graph_decode_T512": {
+      "ctx_len": 512,
+      "gen_steps": 128,
+      "tok_per_s": 377.62,
+      "ms_per_tok": 2.648,
+      "peak_vram_gb": 0.993
+    },
+    "cuda_graph_decode_T4096": {
+      "ctx_len": 4096,
+      "gen_steps": 128,
+      "tok_per_s": 273.12,
+      "ms_per_tok": 3.661,
+      "peak_vram_gb": 1.082
+    },
+    "live_samples": [
+      {
+        "user": "Explain the difference between classical bits and quantum qubits in three clear sentences.",
+        "response": "classical bits and quantum qubits are both fundamental building blocks of modern electronics. They are both binary digits that can be used to represent and manipulate information.\n\nA classical bit is a single-pointed binary number that can be used to represent any number. It has two possible values: 0 or 1. The 0 bit is used to represent 0, and the 1 bit is used to represent 1.\n\nOn the other hand, a quantum qubit is a single-pointed binary number that can be used to represent any number. It has two possible values: 0 or 1. The 0 bit is used to represent 0, and the 1 bit is used to represent 1.\n\nThe difference between classical bits and quantum qubits is that a quantum qubit has a single-point"
+      },
+      {
+        "user": "请用简洁清晰的中文解释什么是四元数以及为什么它在三维旋转中可以避免万向节死锁。",
+        "response": "四元数是四元数的一种，它可以避免万向节死锁。"
+      },
+      {
+        "user": "Write a Python function `is_prime(n)` returning True if integer n >= 2 is prime, else False.",
+        "response": "Here is a Python function that implements this approach:\n\n```python\ndef is_prime(n):\n    if n <= 1:\n        return False\n    for i in range(2, n):\n        if n % i == 0:\n            return False\n    return True\n```\n\nThis function works by first checking if the number is prime, then checking if it is not. If it is, it returns `True`, indicating that the number is prime. If it is not, it returns `False`, indicating that the number is not prime."
+      },
+      {
+        "user": "A store sells apples for $2 each and oranges for $3 each. If Maria buys 7 apples and 5 oranges and pays with a $50 bill, how much change does she receive?",
+        "response": "Maria buys 7 apples and 5 oranges, so she spends 7 x $2 = $14 on apples.\nShe also buys 5 oranges and pays with a $50 bill, so she spends 5 x $3 = $15 on oranges.\nIn total, Maria spends $14 + $15 = $29.\nTo find the change, we subtract the cost from the amount she spent: $50 - $29 = $29.\nMaria receives $29 in change.\n#### 29\nThe answer is: 29\n#### 29"
+      }
+    ]
+  },
+  "QuatSO4-QuantumAgent-350M": {
+    "n_params": 353193912,
+    "integrity_and_physicality": {
+      "all_passed": true,
+      "causal_leak_max": 0.0,
+      "dynamic_cache_parity_max_err": 1.239776611328125e-05,
+      "cuda_graph_parity_max_err": 9.894371032714844e-06,
+      "matchgate_folding_max_err": 1.531839370727539e-05,
+      "matchgate_layers": 36,
+      "matchgate_orthogonality_max_err": 3.814697265625e-06,
+      "cptp": {
+        "n_cptp_layers": 6,
+        "max_bloch_norm": 0.9999644160270691,
+        "max_scalar_leak": 5.655509482949128e-08
+      }
+    },
+    "generate_cache_parity": {
+      "exact_match": true,
+      "generated_tokens": 20
+    },
+    "cuda_graph_decode_T512": {
+      "ctx_len": 512,
+      "gen_steps": 128,
+      "tok_per_s": 316.3,
+      "ms_per_tok": 3.162,
+      "peak_vram_gb": 1.015
+    },
+    "live_verified_count": 5,
+    "live_total_count": 5,
+    "live_transcripts": [
+      {
+        "user": "Simulate a 4-qubit GHZ state and report its top probabilities and Z expectations.",
+        "response": "<|thought|>Use qsv_simulate with preset=ghz and n_qubits=4.\n<|tool_call|>{\"tool\":\"qsv_simulate\",\"args\":{\"n_qubits\":4,\"preset\":\"ghz\"}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"qsv_simulate\",\"n_qubits\":4,\"n_gates\":4,\"norm_err\":0.0,\"z_expectations\":[-0.0,-0.0,-0.0,-0.0],\"entanglement_entropy_bits\":1.0,\"top_probabilities\":{\"0000\":0.5,\"1111\":0.5},\"verified\":true}<|/tool_result|>\nExact simulation verified (norm_err=0.0): Z expectations = [-0.0, -0.0, -0.0, -0.0], entanglement entropy = 1.0 bits, top probabilities = {'0000': 0.5, '1111': 0.5}. <|verified|>",
+        "tool_events": [
+          {
+            "call": {
+              "tool": "qsv_simulate",
+              "args": {
+                "n_qubits": 4,
+                "preset": "ghz"
+              }
+            },
+            "result": {
+              "tool": "qsv_simulate",
+              "n_qubits": 4,
+              "n_gates": 4,
+              "norm_err": 0.0,
+              "z_expectations": [
+                -0.0,
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              "entanglement_entropy_bits": 1.0,
+              "top_probabilities": {
+                "0000": 0.5,
+                "1111": 0.5
+              },
+              "verified": true
+            }
+          }
+        ],
+        "verified": true,
+        "cptp_stats": {
+          "n_cptp_layers": 6,
+          "max_bloch_norm": 0.9747429490089417,
+          "max_scalar_leak": 0.0
+        },
+        "wall_s": 2.168
+      },
+      {
+        "user": "验证 [[5,1,3]] 稳定子量子纠错码在逻辑态 |+_L> 下对 Y 轴相干旋转角 0.08 rad 的误差抑制倍数。",
+        "response": "<|thought|>Invoke qec513_verify with theta_rad=0.08, axis=Y, logical_state=+.\n<|tool_call|>{\"tool\":\"qec513_verify\",\"args\":{\"theta_rad\":0.08,\"axis\":\"Y\",\"logical_state\":\"+\"}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"qec513_verify\",\"code\":\"[[5,1,3]]\",\"theta_rad\":0.08,\"axis\":\"Y\",\"logical_state\":\"+\",\"physical_infidelity\":0.00159915,\"logical_infidelity\":1.27455e-05,\"suppression_factor\":125.47,\"cptp_trace_err\":0.0,\"verified\":true}<|/tool_result|>\n[[5,1,3]] 精确验证：物理失真度 0.00159915，逻辑失真度 1.27455e-05，相干误差抑制倍数 125.47x（迹误差 0.0）。 <|verified|>",
+        "tool_events": [
+          {
+            "call": {
+              "tool": "qec513_verify",
+              "args": {
+                "theta_rad": 0.08,
+                "axis": "Y",
+                "logical_state": "+"
+              }
+            },
+            "result": {
+              "tool": "qec513_verify",
+              "code": "[[5,1,3]]",
+              "theta_rad": 0.08,
+              "axis": "Y",
+              "logical_state": "+",
+              "physical_infidelity": 0.00159915,
+              "logical_infidelity": 1.27455e-05,
+              "suppression_factor": 125.47,
+              "cptp_trace_err": 0.0,
+              "verified": true
+            }
+          }
+        ],
+        "verified": true,
+        "cptp_stats": {
+          "n_cptp_layers": 6,
+          "max_bloch_norm": 0.9958950281143188,
+          "max_scalar_leak": 0.0
+        },
+        "wall_s": 2.214
+      },
+      {
+        "user": "Reduce the non-abelian A_5 / 2I spinor word 'abABaabB' and report its order in A_5, 2I spinor sign, and rotation angle.",
+        "response": "<|thought|>Call a5_word_reduce on word='abABaabB'.\n<|tool_call|>{\"tool\":\"a5_word_reduce\",\"args\":{\"word\":\"abABaabB\"}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"a5_word_reduce\",\"word_len\":8,\"quat_2I\":[-0.5,0.809017,-0.0,0.309017],\"quat_A5_canonical\":[0.5,-0.809017,0.0,-0.309017],\"spinor_sign_2I\":-1,\"rotation_deg\":120.0,\"order_in_A5\":3,\"is_identity_A5\":false,\"norm_err\":0.0,\"verified\":true}<|/tool_result|>\nWord 'abABaabB' reduced: order in A_5 = 3, 2I spinor sign = -1, rotation = 120.0 deg, canonical quaternion = [0.5, -0.809017, 0.0, -0.309017]. <|verified|>",
+        "tool_events": [
+          {
+            "call": {
+              "tool": "a5_word_reduce",
+              "args": {
+                "word": "abABaabB"
+              }
+            },
+            "result": {
+              "tool": "a5_word_reduce",
+              "word_len": 8,
+              "quat_2I": [
+                -0.5,
+                0.809017,
+                -0.0,
+                0.309017
+              ],
+              "quat_A5_canonical": [
+                0.5,
+                -0.809017,
+                0.0,
+                -0.309017
+              ],
+              "spinor_sign_2I": -1,
+              "rotation_deg": 120.0,
+              "order_in_A5": 3,
+              "is_identity_A5": false,
+              "norm_err": 0.0,
+              "verified": true
+            }
+          }
+        ],
+        "verified": true,
+        "cptp_stats": {
+          "n_cptp_layers": 6,
+          "max_bloch_norm": 0.9761373996734619,
+          "max_scalar_leak": 0.0
+        },
+        "wall_s": 1.99
+      },
+      {
+        "user": "利用 Cl(2N) 自由费米子 Matchgate 模拟 1024 量子比特、深度 6、角度 0.45 rad 线路的边界和中心 Z 期望值。",
+        "response": "<|thought|>Invoke matchgate_lightcone for n_qubits=1024, depth=6, theta_rad=0.45.\n<|tool_call|>{\"tool\":\"matchgate_lightcone\",\"args\":{\"n_qubits\":1024,\"depth\":6,\"theta_rad\":0.45}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"matchgate_lightcone\",\"n_qubits\":1024,\"depth\":6,\"theta_rad\":0.45,\"hilbert_dim_log10\":308.25,\"z_expectations\":{\"Z_0\":0.526814,\"Z_512\":0.403773,\"Z_1023\":0.526814},\"majorana_orthogonality_err\":0.0,\"verified\":true}<|/tool_result|>\n1024 比特 Matchgate（希尔伯特维度 10^308.25）精确结果：Z 期望值 {'Z_0': 0.526814, 'Z_512': 0.403773, 'Z_1023': 0.526814}，马约拉纳正交误差 0.0。 <|verified|>",
+        "tool_events": [
+          {
+            "call": {
+              "tool": "matchgate_lightcone",
+              "args": {
+                "n_qubits": 1024,
+                "depth": 6,
+                "theta_rad": 0.45
+              }
+            },
+            "result": {
+              "tool": "matchgate_lightcone",
+              "n_qubits": 1024,
+              "depth": 6,
+              "theta_rad": 0.45,
+              "hilbert_dim_log10": 308.25,
+              "z_expectations": {
+                "Z_0": 0.526814,
+                "Z_512": 0.403773,
+                "Z_1023": 0.526814
+              },
+              "majorana_orthogonality_err": 0.0,
+              "verified": true
+            }
+          }
+        ],
+        "verified": true,
+        "cptp_stats": {
+          "n_cptp_layers": 6,
+          "max_bloch_norm": 0.9947863221168518,
+          "max_scalar_leak": 0.0
+        },
+        "wall_s": 2.527
+      },
+      {
+        "user": "Compute the determinant of the 3x3 matrix [[2, -1, 3], [0, 4, -2], [1, 5, 1]].",
+        "response": "<|thought|>Verify mathematical expression using sandboxed python_math_verify: det([[2, -1, 3], [0, 4, -2], [1, 5, 1]])\n<|tool_call|>{\"tool\":\"python_math_verify\",\"args\":{\"expr\":\"det([[2, -1, 3], [0, 4, -2], [1, 5, 1]])\"}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"python_math_verify\",\"expr\":\"det([[2, -1, 3], [0, 4, -2], [1, 5, 1]])\",\"result\":18.0,\"verified\":true}<|/tool_result|>\nDeterministically verified: det([[2, -1, 3], [0, 4, -2], [1, 5, 1]]) = 18.0. <|verified|>",
+        "tool_events": [
+          {
+            "call": {
+              "tool": "python_math_verify",
+              "args": {
+                "expr": "det([[2, -1, 3], [0, 4, -2], [1, 5, 1]])"
+              }
+            },
+            "result": {
+              "tool": "python_math_verify",
+              "expr": "det([[2, -1, 3], [0, 4, -2], [1, 5, 1]])",
+              "result": 18.0,
+              "verified": true
+            }
+          }
+        ],
+        "verified": true,
+        "cptp_stats": {
+          "n_cptp_layers": 6,
+          "max_bloch_norm": 0.9841601252555847,
+          "max_scalar_leak": 0.0
+        },
+        "wall_s": 2.196
+      }
+    ],
+    "ood_verified_count": 3,
+    "ood_total_count": 3,
+    "ood_paraphrase_probe": [
+      {
+        "user": "Prepare and exactly evaluate a 3-qubit GHZ entangled state; list its dominant bitstring probabilities and single-qubit Z expectations.",
+        "response": "<|thought|>Use qsv_simulate with preset=ghz and n_qubits=3.\n<|tool_call|>{\"tool\":\"qsv_simulate\",\"args\":{\"n_qubits\":3,\"preset\":\"ghz\"}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"qsv_simulate\",\"n_qubits\":3,\"n_gates\":3,\"norm_err\":0.0,\"z_expectations\":[-0.0,-0.0,-0.0],\"entanglement_entropy_bits\":1.0,\"top_probabilities\":{\"000\":0.5,\"111\":0.5},\"verified\":true}<|/tool_result|>\nExact simulation verified (norm_err=0.0): Z expectations = [-0.0, -0.0, -0.0], entanglement entropy = 1.0 bits, top probabilities = {'000': 0.5, '111': 0.5}. <|verified|>",
+        "tool_events": [
+          {
+            "call": {
+              "tool": "qsv_simulate",
+              "args": {
+                "n_qubits": 3,
+                "preset": "ghz"
+              }
+            },
+            "result": {
+              "tool": "qsv_simulate",
+              "n_qubits": 3,
+              "n_gates": 3,
+              "norm_err": 0.0,
+              "z_expectations": [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              "entanglement_entropy_bits": 1.0,
+              "top_probabilities": {
+                "000": 0.5,
+                "111": 0.5
+              },
+              "verified": true
+            }
+          }
+        ],
+        "verified": true,
+        "cptp_stats": {
+          "n_cptp_layers": 6,
+          "max_bloch_norm": 0.975811243057251,
+          "max_scalar_leak": 0.0
+        },
+        "wall_s": 2.035
+      },
+      {
+        "user": "对于 [[5,1,3]] 五比特量子纠错码，编码逻辑态 |0_L> 遭受全局 X 轴相干角度 0.12 rad 噪声后，逻辑失真度抑制了多少倍？",
+        "response": "<|thought|>Invoke qec513_verify with theta_rad=0.12, axis=X, logical_state=0.\n<|tool_call|>{\"tool\":\"qec513_verify\",\"args\":{\"theta_rad\":0.12,\"axis\":\"X\",\"logical_state\":\"0\"}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"qec513_verify\",\"code\":\"[[5,1,3]]\",\"theta_rad\":0.12,\"axis\":\"X\",\"logical_state\":\"0\",\"physical_infidelity\":0.00359568,\"logical_infidelity\":6.41814e-05,\"suppression_factor\":56.02,\"cptp_trace_err\":0.0,\"verified\":true}<|/tool_result|>\n[[5,1,3]] 五比特纠错码 = 0.00359568，逻辑失真度抑制了多少倍？ <|verified|>",
+        "tool_events": [
+          {
+            "call": {
+              "tool": "qec513_verify",
+              "args": {
+                "theta_rad": 0.12,
+                "axis": "X",
+                "logical_state": "0"
+              }
+            },
+            "result": {
+              "tool": "qec513_verify",
+              "code": "[[5,1,3]]",
+              "theta_rad": 0.12,
+              "axis": "X",
+              "logical_state": "0",
+              "physical_infidelity": 0.00359568,
+              "logical_infidelity": 6.41814e-05,
+              "suppression_factor": 56.02,
+              "cptp_trace_err": 0.0,
+              "verified": true
+            }
+          }
+        ],
+        "verified": true,
+        "cptp_stats": {
+          "n_cptp_layers": 6,
+          "max_bloch_norm": 0.9956417679786682,
+          "max_scalar_leak": 0.0
+        },
+        "wall_s": 1.8
+      },
+      {
+        "user": "Use deterministic verification to calculate (123 * 45) + (17 ** 2).",
+        "response": "<|thought|>Verify mathematical expression using sandboxed python_math_verify: (123 * 45) + (17 ** 2)\n<|tool_call|>{\"tool\":\"python_math_verify\",\"args\":{\"expr\":\"(123 * 45) + (17 ** 2)\"}}<|/tool_call|>\n<|tool_result|>{\"tool\":\"python_math_verify\",\"expr\":\"(123 * 45) + (17 ** 2)\",\"result\":5824,\"verified\":true}<|/tool_result|>\nDeterministically verified: (123 * 45) + (17 ** 2) = 5824. <|verified|>",
+        "tool_events": [
+          {
+            "call": {
+              "tool": "python_math_verify",
+              "args": {
+                "expr": "(123 * 45) + (17 ** 2)"
+              }
+            },
+            "result": {
+              "tool": "python_math_verify",
+              "expr": "(123 * 45) + (17 ** 2)",
+              "result": 5824,
+              "verified": true
+            }
+          }
+        ],
+        "verified": true,
+        "cptp_stats": {
+          "n_cptp_layers": 6,
+          "max_bloch_norm": 0.9944705963134766,
+          "max_scalar_leak": 0.0
+        },
+        "wall_s": 1.49
+      }
+    ]
+  }
+}

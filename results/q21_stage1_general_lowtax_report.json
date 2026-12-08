@@ -1,0 +1,494 @@
+{
+  "sft_log": {
+    "name": "QuatSO4-General-350M",
+    "steps": 2400,
+    "init_val_nll": 1.7743,
+    "final_val_nll": 1.0867,
+    "best_val_nll": 1.0867,
+    "elapsed_s": 2259.6,
+    "curve": [
+      {
+        "step": 0,
+        "val_nll": 1.7743
+      },
+      {
+        "step": 300,
+        "val_nll": 1.2721
+      },
+      {
+        "step": 600,
+        "val_nll": 1.2188
+      },
+      {
+        "step": 900,
+        "val_nll": 1.172
+      },
+      {
+        "step": 1200,
+        "val_nll": 1.1476
+      },
+      {
+        "step": 1500,
+        "val_nll": 1.1222
+      },
+      {
+        "step": 1800,
+        "val_nll": 1.1052
+      },
+      {
+        "step": 2100,
+        "val_nll": 1.0926
+      },
+      {
+        "step": 2400,
+        "val_nll": 1.0867
+      }
+    ]
+  },
+  "general_eval": {
+    "model_dir": "/tmp/phase6_sft/QuatSO4-General-350M",
+    "arch_mode": "hybrid",
+    "params": 353193912,
+    "hidden_size": 1024,
+    "num_hidden_layers": 24,
+    "attn_layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23
+    ],
+    "cptp_layers": [
+      2,
+      6,
+      10,
+      14,
+      18,
+      22
+    ],
+    "conv_kernel_size": 4,
+    "use_write_gate": true,
+    "qk_norm": true,
+    "wt103_valid": {
+      "seq_len": 2048,
+      "loss": 5.6767,
+      "ppl": 291.984,
+      "tokens": 266240,
+      "bpb": 1.91326
+    },
+    "wt103_test": {
+      "seq_len": 2048,
+      "loss": 5.73425,
+      "ppl": 309.282,
+      "tokens": 305152,
+      "bpb": 1.965
+    },
+    "fineweb_valid": {
+      "seq_len": 2048,
+      "loss": 5.7232,
+      "ppl": 305.881,
+      "tokens": 522240
+    },
+    "code_valid": {
+      "seq_len": 2048,
+      "loss": 6.32321,
+      "ppl": 557.361,
+      "tokens": 522240
+    },
+    "math_valid": {
+      "seq_len": 2048,
+      "loss": 5.48141,
+      "ppl": 240.185,
+      "tokens": 522240
+    },
+    "zh_valid": {
+      "seq_len": 2048,
+      "loss": 5.98706,
+      "ppl": 398.242,
+      "tokens": 522240
+    },
+    "length_extrapolation_wt103_test": {
+      "T2048": {
+        "seq_len": 2048,
+        "loss": 5.73425,
+        "ppl": 309.282,
+        "tokens": 305152,
+        "bpb": 1.965
+      },
+      "T4096": {
+        "seq_len": 4096,
+        "loss": 5.60986,
+        "ppl": 273.107,
+        "tokens": 303104,
+        "bpb": 1.92238
+      },
+      "T8192": {
+        "seq_len": 8192,
+        "loss": 5.32404,
+        "ppl": 205.212,
+        "tokens": 303104,
+        "bpb": 1.82443
+      },
+      "T16384": {
+        "seq_len": 16384,
+        "loss": 4.86389,
+        "ppl": 129.528,
+        "tokens": 294912,
+        "bpb": 1.66675
+      }
+    },
+    "zero_shot_benchmarks": {
+      "hellaswag": {
+        "n": 2000,
+        "acc": 0.2875,
+        "acc_norm": 0.3095
+      },
+      "piqa": {
+        "n": 1838,
+        "acc": 0.5773,
+        "acc_norm": 0.5696
+      },
+      "arc_easy": {
+        "n": 2376,
+        "acc": 0.3859,
+        "acc_norm": 0.3843
+      },
+      "arc_challenge": {
+        "n": 1172,
+        "acc": 0.2116,
+        "acc_norm": 0.244
+      },
+      "sciq": {
+        "n": 1000,
+        "acc": 0.388,
+        "acc_norm": 0.372
+      },
+      "winogrande": {
+        "n": 1267,
+        "acc": 0.487,
+        "acc_norm": 0.483
+      },
+      "mmlu_stem": {
+        "n": 800,
+        "acc": 0.2537,
+        "acc_norm": 0.255
+      }
+    },
+    "zero_shot_macro_avg": 0.3743,
+    "physicality_audit": {
+      "all_passed": true,
+      "causal_leak_max": 0.0,
+      "dynamic_cache_parity_max_err": 1.6927719116210938e-05,
+      "cuda_graph_parity_max_err": 9.5367431640625e-06,
+      "matchgate_folding_max_err": 1.8358230590820312e-05,
+      "matchgate_layers": 36,
+      "matchgate_orthogonality_max_err": 3.814697265625e-06,
+      "cptp": {
+        "n_cptp_layers": 6,
+        "max_bloch_norm": 0.9997193813323975,
+        "max_scalar_leak": 5.62280000337978e-08
+      }
+    },
+    "cuda_graph_decode_scaling": {
+      "B1_T1024": {
+        "decode_tok_s": 290.5,
+        "ms_per_step": 3.442,
+        "peak_vram_mb": 1220.9
+      },
+      "B1_T4096": {
+        "decode_tok_s": 211.2,
+        "ms_per_step": 4.735,
+        "peak_vram_mb": 1895.2
+      },
+      "B1_T8192": {
+        "decode_tok_s": 155.6,
+        "ms_per_step": 6.428,
+        "peak_vram_mb": 2791.0
+      },
+      "B1_T16000": {
+        "decode_tok_s": 103.2,
+        "ms_per_step": 9.69,
+        "peak_vram_mb": 4492.0
+      },
+      "B16_T4096": {
+        "decode_tok_s": 2736.1,
+        "ms_per_step": 5.848,
+        "peak_vram_mb": 15267.1
+      }
+    },
+    "eval_time_sec": 205.9,
+    "gsm8k_test_100": {
+      "n": 100,
+      "correct": 3,
+      "exact_match": 0.03,
+      "tool_used_rate": 0.0,
+      "samples": [
+        {
+          "question": "Janet’s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at ",
+          "gold": "18",
+          "pred": "96",
+          "correct": false,
+          "tools": 0
+        },
+        {
+          "question": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?",
+          "gold": "3",
+          "pred": "10",
+          "correct": false,
+          "tools": 0
+        },
+        {
+          "question": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased the value of the house by 150%.  How muc",
+          "gold": "70000",
+          "pred": "50000",
+          "correct": false,
+          "tools": 0
+        },
+        {
+          "question": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meters does he run a week?",
+          "gold": "540",
+          "pred": "60",
+          "correct": false,
+          "tools": 0
+        },
+        {
+          "question": "Every day, Wendi feeds each of her chickens three cups of mixed chicken feed, containing seeds, mealworms and vegetables to help keep them healthy.  She gives t",
+          "gold": "20",
+          "pred": "3",
+          "correct": false,
+          "tools": 0
+        }
+      ]
+    },
+    "python_code_exec_15": {
+      "n": 15,
+      "passed": 1,
+      "pass_at_1": 0.0667,
+      "details": [
+        {
+          "fn": "fib",
+          "passed": true,
+          "err": ""
+        },
+        {
+          "fn": "is_palindrome",
+          "passed": false,
+          "err": "AssertionError: "
+        },
+        {
+          "fn": "factorial",
+          "passed": false,
+          "err": "SyntaxError: invalid syntax (<string>, line 43)"
+        },
+        {
+          "fn": "gcd",
+          "passed": false,
+          "err": "ZeroDivisionError: integer division or modulo by zero"
+        },
+        {
+          "fn": "is_prime",
+          "passed": false,
+          "err": "AssertionError: "
+        },
+        {
+          "fn": "reverse_words",
+          "passed": false,
+          "err": "AssertionError: "
+        },
+        {
+          "fn": "flatten",
+          "passed": false,
+          "err": "AssertionError: "
+        },
+        {
+          "fn": "two_sum",
+          "passed": false,
+          "err": "IndexError: list index out of range"
+        },
+        {
+          "fn": "count_vowels",
+          "passed": false,
+          "err": "AssertionError: "
+        },
+        {
+          "fn": "binary_search",
+          "passed": false,
+          "err": "RecursionError: maximum recursion depth exceeded while calling a Python object"
+        },
+        {
+          "fn": "unique_preserve",
+          "passed": false,
+          "err": "NameError: name 'unique_elements' is not defined"
+        },
+        {
+          "fn": "dot_product",
+          "passed": false,
+          "err": "TypeError: can't multiply sequence by non-int of type 'list'"
+        },
+        {
+          "fn": "sum_digits",
+          "passed": false,
+          "err": "AssertionError: "
+        },
+        {
+          "fn": "second_largest",
+          "passed": false,
+          "err": "AssertionError: "
+        },
+        {
+          "fn": "matrix_transpose",
+          "passed": false,
+          "err": "AssertionError: "
+        }
+      ]
+    }
+  },
+  "gsm8k_test_100": {
+    "n": 100,
+    "correct": 3,
+    "exact_match": 0.03,
+    "tool_used_rate": 0.0,
+    "samples": [
+      {
+        "question": "Janet’s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at ",
+        "gold": "18",
+        "pred": "96",
+        "correct": false,
+        "tools": 0
+      },
+      {
+        "question": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?",
+        "gold": "3",
+        "pred": "10",
+        "correct": false,
+        "tools": 0
+      },
+      {
+        "question": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased the value of the house by 150%.  How muc",
+        "gold": "70000",
+        "pred": "50000",
+        "correct": false,
+        "tools": 0
+      },
+      {
+        "question": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meters does he run a week?",
+        "gold": "540",
+        "pred": "60",
+        "correct": false,
+        "tools": 0
+      },
+      {
+        "question": "Every day, Wendi feeds each of her chickens three cups of mixed chicken feed, containing seeds, mealworms and vegetables to help keep them healthy.  She gives t",
+        "gold": "20",
+        "pred": "3",
+        "correct": false,
+        "tools": 0
+      }
+    ]
+  },
+  "python_code_exec_15": {
+    "n": 15,
+    "passed": 1,
+    "pass_at_1": 0.0667,
+    "details": [
+      {
+        "fn": "fib",
+        "passed": true,
+        "err": ""
+      },
+      {
+        "fn": "is_palindrome",
+        "passed": false,
+        "err": "AssertionError: "
+      },
+      {
+        "fn": "factorial",
+        "passed": false,
+        "err": "SyntaxError: invalid syntax (<string>, line 43)"
+      },
+      {
+        "fn": "gcd",
+        "passed": false,
+        "err": "ZeroDivisionError: integer division or modulo by zero"
+      },
+      {
+        "fn": "is_prime",
+        "passed": false,
+        "err": "AssertionError: "
+      },
+      {
+        "fn": "reverse_words",
+        "passed": false,
+        "err": "AssertionError: "
+      },
+      {
+        "fn": "flatten",
+        "passed": false,
+        "err": "AssertionError: "
+      },
+      {
+        "fn": "two_sum",
+        "passed": false,
+        "err": "IndexError: list index out of range"
+      },
+      {
+        "fn": "count_vowels",
+        "passed": false,
+        "err": "AssertionError: "
+      },
+      {
+        "fn": "binary_search",
+        "passed": false,
+        "err": "RecursionError: maximum recursion depth exceeded while calling a Python object"
+      },
+      {
+        "fn": "unique_preserve",
+        "passed": false,
+        "err": "NameError: name 'unique_elements' is not defined"
+      },
+      {
+        "fn": "dot_product",
+        "passed": false,
+        "err": "TypeError: can't multiply sequence by non-int of type 'list'"
+      },
+      {
+        "fn": "sum_digits",
+        "passed": false,
+        "err": "AssertionError: "
+      },
+      {
+        "fn": "second_largest",
+        "passed": false,
+        "err": "AssertionError: "
+      },
+      {
+        "fn": "matrix_transpose",
+        "passed": false,
+        "err": "AssertionError: "
+      }
+    ]
+  },
+  "live_transcripts": [
+    {
+      "user": "Explain the difference between classical bits and quantum qubits in three clear sentences.",
+      "tool_events": [],
+      "response": "In classical bits, a bit is a unit of information that is used to store information. In quantum bits, a quantum is a unit of measurement that is used to describe the state of a system. In classical bits, a bit is a unit of information that is used to store information.\n\nA quantum is a unit of measurement that is used to describe the state of a system. In quantum bits, a quantum is a unit of information that is used to describe the state of a system. In quantum bits, a quantum is a unit of information that is used to describe the state of a system.\n\nThe difference between classical bits and quantum bits is that classical bits are used to store information, while quantum bits are used to store information. The key difference between classical bits and quantum bits is that quantum bits are used to store information, while quantum bits are used to store information."
+    },
+    {
+      "user": "请用简洁清晰的中文解释什么是四元数以及为什么它在三维旋转中可以避免万向节死锁。",
+      "tool_events": [],
+      "response": "四元数是指四元数，即1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100"
+    },
+    {
+      "user": "Write a clean Python function `is_prime(n)` to test whether n is prime.",
+      "tool_events": [],
+      "response": "def is_prime(n):\n    if n <= 1:\n        return False\n    for i in range(2, n):\n        if n % i == 0:\n            return False\n    return True"
+    },
+    {
+      "user": "A store sells apples for $2 each and oranges for $3 each. If Maria buys 7 apples and 5 oranges and pays with a $50 bill, how much change does she receive?",
+      "tool_events": [],
+      "response": "Maria buys 7 apples and 5 oranges, so she has 7 + 5 = 12 apples.\nShe pays with a $50 bill, so she has a total of 12 x $50 = $600.\nShe also pays with a $50 bill, so she has a total of $600 + $50 = $700.\nTherefore, Maria receives $700 in change.\n#### 700\nThe answer is: 700\n#### 700"
+    }
+  ]
+}

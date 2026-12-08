@@ -1,0 +1,185 @@
+{
+  "model_dir": "/gcs/ai-studio-bucket-708017421858-us-west1/quat_so4_phase6/runs/RoPE-Transformer-350M-2B/final_model",
+  "arch_mode": "rope_baseline",
+  "params": 353685504,
+  "hidden_size": 1024,
+  "num_hidden_layers": 24,
+  "attn_layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "cptp_layers": [],
+  "conv_kernel_size": 4,
+  "use_write_gate": true,
+  "qk_norm": true,
+  "wt103_valid": {
+    "seq_len": 2048,
+    "loss": 2.81247,
+    "ppl": 16.651,
+    "tokens": 266240,
+    "bpb": 0.94791
+  },
+  "wt103_test": {
+    "seq_len": 2048,
+    "loss": 2.77586,
+    "ppl": 16.052,
+    "tokens": 305152,
+    "bpb": 0.95123
+  },
+  "fineweb_valid": {
+    "seq_len": 2048,
+    "loss": 2.89033,
+    "ppl": 17.999,
+    "tokens": 522240
+  },
+  "code_valid": {
+    "seq_len": 2048,
+    "loss": 1.19088,
+    "ppl": 3.29,
+    "tokens": 522240
+  },
+  "math_valid": {
+    "seq_len": 2048,
+    "loss": 2.03759,
+    "ppl": 7.672,
+    "tokens": 522240
+  },
+  "zh_valid": {
+    "seq_len": 2048,
+    "loss": 3.70913,
+    "ppl": 40.818,
+    "tokens": 522240
+  },
+  "length_extrapolation_wt103_test": {
+    "T2048": {
+      "seq_len": 2048,
+      "loss": 2.77586,
+      "ppl": 16.052,
+      "tokens": 305152,
+      "bpb": 0.95123
+    },
+    "T4096": {
+      "seq_len": 4096,
+      "loss": 2.77285,
+      "ppl": 16.004,
+      "tokens": 303104,
+      "bpb": 0.95019
+    },
+    "T8192": {
+      "seq_len": 8192,
+      "loss": 2.88278,
+      "ppl": 17.864,
+      "tokens": 303104,
+      "bpb": 0.98786
+    },
+    "T16384": {
+      "seq_len": 16384,
+      "loss": 3.29808,
+      "ppl": 27.061,
+      "tokens": 294912,
+      "bpb": 1.13018
+    }
+  },
+  "zero_shot_benchmarks": {
+    "hellaswag": {
+      "n": 2000,
+      "acc": 0.3095,
+      "acc_norm": 0.371
+    },
+    "piqa": {
+      "n": 1838,
+      "acc": 0.6153,
+      "acc_norm": 0.6088
+    },
+    "arc_easy": {
+      "n": 2376,
+      "acc": 0.4874,
+      "acc_norm": 0.4373
+    },
+    "arc_challenge": {
+      "n": 1172,
+      "acc": 0.2073,
+      "acc_norm": 0.2491
+    },
+    "sciq": {
+      "n": 1000,
+      "acc": 0.482,
+      "acc_norm": 0.444
+    },
+    "winogrande": {
+      "n": 1267,
+      "acc": 0.5028,
+      "acc_norm": 0.4886
+    },
+    "mmlu_stem": {
+      "n": 800,
+      "acc": 0.2512,
+      "acc_norm": 0.225
+    }
+  },
+  "zero_shot_macro_avg": 0.4092,
+  "physicality_audit": {
+    "all_passed": true,
+    "causal_leak_max": 0.0,
+    "dynamic_cache_parity_max_err": 1.1205673217773438e-05,
+    "cuda_graph_parity_max_err": 1.1205673217773438e-05,
+    "matchgate_folding_max_err": 0.0,
+    "matchgate_layers": 0,
+    "matchgate_orthogonality_max_err": 0.0,
+    "cptp": {
+      "n_cptp_layers": 0,
+      "max_bloch_norm": 0.0,
+      "max_scalar_leak": 0.0
+    }
+  },
+  "cuda_graph_decode_scaling": {
+    "B1_T1024": {
+      "decode_tok_s": 162.8,
+      "ms_per_step": 6.142,
+      "peak_vram_mb": 1118.2
+    },
+    "B1_T4096": {
+      "decode_tok_s": 89.2,
+      "ms_per_step": 11.205,
+      "peak_vram_mb": 2188.4
+    },
+    "B1_T8192": {
+      "decode_tok_s": 55.6,
+      "ms_per_step": 17.974,
+      "peak_vram_mb": 3611.1
+    },
+    "B1_T16000": {
+      "decode_tok_s": 32.4,
+      "ms_per_step": 30.877,
+      "peak_vram_mb": 6318.6
+    },
+    "B16_T4096": {
+      "decode_tok_s": 1153.7,
+      "ms_per_step": 13.868,
+      "peak_vram_mb": 23541.2
+    }
+  },
+  "eval_time_sec": 595.5
+}
